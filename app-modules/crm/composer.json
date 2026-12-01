@@ -1,0 +1,24 @@
+{
+	"name": "finishing/crm",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Crm\\": "src/",
+			"Finishing\\Crm\\Tests\\": "tests/",
+			"Finishing\\Crm\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Crm\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Crm\\Providers\\CrmServiceProvider"
+			]
+		}
+	}
+}

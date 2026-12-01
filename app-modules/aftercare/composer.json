@@ -1,0 +1,24 @@
+{
+	"name": "finishing/aftercare",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Aftercare\\": "src/",
+			"Finishing\\Aftercare\\Tests\\": "tests/",
+			"Finishing\\Aftercare\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Aftercare\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Aftercare\\Providers\\AftercareServiceProvider"
+			]
+		}
+	}
+}

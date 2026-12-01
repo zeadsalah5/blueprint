@@ -1,0 +1,24 @@
+{
+	"name": "finishing/notifications",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Notifications\\": "src/",
+			"Finishing\\Notifications\\Tests\\": "tests/",
+			"Finishing\\Notifications\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Notifications\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Notifications\\Providers\\NotificationsServiceProvider"
+			]
+		}
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"name": "finishing/seo",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Seo\\": "src/",
+			"Finishing\\Seo\\Tests\\": "tests/",
+			"Finishing\\Seo\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Seo\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Seo\\Providers\\SeoServiceProvider"
+			]
+		}
+	}
+}

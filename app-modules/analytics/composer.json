@@ -1,0 +1,24 @@
+{
+	"name": "finishing/analytics",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Analytics\\": "src/",
+			"Finishing\\Analytics\\Tests\\": "tests/",
+			"Finishing\\Analytics\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Analytics\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Analytics\\Providers\\AnalyticsServiceProvider"
+			]
+		}
+	}
+}

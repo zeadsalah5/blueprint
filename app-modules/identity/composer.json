@@ -1,0 +1,24 @@
+{
+	"name": "finishing/identity",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Identity\\": "src/",
+			"Finishing\\Identity\\Tests\\": "tests/",
+			"Finishing\\Identity\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Identity\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Identity\\Providers\\IdentityServiceProvider"
+			]
+		}
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"name": "finishing/pricing",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Pricing\\": "src/",
+			"Finishing\\Pricing\\Tests\\": "tests/",
+			"Finishing\\Pricing\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Pricing\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Pricing\\Providers\\PricingServiceProvider"
+			]
+		}
+	}
+}

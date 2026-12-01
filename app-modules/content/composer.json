@@ -1,0 +1,24 @@
+{
+	"name": "finishing/content",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Content\\": "src/",
+			"Finishing\\Content\\Tests\\": "tests/",
+			"Finishing\\Content\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Content\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Content\\Providers\\ContentServiceProvider"
+			]
+		}
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"name": "finishing/ai",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Ai\\": "src/",
+			"Finishing\\Ai\\Tests\\": "tests/",
+			"Finishing\\Ai\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Ai\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Ai\\Providers\\AiServiceProvider"
+			]
+		}
+	}
+}

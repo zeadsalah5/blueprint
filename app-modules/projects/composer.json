@@ -1,0 +1,24 @@
+{
+	"name": "finishing/projects",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Projects\\": "src/",
+			"Finishing\\Projects\\Tests\\": "tests/",
+			"Finishing\\Projects\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Projects\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Projects\\Providers\\ProjectsServiceProvider"
+			]
+		}
+	}
+}

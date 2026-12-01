@@ -1,0 +1,24 @@
+{
+	"name": "finishing/portfolio",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Portfolio\\": "src/",
+			"Finishing\\Portfolio\\Tests\\": "tests/",
+			"Finishing\\Portfolio\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Portfolio\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Portfolio\\Providers\\PortfolioServiceProvider"
+			]
+		}
+	}
+}

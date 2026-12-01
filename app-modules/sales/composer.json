@@ -1,0 +1,24 @@
+{
+	"name": "finishing/sales",
+	"description": "",
+	"type": "library",
+	"version": "1.0",
+	"license": "proprietary",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"Finishing\\Sales\\": "src/",
+			"Finishing\\Sales\\Tests\\": "tests/",
+			"Finishing\\Sales\\Database\\Factories\\": "database/factories/",
+			"Finishing\\Sales\\Database\\Seeders\\": "database/seeders/"
+		}
+	},
+	"minimum-stability": "stable",
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Finishing\\Sales\\Providers\\SalesServiceProvider"
+			]
+		}
+	}
+}
