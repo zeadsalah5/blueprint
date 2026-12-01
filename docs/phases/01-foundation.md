@@ -24,13 +24,55 @@ The folder already contains CLAUDE.md, docs/ and resources/css/tokens.css. Creat
 
 ## Acceptance criteria
 
-- [ ] Laravel 13 runs locally on MySQL with database cache/session/queue drivers
-- [ ] The four portability contracts exist and resolve from the container
-- [ ] 14 empty modules exist under app-modules/
-- [ ] /admin, /portal and /field load in Arabic RTL with the brand colours
-- [ ] A sales_agent user cannot open the users screen (Pest policy test)
-- [ ] Money and HasUlid have unit tests
-- [ ] GitHub Actions is green
+- [x] Laravel 13 runs locally on MySQL with database cache/session/queue drivers
+- [x] The four portability contracts exist and resolve from the container
+- [x] 14 empty modules exist under app-modules/
+- [x] /admin, /portal and /field load in Arabic RTL with the brand colours
+- [x] A sales_agent user cannot open the users screen (Pest policy test)
+- [x] Money and HasUlid have unit tests
+- [ ] GitHub Actions is green — **open: nothing has been pushed yet**
+
+## Notes — 2026-12-01
+
+Phase 01 is complete except for CI, which cannot go green until the repository is
+pushed. Phase 02 has **not** been started.
+
+### Verified by running it
+
+| Check | Result |
+| --- | --- |
+| `vendor/bin/pest` | 43 passed, 74 assertions, on MySQL |
+| `vendor/bin/phpstan analyse` | 0 errors at level 8 |
+| `vendor/bin/pint --test` | passed |
+| `/admin`, `/portal`, `/field` | render `dir="rtl"`, `lang="ar"`, primary `#354A40`, light theme |
+
+### Decisions taken while building
+
+- **Modules namespace is `Finishing`**, not the default `Modules`, so a module can
+  later be extracted as its own package (`finishing/catalog` and so on).
+- **`User` moved out of `app/Models` into the identity module.** Modules own their
+  models; `config/auth.php` points at `Finishing\Identity\Models\User`.
+- **Tests run against MySQL, not sqlite.** ADR 25 only means something if a
+  MariaDB/MySQL difference fails here rather than in production. `phpunit.xml`
+  points at `finishing_test`.
+- **Panels are forced to light mode.** The design kit has no dark variants and
+  `tokens.css` defines no dark palette, so following the OS preference would
+  render a theme that was never designed.
+- **`BrandPalette`** in the core module mirrors `tokens.css` for the PHP side,
+  since Filament needs its ramps as arrays. Change both in the same commit.
+- `Filament::getPanels()['admin']` is used in tests instead of `getPanel('admin')`,
+  which is typed nullable.
+
+### Open
+
+1. **CI has never run.** The GitHub remote is configured but nothing is pushed, and
+   the repository is currently public.
+2. The super admin does not exist yet: `ADMIN_EMAIL` and `ADMIN_PASSWORD` are empty
+   in `.env`, and the seeder aborts by design rather than inventing a password.
+3. Filament Shield is installed but its permissions have not been generated; that
+   belongs with the first real resources in phase 02.
+4. PostgreSQL 17 is still installed on E: and now unused after ADR 18. It can be
+   removed to reclaim about 1 GB.
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.

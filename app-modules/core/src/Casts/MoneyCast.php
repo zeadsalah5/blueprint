@@ -14,7 +14,10 @@ use InvalidArgumentException;
  *
  * Usage: protected function casts(): array { return ['total' => MoneyCast::class]; }
  *
- * @implements CastsAttributes<Money|null, Money|int|string|null>
+ * The set type is `mixed` on purpose: the whole point of this cast is to reject
+ * a float at runtime, so the defensive branch has to stay reachable.
+ *
+ * @implements CastsAttributes<Money|null, mixed>
  */
 final class MoneyCast implements CastsAttributes
 {
@@ -29,7 +32,7 @@ final class MoneyCast implements CastsAttributes
 
         if (! is_int($value) && ! (is_string($value) && ctype_digit(ltrim($value, '-')))) {
             throw new InvalidArgumentException(
-                "Column [{$key}] on ".$model::class." must hold integer piasters, got ".get_debug_type($value).'.'
+                "Column [{$key}] on ".$model::class.' must hold integer piasters, got '.get_debug_type($value).'.'
             );
         }
 

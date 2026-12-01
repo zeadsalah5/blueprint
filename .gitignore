@@ -12,7 +12,10 @@
 /storage/pail
 /bootstrap/cache/*.php
 /public/css
+/public/css/filament
+/public/fonts/filament
 /public/js
+/public/js/filament
 /public/mix-manifest.json
 
 # ---------- Environment & secrets ----------

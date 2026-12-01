@@ -1,0 +1,30 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    # Teaches PHPStan how Pest binds $this inside it()/test() closures.
+    - vendor/pestphp/pest/extension.neon
+
+parameters:
+    level: 8
+
+    paths:
+        - app
+        - app-modules
+        - database
+        - routes
+
+    excludePaths:
+        analyse:
+            - app-modules/*/vendor
+            - app-modules/*/database/migrations
+
+    # Migrations use anonymous classes returned from a file, which PHPStan
+    # cannot attribute to a declaring class. They are excluded above rather
+    # than littered with ignores.
+
+    ignoreErrors:
+        # Eloquent magic: properties declared in docblocks on models are
+        # resolved by Larastan, but dynamic relations on anonymous test models
+        # are not worth annotating.
+        -
+            identifier: larastan.noEnvCallsOutsideOfConfig
+            path: app-modules/*/config/*.php

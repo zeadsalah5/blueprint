@@ -1,6 +1,7 @@
 <?php
 
-use App\Models\User;
+use Finishing\Identity\Models\Customer;
+use Finishing\Identity\Models\User;
 
 return [
 
@@ -38,9 +39,17 @@ return [
     */
 
     'guards' => [
+        // Staff: /admin and /field.
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+        ],
+
+        // Customers: /portal only. A separate guard means a customer session
+        // can never satisfy a staff authorisation check, and vice versa.
+        'customer' => [
+            'driver' => 'session',
+            'provider' => 'customers',
         ],
     ],
 
@@ -67,10 +76,10 @@ return [
             'model' => env('AUTH_MODEL', User::class),
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'customers' => [
+            'driver' => 'eloquent',
+            'model' => Customer::class,
+        ],
     ],
 
     /*
@@ -96,6 +105,13 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        'customers' => [
+            'provider' => 'customers',
+            'table' => 'customer_password_reset_tokens',
             'expire' => 60,
             'throttle' => 60,
         ],

@@ -21,7 +21,7 @@ interface SearchEngine
      * @param  list<string>  $types  e.g. ['service', 'project', 'post', 'area']. Empty means all.
      * @param  string  $locale  'ar' or 'en'.
      * @return array<string, list<array{id: int, ulid: string, title: string, url: string, excerpt: string}>>
-     *                                                                                                       Results grouped by type, in relevance order.
+     *                                                                                                        Results grouped by type, in relevance order.
      */
     public function search(string $query, array $types = [], string $locale = 'ar', int $perType = 5): array;
 
