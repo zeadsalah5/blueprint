@@ -1,0 +1,84 @@
+# ---------- Dependencies ----------
+/vendor
+/node_modules
+/.pnp
+.pnp.js
+
+# ---------- Build output ----------
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/bootstrap/cache/*.php
+/public/css
+/public/js
+/public/mix-manifest.json
+
+# ---------- Environment & secrets ----------
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+!resources/css/tokens.css
+
+# ---------- Laravel runtime ----------
+/storage/app/*
+!/storage/app/.gitignore
+!/storage/app/public/
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+!/storage/**/.gitignore
+/storage/debugbar
+/storage/clockwork
+
+# ---------- Tests & analysis caches ----------
+/.phpunit.cache
+.phpunit.result.cache
+/.pest
+/.pest_cache
+/.phpstan
+phpstan.cache
+/.rector
+rector.cache
+/coverage
+/clover.xml
+/.php-cs-fixer.cache
+/.pint.cache
+
+# ---------- Docker / local services ----------
+/docker/postgres/data
+/docker-compose.override.yml
+
+# ---------- Editors & OS ----------
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# ---------- Homestead / Sail / Herd ----------
+Homestead.json
+Homestead.yaml
+/.vagrant
+/.herd
+npm-debug.log
+yarn-error.log
+
+# ---------- Local notes ----------
+/.claude/settings.local.json
+/_scratch

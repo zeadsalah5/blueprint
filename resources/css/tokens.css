@@ -1,0 +1,130 @@
+/*
+ * Design tokens — "Architectural Modern" design system
+ * Source: docs/design/foundations (04-Color, 05-Type, 06-Layout)
+ * Tailwind CSS 4: import this file from resources/css/app.css after `@import "tailwindcss";`
+ */
+
+@theme {
+  /* ---------- Core palette ---------- */
+  --color-ink: #252D29;            /* main type, dark sections */
+  --color-brand: #354A40;          /* brand, primary buttons, links */
+  --color-brand-hover: #293B33;    /* hover / pressed */
+  --color-canvas: #F5F3EE;         /* page background */
+  --color-surface: #FFFFFF;        /* cards, inputs */
+  --color-sand: #E9E5DC;           /* secondary sections */
+  --color-clay: #A8785E;           /* lines, markers, focus — never text, never a button fill */
+  --color-clay-soft: #E7D8CE;      /* subtle highlights */
+  --color-clay-text: #8A5F48;      /* eyebrows / clay-coloured text (AA) */
+  --color-border: #DFDDD5;         /* dividers, borders */
+  --color-text-muted: #5E645E;     /* descriptions (AA 5.47:1) */
+  --color-text-subtle: #747A74;    /* large text >= 24px and icons only */
+  --color-on-dark-muted: #C9CEC9;  /* muted text on charcoal / green */
+  --color-on-dark-clay: #D9B9A4;   /* clay text on charcoal */
+
+  /* ---------- Tonal ramps ---------- */
+  --color-forest-50: #EEF2EF;  --color-forest-100: #DCE5DF; --color-forest-200: #B9C9C0;
+  --color-forest-300: #8FA698; --color-forest-400: #64806F; --color-forest-500: #4A6455;
+  --color-forest-600: #354A40; --color-forest-700: #293B33; --color-forest-800: #1F2D27;
+  --color-forest-900: #161F1B;
+
+  --color-stone-50: #F5F3EE;  --color-stone-100: #EFEDE7; --color-stone-200: #E9E5DC;
+  --color-stone-300: #DFDDD5; --color-stone-400: #CFCBC1; --color-stone-500: #9EA39D;
+  --color-stone-600: #747A74; --color-stone-700: #5E645E; --color-stone-800: #3B423E;
+  --color-stone-900: #252D29; --color-stone-950: #1E2522;
+
+  --color-clay-50: #F6EFEA;  --color-clay-100: #E7D8CE; --color-clay-200: #D9B9A4;
+  --color-clay-300: #C49478; --color-clay-400: #A8785E; --color-clay-500: #8A5F48;
+  --color-clay-600: #6E4A37;
+
+  /* ---------- Semantic (always paired with an icon or label) ---------- */
+  --color-success: #287A5B;     --color-success-soft: #DCEFE6;
+  --color-warning: #B7791F;     --color-warning-soft: #F7EBD5; --color-warning-text: #8C6416;
+  --color-error: #B74843;       --color-error-soft: #F6E1DF;
+  --color-information: #416C8A; --color-information-soft: #DFE9F0;
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Manrope", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Alexandria", "Manrope", system-ui, sans-serif;
+
+  /* Desktop sizes. Arabic overrides and mobile sizes live in the base layer below. */
+  --text-display: 68px;  --text-display--line-height: 1.04;
+  --text-h1: 52px;       --text-h1--line-height: 1.08;
+  --text-h2: 40px;       --text-h2--line-height: 1.14;
+  --text-h3: 26px;       --text-h3--line-height: 1.25;
+  --text-h4: 20px;       --text-h4--line-height: 1.35;
+  --text-body-lg: 18px;  --text-body-lg--line-height: 1.7;
+  --text-body: 16px;     --text-body--line-height: 1.75;
+  --text-small: 14px;    --text-small--line-height: 1.6;
+  --text-caption: 12px;  --text-caption--line-height: 1.5;
+
+  /* Admin (Filament theme) */
+  --text-admin-title: 24px;   --text-admin-section: 16px; --text-admin-body: 14px;
+  --text-admin-label: 13px;   --text-admin-meta: 12px;    --text-admin-kpi: 32px;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --spacing: 4px;
+  --spacing-section-lg: 112px;  /* mobile 72 */
+  --spacing-section-md: 80px;   /* mobile 56 */
+  --spacing-section-sm: 56px;   /* mobile 40 */
+
+  /* ---------- Layout ---------- */
+  --container-site: 1320px;     /* content 1240 + 2 x 40 padding */
+  --breakpoint-xs: 360px;
+  --breakpoint-sm: 390px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-nav: 1180px;     /* full navigation from here; drawer below */
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1441px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 4px;   /* tags, tooltips */
+  --radius-sm: 6px;   /* small controls, checkbox */
+  --radius-md: 8px;   /* buttons, inputs */
+  --radius-lg: 12px;  /* modals, dropdowns */
+  --radius-xl: 14px;  /* cards */
+  --radius-2xl: 18px; /* large image frames */
+
+  /* ---------- Elevation: borders first, shadows only when floating ---------- */
+  --shadow-sm: 0 1px 2px rgba(37, 45, 41, .10);
+  --shadow-md: 0 22px 44px -30px rgba(37, 45, 41, .40);
+  --shadow-lg: 0 24px 48px -24px rgba(37, 45, 41, .35);
+  --shadow-xl: 0 32px 64px -24px rgba(37, 45, 41, .45);
+
+  /* ---------- Motion ---------- */
+  --ease-brand: cubic-bezier(.2, .7, .2, 1);
+  --duration-micro: 180ms;
+  --duration-base: 300ms;
+  --duration-reveal: 500ms;
+  --duration-zoom: 600ms;
+}
+
+@layer base {
+  html { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
+  html[lang="ar"] { font-family: var(--font-arabic); }
+
+  /* Arabic: no letter-spacing, no uppercase, more leading, display one step smaller */
+  :lang(ar) * { letter-spacing: 0 !important; text-transform: none; }
+  :lang(ar) .text-display { font-size: 60px; line-height: 1.28; }
+  :lang(ar) :is(.text-h1, .text-h2, .text-h3, .text-h4) { line-height: 1.42; }
+  :lang(ar) :is(.text-body, .text-body-lg) { line-height: 1.9; }
+
+  h1, h2, h3 { text-wrap: balance; }
+
+  @media (max-width: 767px) {
+    .text-display { font-size: 38px; }
+    :lang(ar) .text-display { font-size: 36px; }
+    .text-h1 { font-size: 34px; }
+    .text-h2 { font-size: 28px; }
+    .text-h3 { font-size: 22px; }
+    .text-h4 { font-size: 18px; }
+    .text-body-lg { font-size: 16px; }
+    .text-body { font-size: 15px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}

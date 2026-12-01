@@ -1,0 +1,29 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css        diff=css
+*.html       diff=html
+*.md         diff=markdown
+*.php        diff=php
+*.sql        text
+*.yml        text
+*.yaml       text
+
+# Binary assets: never normalise line endings
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.pdf  binary
+
+/.github        export-ignore
+/docs           export-ignore
+/.gitattributes export-ignore
+/.gitignore     export-ignore

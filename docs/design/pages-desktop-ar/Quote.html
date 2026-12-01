@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>اطلب عرض سعر</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5F3EE}
+.pg *{box-sizing:border-box}
+.pg{container-type:inline-size;container-name:pg;position:relative;background:#F5F3EE;color:#252D29;font-family:Manrope,'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.pg.ar{font-family:'IBM Plex Sans Arabic',Manrope,system-ui,sans-serif}
+.pg h1,.pg h2,.pg h3,.pg h4,.pg p,.pg ul,.pg ol,.pg figure,.pg blockquote{margin:0}
+.pg ul,.pg ol{padding:0;list-style:none}
+.pg a{color:inherit}
+.pg button{font:inherit}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding-inline:40px}
+.sec{padding-block:112px}.sec-m{padding-block:80px}.sec-s{padding-block:56px}
+.bg-sand{background:#E9E5DC}.bg-white{background:#fff}.bg-clay{background:#E7D8CE}
+.bg-dark{background:#252D29;color:#F5F3EE}.bg-green{background:#354A40;color:#F5F3EE}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A5F48}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.ar .eyebrow{letter-spacing:0;font-size:14px;text-transform:none}
+.bg-dark .eyebrow,.bg-green .eyebrow{color:#D9B9A4}
+.hx{font-size:68px;line-height:1.04;font-weight:700;letter-spacing:-.028em}
+.ar .hx{font-size:60px;line-height:1.28;letter-spacing:0}
+.h1{font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-.022em}
+.h2{font-size:40px;line-height:1.14;font-weight:700;letter-spacing:-.018em}
+.h3{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.h4{font-size:20px;line-height:1.35;font-weight:600}
+.ar .h1,.ar .h2,.ar .h3,.ar .h4{letter-spacing:0;line-height:1.42}
+.lead{font-size:18px;line-height:1.7;color:#5E645E}
+.txt{font-size:16px;line-height:1.75;color:#5E645E}
+.ar .lead,.ar .txt{line-height:1.9}
+.sm{font-size:14px}.xs{font-size:12px}.mut{color:#5E645E}.b{font-weight:700}
+.bg-dark .lead,.bg-dark .txt,.bg-dark .mut,.bg-green .lead,.bg-green .txt,.bg-green .mut{color:#C9CEC9}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.ic-s{width:16px;height:16px}.ic-l{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:#354A40;color:#fff}.btn-p:hover{background:#293B33}
+.btn-s{background:transparent;color:#252D29;border-color:#252D29}.btn-s:hover{background:#252D29;color:#F5F3EE}
+.btn-w{background:#F5F3EE;color:#252D29}.btn-w:hover{background:#fff}
+.btn-g{background:transparent;color:#F5F3EE;border-color:rgba(245,243,238,.45)}.btn-g:hover{border-color:#F5F3EE;background:rgba(245,243,238,.08)}
+.btn-q{background:#fff;color:#252D29;border-color:#DFDDD5}.btn-q:hover{border-color:#252D29}
+.btn-sm{height:42px;padding:0 18px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#354A40;text-decoration:none;padding-block:4px;border-bottom:1px solid rgba(53,74,64,.3);transition:gap .2s,border-color .2s}
+.lnk:hover{gap:12px;border-color:#354A40}
+.bg-dark .lnk,.bg-green .lnk{color:#F5F3EE;border-color:rgba(245,243,238,.4)}
+.pg :focus-visible{outline:2px solid #A8785E;outline-offset:3px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:100;background:#252D29;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none}.skip:focus{top:12px}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(245,243,238,.95);backdrop-filter:blur(10px);border-bottom:1px solid #DFDDD5}
+.hdr.sc{background:rgba(245,243,238,.98);box-shadow:0 10px 30px -22px rgba(37,45,41,.45)}
+.hdr.sc .hdr-in{height:68px}
+.hdr-in{transition:height .25s;height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#252D29}
+.logo b{display:block;font-size:17px;font-weight:700;line-height:1.15;white-space:nowrap}
+.logo small{display:block;font-size:11px;color:#5E645E;line-height:1.3;margin-top:3px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px}
+.nl{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:500;color:#252D29;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
+.nl:hover{background:#E9E5DC}
+.nl.on{color:#354A40;font-weight:700;box-shadow:inset 0 -2px 0 #354A40;border-radius:0}
+.dd-w{position:relative}
+.dd::before{content:"";position:absolute;inset-inline:0;top:-16px;height:16px}
+.dd{position:absolute;top:calc(100% + 14px);inset-inline-start:-16px;background:#fff;border:1px solid #DFDDD5;border-radius:12px;box-shadow:0 24px 48px -24px rgba(37,45,41,.35);padding:16px;z-index:50}
+.mega{width:680px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.mi{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:8px;text-decoration:none}
+.mi:hover{background:#F5F3EE}
+.mi b{display:block;font-size:15px;font-weight:600}
+.mi span{display:block;font-size:13px;color:#5E645E;line-height:1.5;margin-top:2px}
+.chipi{width:44px;height:44px;border-radius:10px;background:#E9E5DC;color:#354A40;display:grid;place-items:center;flex:none}
+.dd-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px 12px 4px;border-top:1px solid #DFDDD5;font-size:14px}
+.hdr-act{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:1px solid #DFDDD5;border-radius:8px;background:transparent;font-size:14px;font-weight:600;color:#252D29;cursor:pointer}
+.lang:hover{border-color:#252D29}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #DFDDD5;border-radius:8px;background:#fff;cursor:pointer;color:#252D29}
+.scrim{position:fixed;inset:0;background:rgba(37,45,41,.5);z-index:60;border:0;width:100%;cursor:pointer}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,90%);background:#F5F3EE;z-index:61;display:flex;flex-direction:column;overflow:auto}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #DFDDD5}
+.dr-l a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-size:18px;font-weight:600;text-decoration:none;border-bottom:1px solid #E9E5DC}
+.dr-sub a{padding:12px 20px 12px 36px;font-size:15px;font-weight:500;color:#5E645E}
+.ar .dr-sub a{padding:12px 36px 12px 20px}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:#D8CDBF;isolation:isolate}
+.ph-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.zoom:hover .ph-in{transform:scale(1.045)}
+.ph-tag{position:absolute;inset-inline-start:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(37,45,41,.8);color:#F5F3EE;font-size:11px;font-weight:600;padding:5px 9px;border-radius:5px;line-height:1.3}
+.v1 .ph-in{background:linear-gradient(180deg,transparent 0 70%,#B49B83 70% 100%),linear-gradient(90deg,#E2D7C9 0 54%,#F4EFE7 54% 80%,#E2D7C9 80% 100%)}
+.v2 .ph-in{background:repeating-linear-gradient(90deg,transparent 0 63px,rgba(255,255,255,.4) 63px 64px),linear-gradient(180deg,#D3CCC1 0 60%,#A69E92 60% 100%)}
+.v3 .ph-in{background:radial-gradient(34% 64% at 50% 100%,#E9E5DC 0 98%,transparent 100%),linear-gradient(180deg,#56685D,#45554C)}
+.v4 .ph-in{background:linear-gradient(180deg,#EDE6DB 0 58%,transparent 58%),repeating-linear-gradient(90deg,#B68B6A 0 46px,#A57B5C 46px 48px)}
+.v5 .ph-in{background:linear-gradient(90deg,transparent 0 18%,rgba(233,229,220,.18) 18% 44%,transparent 44%),linear-gradient(180deg,#3A433E 0 72%,#2B322E 72%)}
+.v6 .ph-in{background:radial-gradient(28% 56% at 72% 100%,#F5F3EE 0 98%,transparent 100%),linear-gradient(180deg,#E3D2C5,#D9C3B3)}
+.v7 .ph-in{background:linear-gradient(180deg,#EFEBE4 0 38%,#C9C1B4 38% 42%,#EFEBE4 42% 60%,#7E8A82 60% 100%)}
+.v8 .ph-in{background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.6) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.6) 39px 40px),#CBD3CE}
+.v9 .ph-in{background:repeating-linear-gradient(135deg,#BDB3A6 0 2px,transparent 2px 22px),#D9D1C5}
+.card{background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:#C9C5BA;box-shadow:0 22px 44px -30px rgba(37,45,41,.4)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:#E9E5DC;color:#252D29;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.clay{background:#E7D8CE;color:#6E4A37}.tag.green{background:#DCE5DF;color:#293B33}.tag.line{background:transparent;border:1px solid #DFDDD5}
+.g{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column}
+.between{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.rule{height:1px;background:#DFDDD5;border:0;margin:0}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#5E645E}
+.crumb a{text-decoration:none;color:#5E645E}.crumb a:hover{color:#252D29;text-decoration:underline}
+.crumb [aria-current]{color:#252D29;font-weight:600}
+.faq details{border-bottom:1px solid #DFDDD5}
+.faq details:first-child{border-top:1px solid #DFDDD5}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.pm{width:38px;height:38px;border-radius:50%;border:1px solid #DFDDD5;display:grid;place-items:center;flex:none;transition:transform .25s,background .25s,color .25s}
+.faq details[open] .pm{transform:rotate(45deg);background:#354A40;color:#fff;border-color:#354A40}
+.faq .ans{padding:0 0 28px;max-width:780px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:14px;font-weight:600;color:#252D29}
+.lbl .opt{font-weight:400;color:#5E645E}
+.inp{height:52px;padding:0 16px;border:1px solid #CFCBC1;border-radius:8px;background:#fff;font:inherit;font-size:16px;color:#252D29;width:100%;transition:border-color .15s,box-shadow .15s}
+textarea.inp{height:120px;padding:14px 16px;resize:vertical;line-height:1.6}
+.inp::placeholder{color:#8C918B}
+.inp:hover{border-color:#9EA39D}
+.inp:focus{outline:none;border-color:#354A40;box-shadow:0 0 0 3px rgba(53,74,64,.16)}
+.inp.err{border-color:#B74843;box-shadow:0 0 0 3px rgba(183,72,67,.12)}
+.inp:disabled{background:#EFEDE7;color:#8C918B;cursor:not-allowed}
+select.inp{appearance:none;-webkit-appearance:none;padding-inline-end:44px;cursor:pointer}
+.sel-w{position:relative}.sel-w .ic{position:absolute;top:16px;inset-inline-end:14px;pointer-events:none;color:#5E645E}
+.emsg{display:flex;gap:6px;align-items:center;font-size:13px;color:#B74843;font-weight:500}
+.hint{font-size:13px;color:#5E645E}
+.ftr{background:#1E2522;color:#C9CEC9}
+.ftr a{text-decoration:none;color:#C9CEC9}.ftr a:hover{color:#fff;text-decoration:underline}
+.ftr h4{font-size:13px;font-weight:700;color:#F5F3EE;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.ar .ftr h4{letter-spacing:0;font-size:15px}
+.ftr li{margin-bottom:10px;font-size:15px}
+.soc{width:42px;height:42px;border:1px solid rgba(245,243,238,.2);border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#F5F3EE}
+.fab{display:none;position:sticky;bottom:0;z-index:30;gap:8px;padding:10px 12px 12px;background:rgba(245,243,238,.97);backdrop-filter:blur(8px);border-top:1px solid #DFDDD5}
+.fab a{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #DFDDD5;background:#fff;color:#252D29}
+.fab a.p{background:#354A40;color:#fff;border-color:#354A40;flex:1.4}
+.note{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#6E4A37;background:#F1E7E0;border:1px dashed #C9A48E;padding:6px 10px;border-radius:6px}
+.bg-dark .note{background:rgba(231,216,206,.08);color:#E7D8CE;border-color:rgba(231,216,206,.35)}
+.reveal{animation:rv .6s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pg *{animation:none!important;transition:none!important}}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center}
+.pager a,.pager span{min-width:44px;height:44px;display:grid;place-items:center;border:1px solid #DFDDD5;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:#fff}
+.pager .cur{background:#252D29;color:#fff;border-color:#252D29}
+.seg{display:inline-flex;gap:4px;padding:4px;background:#E9E5DC;border-radius:10px;flex-wrap:wrap}
+.seg button{height:40px;padding:0 16px;border:0;border-radius:7px;background:transparent;font-size:14px;font-weight:600;color:#5E645E;cursor:pointer}
+.seg button:hover{color:#252D29}
+.seg button.on{background:#fff;color:#252D29;box-shadow:0 1px 2px rgba(37,45,41,.12)}
+.pill{height:40px;padding:0 16px;border:1px solid #DFDDD5;border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:#252D29;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill:hover{border-color:#252D29}.pill.on{background:#252D29;color:#fff;border-color:#252D29}
+@container pg (max-width:1180px){
+ .nav{display:none}.burger{display:inline-flex}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hx{font-size:56px}.ar .hx{font-size:50px}.h1{font-size:44px}
+ .hide-t{display:none!important}
+ .t-stack{grid-template-columns:minmax(0,1fr)!important}
+ .t-stack>*{grid-column:1/-1!important}
+}
+@container pg (max-width:760px){
+ .wrap{padding-inline:20px}
+ .sec{padding-block:72px}.sec-m{padding-block:56px}.sec-s{padding-block:40px}
+ .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+ .g12>*{grid-column:1/-1!important;grid-row:auto!important}
+ .hx,.ar .hx{font-size:38px;line-height:1.18}.ar .hx{line-height:1.4}
+ .h1{font-size:34px}.h2{font-size:28px}.h3{font-size:22px}.h4{font-size:18px}
+ .lead{font-size:16px}
+ .hdr-in{height:68px}.logo small{display:none}
+ .hide-m{display:none!important}.show-m{display:flex!important}
+ .fab{display:flex}
+ .ftr{padding-bottom:12px}
+ .m-col{flex-direction:column!important;align-items:stretch!important}
+ .m-col>.btn{width:100%}
+ .between{flex-direction:column;align-items:flex-start}
+ .faq summary{font-size:17px;padding:20px 0}
+ .m-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .m-scroll{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}
+ .m-scroll>*{flex:0 0 82%;scroll-snap-align:start}
+}
+.show-m{display:none}
+</style><!--p3--><style>
+.subnav{position:sticky;top:80px;z-index:30;background:rgba(245,243,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid #DFDDD5;transition:top .25s}
+.hdr.sc ~ main .subnav{top:68px}
+.subnav-in{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.sn{height:40px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#5E645E;text-decoration:none;white-space:nowrap;border:0;background:none;cursor:pointer;flex:none}
+.sn:hover{color:#252D29;background:#E9E5DC}.sn.on{background:#252D29;color:#fff}
+.sn .cnt{font-size:12px;font-weight:500;opacity:.75}
+.anchor{scroll-margin-top:150px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.shead .col{gap:14px;max-width:680px}
+.svr{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid #DFDDD5;text-decoration:none;transition:background .2s}
+.svr .ph{height:92px;border-radius:10px}
+.svr:hover{background:rgba(233,229,220,.5)}.svr:hover .arr{background:#354A40;color:#fff;border-color:#354A40}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid #CFCBC1;display:grid;place-items:center;transition:all .2s;flex:none}
+.sc{text-decoration:none;display:flex;flex-direction:column;gap:16px}
+.sc:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sc:hover .ph-in{transform:scale(1.045)}
+.sc .ph{position:relative}
+.sct{text-decoration:none;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #DFDDD5;transition:border-color .2s,transform .2s}
+.sct:hover{border-color:#354A40;transform:translateY(-3px)}
+.lv{background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s;text-align:start;font:inherit;color:inherit;padding:0;cursor:pointer}
+.lv:hover{border-color:#354A40;transform:translateY(-4px)}
+.lv.sel{border-color:#354A40;box-shadow:inset 0 0 0 1px #354A40}
+.lv.dk{background:#252D29;color:#F5F3EE;border-color:#252D29}.lv.dk .txt,.lv.dk .mut{color:#C9CEC9}
+.tl{display:flex;flex-direction:column}
+.tl-i{display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;position:relative;padding-bottom:36px}
+.tl-i::before{content:"";position:absolute;top:48px;bottom:0;inset-inline-start:23px;width:1px;background:#CFCBC1}
+.tl-i:last-child::before{display:none}
+.tl-n{width:48px;height:48px;border-radius:50%;border:1px solid #252D29;background:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.tl-i:last-child .tl-n{background:#354A40;border-color:#354A40;color:#fff}
+.pstep{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.pstep::before{content:"";position:absolute;top:22px;inset-inline:22px;height:1px;background:#CFCBC1}
+.pstep li{display:flex;flex-direction:column;gap:16px;padding-inline-end:16px;position:relative}
+.pstep .n{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #252D29;display:grid;place-items:center;font-weight:700;font-size:14px}
+.mtbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden}
+.mtbl th,.mtbl td{padding:16px 18px;text-align:start;border-bottom:1px solid #EFEDE7;vertical-align:top}
+.mtbl thead th{background:#252D29;color:#F5F3EE;font-size:13px;font-weight:700}
+.mtbl tbody th{font-weight:700;background:#F5F3EE;white-space:nowrap}
+.mtbl tr:last-child td,.mtbl tr:last-child th{border-bottom:0}
+.tblw{overflow-x:auto;border-radius:14px}
+.car{overflow:hidden}
+.car-t{display:flex;gap:20px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.car-t>*{flex:0 0 calc((100% - 60px)/4)}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid #252D29;background:transparent;display:grid;place-items:center;cursor:pointer;color:#252D29}
+.cbtn:hover{background:#252D29;color:#fff}.cbtn[disabled]{opacity:.3;cursor:default;background:transparent;color:#252D29}
+.locc{text-decoration:none;display:flex;flex-direction:column;background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.locc:hover{border-color:#354A40;transform:translateY(-3px)}.locc:hover .ph-in{transform:scale(1.045)}
+.locc .lb{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.locr{text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid #DFDDD5;border-radius:12px;background:#fff;transition:all .2s}
+.locr:hover{border-color:#354A40;background:#F3F6F4}
+.chk-y{color:#287A5B}.chk-n{color:#9EA39D}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fsel{position:relative}
+.fsel select{height:42px;padding:0 38px 0 14px;border:1px solid #DFDDD5;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#252D29;appearance:none;-webkit-appearance:none;cursor:pointer}
+.ar .fsel select{padding:0 14px 0 38px}
+.fsel select:hover{border-color:#252D29}.fsel select.on{border-color:#354A40;background:#F3F6F4;color:#354A40}
+.fsel .ic{position:absolute;top:13px;inset-inline-end:12px;pointer-events:none}
+.achip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:#E9E5DC;font-size:13px;font-weight:600;border:0;cursor:pointer;color:#252D29}
+.ar .achip{padding:0 12px 0 6px}
+.achip:hover{background:#DFDDD5}
+.pg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px}
+.pgc{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.pgc .ph{position:relative}
+.pgc:hover .ph-in{transform:scale(1.045)}
+.pgc:hover .pj-view{opacity:1;transform:none}
+.pj-view{position:absolute;bottom:14px;inset-inline-end:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:8px;background:#F5F3EE;color:#252D29;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.skel{border-radius:14px;background:linear-gradient(90deg,#EFEDE7 0%,#E5E1D8 50%,#EFEDE7 100%);background-size:200% 100%;animation:sk 1.1s linear infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.empty{border:1px dashed #CFCBC1;border-radius:16px;padding:64px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.lbx{position:fixed;inset:0;z-index:90;background:rgba(22,28,25,.96);display:flex;flex-direction:column;color:#F5F3EE}
+.lbx-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.lbx-main{flex:1;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:16px;padding:0 24px 24px;min-height:0}
+.lbx-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(245,243,238,.3);background:transparent;color:#F5F3EE;display:grid;place-items:center;cursor:pointer}
+.lbx-btn:hover{background:rgba(245,243,238,.1)}
+.bsheet{position:fixed;inset-inline:0;bottom:0;z-index:61;background:#F5F3EE;border-radius:20px 20px 0 0;max-height:88%;display:flex;flex-direction:column}
+.bs-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #DFDDD5}
+.bs-b{padding:20px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+.bs-f{padding:14px 20px;border-top:1px solid #DFDDD5;display:grid;grid-template-columns:1fr 2fr;gap:10px;background:#fff}
+.optg{display:flex;flex-wrap:wrap;gap:8px}
+.ba{position:relative;border-radius:16px;overflow:hidden;height:560px;user-select:none}
+.ba .ph{position:absolute;inset:0;border-radius:0}
+.ba-a{position:absolute;inset:0}
+.ba-line{position:absolute;top:0;bottom:0;width:2px;background:#F5F3EE;z-index:3;pointer-events:none}
+.ba-knob{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;margin-inline-start:-23px;border-radius:50%;background:#F5F3EE;display:grid;place-items:center;color:#252D29;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba-l{position:absolute;top:16px;z-index:3;background:rgba(37,45,41,.8);color:#F5F3EE;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px}
+.infop{background:#fff;border:1px solid #DFDDD5;border-radius:16px;padding:8px 28px}
+.infop dl{margin:0}.infop .r{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #EFEDE7}
+.infop .r:last-child{border-bottom:0}
+.infop dt{color:#5E645E;font-size:14px}.infop dd{margin:0;font-weight:700;text-align:end}
+.gal-tabs{display:inline-flex;gap:4px;padding:4px;background:#E9E5DC;border-radius:10px}
+.gal-tabs button{height:42px;padding:0 18px;border:0;border-radius:7px;background:transparent;font-weight:600;font-size:14px;color:#5E645E;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.gal-tabs button.on{background:#fff;color:#252D29;box-shadow:0 1px 2px rgba(37,45,41,.12)}
+.gimg{border:0;padding:0;cursor:zoom-in;display:block;width:100%;background:none;text-align:start}
+.gimg .ph{height:100%}
+.gimg:hover .ph-in{transform:scale(1.03)}
+.gx{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:38px;height:38px;border-radius:8px;background:rgba(245,243,238,.92);color:#252D29;display:grid;place-items:center}
+.place{background:#252D29;color:#F5F3EE;border-radius:20px;overflow:hidden;position:relative}
+.ptype{background:#fff;border:1px solid #DFDDD5;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.badge-loc{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.srch{position:relative;max-width:560px}
+.srch input{height:60px;padding-inline-start:52px;font-size:17px;border-radius:12px}
+.srch .si{position:absolute;top:20px;inset-inline-start:18px;color:#5E645E;pointer-events:none}
+.srch-r{position:absolute;top:68px;inset-inline:0;background:#fff;border:1px solid #DFDDD5;border-radius:12px;box-shadow:0 24px 48px -24px rgba(37,45,41,.35);padding:8px;z-index:20}
+.srch-r a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:8px;text-decoration:none}
+.srch-r a:hover{background:#F5F3EE}
+.regbtn{cursor:pointer}
+@container pg (max-width:1180px){
+ .car-t>*{flex:0 0 calc((100% - 20px)/2)}
+ .car{overflow-x:auto;scroll-snap-type:x mandatory}.car-t{transform:none!important}.car-ctl{display:none!important}
+ .pstep{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px}.pstep::before{display:none}
+ .pg-grid>*{grid-column:span 6!important;margin-top:0!important}
+ .pg-grid .ph{height:380px!important}
+}
+@container pg (max-width:760px){
+ .subnav{top:68px}
+ .shead{flex-direction:column;align-items:flex-start;margin-bottom:28px}
+ .svr{grid-template-columns:84px minmax(0,1fr) 36px;gap:14px;padding:14px 0}.svr .ph{height:72px}.svr .arr{width:36px;height:36px}.svr .txt{display:none}
+ .car-t>*{flex:0 0 84%}
+ .pstep{grid-template-columns:minmax(0,1fr);row-gap:0}
+ .pstep::before{display:block;top:22px;bottom:22px;inset-inline-start:22px;inset-inline-end:auto;width:1px;height:auto}
+ .pstep li{flex-direction:row;gap:16px;padding-bottom:22px}
+ .tl-i{grid-template-columns:40px minmax(0,1fr);gap:16px;padding-bottom:28px}.tl-n{width:40px;height:40px}.tl-i::before{inset-inline-start:19px;top:40px}
+ .pg-grid{gap:32px}.pg-grid>*{grid-column:1 / -1!important}.pg-grid .ph{height:300px!important}
+ .ba{height:360px}
+ .car{overflow-x:auto;scroll-snap-type:x mandatory}.car-t{transform:none!important}.car-t>*{scroll-snap-align:start}
+ .lbx-main{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}.lbx-side{display:none}
+ .mtbl{min-width:640px}
+ .fbar-d{display:none!important}
+ .infop{padding:4px 20px}
+ .srch input{height:54px}
+}
+.fbar-m{display:none}
+@container pg (max-width:760px){.fbar-m{display:flex}}
+</style><style>
+.ac{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.ac .ph{position:relative}
+.ac:hover .ph-in{transform:scale(1.045)}
+.ac:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ac-cat{font-size:12px;font-weight:700;color:#8A5F48}
+.ar .ac-cat{font-size:13px}
+.ac-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#5E645E;align-items:center}
+.ac-meta span{display:inline-flex;align-items:center;gap:6px}
+.ac-h{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
+.ac-t{background:#E9E5DC;border-radius:14px;padding:28px;justify-content:space-between}
+.pop{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid #DFDDD5;text-decoration:none}
+.pop .n{font-size:32px;font-weight:700;color:#CFCBC1;line-height:1}
+.pop:hover .n{color:#354A40}.pop:hover h3{text-decoration:underline;text-underline-offset:4px}
+.bcat{text-decoration:none;border:1px solid #DFDDD5;border-radius:14px;background:#fff;padding:22px;display:flex;flex-direction:column;gap:12px;transition:all .2s}
+.bcat:hover{border-color:#354A40;transform:translateY(-3px)}
+.bcat.on{background:#252D29;color:#F5F3EE;border-color:#252D29}.bcat.on .mut{color:#C9CEC9}.bcat.on .chipi{background:rgba(245,243,238,.1);color:#F5F3EE}
+.prog{position:fixed;top:0;inset-inline-start:0;height:3px;background:#A8785E;z-index:70;transition:width .1s}
+.art{max-width:720px}
+.art p{font-size:18px;line-height:1.85;color:#2F3632;margin:0 0 22px}
+.ar .art p{line-height:2}
+.art h2{font-size:30px;line-height:1.25;font-weight:700;margin:56px 0 18px;letter-spacing:-.01em;scroll-margin-top:110px}
+.art h3{font-size:22px;font-weight:600;margin:36px 0 12px;scroll-margin-top:110px}
+.ar .art h2,.ar .art h3{line-height:1.5;letter-spacing:0}
+.art ul,.art ol{margin:0 0 24px;padding-inline-start:0;display:flex;flex-direction:column;gap:10px}
+.art ul li{display:flex;gap:12px;font-size:17px;line-height:1.7}
+.art ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:#A8785E;flex:none;margin-top:11px}
+.art ol{counter-reset:o}
+.art ol li{display:flex;gap:14px;font-size:17px;line-height:1.7;counter-increment:o}
+.art ol li::before{content:counter(o);width:28px;height:28px;border-radius:50%;border:1px solid #252D29;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.art mark{background:#E7D8CE;color:inherit;padding:1px 4px;border-radius:3px}
+.art figure{margin:36px 0}
+.art figcaption{font-size:13px;color:#5E645E;margin-top:10px;display:flex;gap:8px}
+.art blockquote{margin:40px 0;padding:8px 0;padding-inline-start:28px;border-inline-start:3px solid #A8785E;font-size:24px;line-height:1.55;font-weight:500;color:#252D29}
+.art blockquote cite{display:block;font-size:14px;font-style:normal;color:#5E645E;margin-top:12px;font-weight:600}
+.ibox{display:flex;gap:14px;padding:20px 22px;border-radius:12px;margin:28px 0;font-size:16px;line-height:1.7}
+.ibox.info{background:#DFE9F0;color:#2D4E66}.ibox.tip{background:#DCEFE6;color:#1F5E45}.ibox.warn{background:#F7EBD5;color:#6F4E12}
+.ibox b{display:block;margin-bottom:4px}
+.ilink{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid #DFDDD5;border-radius:12px;background:#fff;text-decoration:none;margin:28px 0;transition:border-color .2s}
+.ilink:hover{border-color:#354A40}
+.ilink .ph{width:88px;height:64px;border-radius:8px;flex:none}
+.icta{background:#252D29;color:#F5F3EE;border-radius:16px;padding:28px 30px;margin:40px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.icta p{color:#C9CEC9!important;margin:6px 0 0!important;font-size:15px!important;line-height:1.6!important}
+.isvc{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px;border:1px solid #DFDDD5;border-radius:14px;background:#fff;text-decoration:none;margin:28px 0}
+.isvc .ph{height:90px;border-radius:10px}
+.atbl{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid #DFDDD5;border-radius:12px;overflow:hidden}
+.atbl caption{caption-side:bottom;text-align:start;font-size:13px;color:#5E645E;padding-top:10px}
+.atbl th,.atbl td{padding:14px 16px;text-align:start;border-bottom:1px solid #EFEDE7;vertical-align:top}
+.atbl thead th{background:#F5F3EE;font-size:13px;font-weight:700}
+.atbl tr:last-child td{border-bottom:0}
+.toc{display:flex;flex-direction:column;border-inline-start:1px solid #DFDDD5}
+.toc a{padding:8px 16px;margin-inline-start:-1px;border-inline-start:2px solid transparent;font-size:14px;line-height:1.5;color:#5E645E;text-decoration:none}
+.toc a:hover{color:#252D29}
+.toc a.on{border-color:#354A40;color:#252D29;font-weight:700}
+.toc a.sub{padding-inline-start:30px;font-size:13px}
+.mtoc{display:none}
+.author{display:flex;gap:20px;align-items:flex-start;padding:28px;border:1px solid #DFDDD5;border-radius:16px;background:#fff}
+.avatar{width:64px;height:64px;border-radius:50%;background:#E9E5DC;display:grid;place-items:center;color:#5E645E;flex:none}
+.share{display:flex;gap:8px;flex-wrap:wrap}
+.share a,.share button{height:40px;padding:0 14px;border:1px solid #DFDDD5;border-radius:8px;background:#fff;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-decoration:none;color:#252D29;cursor:pointer}
+.share a:hover,.share button:hover{border-color:#252D29}
+.wz{background:#fff;border:1px solid #DFDDD5;border-radius:20px;overflow:hidden}
+.wz-h{padding:28px 36px;border-bottom:1px solid #EFEDE7}
+.wz-b{padding:36px}
+.wz-f{padding:20px 36px;border-top:1px solid #EFEDE7;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#FBFAF7}
+.wsteps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ws{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;text-align:start;font:inherit;cursor:pointer;color:#5E645E}
+.ws[disabled]{cursor:default}
+.ws .bar{height:4px;border-radius:2px;background:#EFEDE7}
+.ws.done .bar{background:#354A40}.ws.cur .bar{background:#A8785E}
+.ws span{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws.cur span{color:#252D29}
+.wq{font-size:28px;font-weight:700;line-height:1.3;margin:0}
+.ar .wq{line-height:1.5}
+.otile{border:1px solid #DFDDD5;border-radius:14px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:start;font:inherit;color:#252D29;position:relative;transition:border-color .15s,background .15s}
+.otile:hover{border-color:#9EA39D}
+.otile.sel{border-color:#354A40;background:#F3F6F4;box-shadow:inset 0 0 0 1px #354A40}
+.otile .ck{position:absolute;top:14px;inset-inline-end:14px;width:22px;height:22px;border-radius:6px;border:1.5px solid #9EA39D;display:grid;place-items:center;background:#fff}
+.otile .ck.r{border-radius:50%}
+.otile.sel .ck{background:#354A40;border-color:#354A40;color:#fff}
+.ochip{height:44px;padding:0 16px;border:1px solid #DFDDD5;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#252D29;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ochip:hover{border-color:#9EA39D}.ochip.sel{border-color:#354A40;background:#F3F6F4;box-shadow:inset 0 0 0 1px #354A40;color:#293B33}
+.errsum{display:flex;gap:12px;padding:14px 16px;border-radius:10px;background:#F6E1DF;color:#8E312D;font-size:14px;font-weight:600;margin-bottom:24px;align-items:center}
+.drop{border:1.5px dashed #CFCBC1;border-radius:14px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:#FBFAF7;transition:all .2s;position:relative}
+.drop.over{border-color:#354A40;background:#EEF2EF}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fitem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid #DFDDD5;border-radius:12px;background:#fff}
+.fitem.bad{border-color:#B74843;background:#FBF1F0}
+.fthumb{width:44px;height:44px;border-radius:8px;background:#E9E5DC;display:grid;place-items:center;color:#354A40;font-size:10px;font-weight:700}
+.upbar{height:4px;background:#EFEDE7;border-radius:2px;overflow:hidden;margin-top:6px}
+.upbar>span{display:block;height:100%;background:#354A40;transition:width .2s}
+.rv-s{border:1px solid #DFDDD5;border-radius:14px;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.rv-s dl{margin:0;display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 16px;font-size:14px}
+.rv-s dt{color:#5E645E}.rv-s dd{margin:0;font-weight:600}
+.side-c{background:#fff;border:1px solid #DFDDD5;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.cc{display:flex;gap:16px;align-items:flex-start;padding:22px;border:1px solid #DFDDD5;border-radius:14px;background:#fff;text-decoration:none;transition:border-color .2s}
+a.cc:hover{border-color:#354A40}
+.cc.na{border-style:dashed;background:transparent}
+.srow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #DFDDD5;text-decoration:none;align-items:center}
+.srow .ph{height:84px;border-radius:10px}
+.srow:hover h3{text-decoration:underline;text-underline-offset:4px}
+.srow mark{background:#E7D8CE;color:inherit;border-radius:3px;padding:0 2px}
+@container pg (max-width:1180px){.wsteps span{display:none}.side-sticky{position:static!important}}
+@container pg (max-width:760px){
+ .art p{font-size:17px}.art h2{font-size:24px;margin-top:44px}.art blockquote{font-size:20px}
+ .ac-h{grid-template-columns:minmax(0,1fr)}
+ .toc-d{display:none}.mtoc{display:block}
+ .isvc{grid-template-columns:80px minmax(0,1fr);}.isvc .arr{display:none}.isvc .ph{height:72px}
+ .atbl{min-width:560px}
+ .wz{border-radius:16px}.wz-h,.wz-b{padding:20px}.wz-f{padding:14px 16px;position:sticky;bottom:0;z-index:20}
+ .wq{font-size:22px}
+ .rv-s{flex-direction:column}.rv-s dl{grid-template-columns:minmax(0,1fr);gap:2px}.rv-s dd{margin-bottom:8px}
+ .srow{grid-template-columns:72px minmax(0,1fr);gap:14px}.srow .ph{height:64px}
+ .author{flex-direction:column}
+}
+</style><style>
+@keyframes sp{to{transform:rotate(360deg)}}
+.otile .ck svg{opacity:0}.otile.sel .ck svg{opacity:1}
+@container pg (max-width:1180px){.wz{grid-column:1 / -1!important}.wz-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container pg (max-width:760px){.wsteps{gap:4px}.wz-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.wz-grid .otile{flex-direction:row;align-items:center;padding:14px 16px}.wz-grid .otile .sm.mut{display:none}.wz-grid .otile .ck{position:static;order:3;margin-inline-start:auto}
+.wz-b .g.g3,.wz-b .g.g2{grid-template-columns:minmax(0,1fr)!important}.wz-f .btn{height:48px}}
+</style>
+</helmet>
+<div class="{{rootCls}}" dir="{{dir}}" lang="{{lang}}" style="width: 100%; min-height: 100vh">
+<a class="skip" href="#main">{{t.skip}}</a>
+<header class="{{hdrCls}}">
+<div class="wrap hdr-in">
+<a href="Home-AR.dc.html" aria-label="{{t.home}}" style="text-decoration: none"><span class="logo" style="color: #252D29"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="flex: none; display: block"><rect width="40" height="40" rx="8" fill="#354A40"></rect><path d="M9 9h22v22h-8M17 31H9V9M20 9v12h11" fill="none" stroke="#F5F3EE" stroke-width="2.6" stroke-linecap="square"></path></svg><span><b>{{t.brand}}</b><small style="color: #5E645E">{{t.tagline}}</small></span></span></a>
+<nav class="nav" aria-label="{{t.mainNav}}">
+<a href="Home-AR.dc.html" class="nl">{{t.nHome}}</a>
+<div class="dd-w" onMouseEnter="{{openSvc}}" onMouseLeave="{{closeDd}}">
+<button class="nl" aria-expanded="{{ddSvc}}" aria-haspopup="true" onClick="{{toggleSvc}}">{{t.nServices}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></button>
+<sc-if value="{{ddSvc}}" hint-placeholder-val="{{ false }}">
+<div class="dd mega reveal" role="menu">
+<sc-for list="{{svcs}}" as="s" hint-placeholder-count="9">
+<a class="mi" href="ServiceDetail.dc.html" role="menuitem"><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{s.ic}}"></path></svg></span><span><b>{{s.n}}</b><span>{{s.d}}</span></span></a>
+</sc-for>
+<div class="dd-foot"><span class="mut">{{t.needHelp}}</span><a class="lnk" href="Services.dc.html">{{t.allServices}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div>
+</div>
+</sc-if>
+</div>
+<a href="Projects.dc.html" class="nl">{{t.nProjects}}</a>
+<div class="dd-w" onMouseEnter="{{openArea}}" onMouseLeave="{{closeDd}}">
+<button class="nl" aria-expanded="{{ddArea}}" aria-haspopup="true" onClick="{{toggleArea}}">{{t.nAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></button>
+<sc-if value="{{ddArea}}" hint-placeholder-val="{{ false }}">
+<div class="dd reveal" style="width: 560px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 24px">
+<sc-for list="{{t.areaGroups}}" as="g" hint-placeholder-count="3">
+<div><div class="xs b mut" style="margin-bottom: 10px">{{g.g}}</div>
+<sc-for list="{{g.items}}" as="a" hint-placeholder-count="3"><a href="AreaDetail.dc.html" style="display: block; padding: 6px 0; font-size: 15px; text-decoration: none">{{a}}</a></sc-for></div>
+</sc-for>
+<div style="grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid #DFDDD5"><a class="lnk" href="Areas.dc.html">{{t.allAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div>
+</div>
+</sc-if>
+</div>
+<a href="About.dc.html" class="nl">{{t.nAbout}}</a>
+<a href="Blog.dc.html" class="nl">{{t.nBlog}}</a>
+<a href="Contact.dc.html" class="nl">{{t.nContact}}</a>
+</nav>
+<div class="hdr-act">
+<button class="lang" onClick="{{toggleLang}}" aria-label="{{t.switchLang}}" lang="{{otherCode}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.globe}}"></path></svg><span>{{t.otherLang}}</span></button>
+<a href="Search.dc.html" class="burger" style="display: inline-flex" aria-label="{{t.searchL}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.search}}"></path></svg></a>
+<a href="Quote.dc.html" class="btn btn-p btn-sm hide-m">{{t.ctaQuote}}</a>
+<button class="burger" aria-label="{{t.openMenu}}" aria-expanded="{{menuOpen}}" onClick="{{openMenu}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.menu}}"></path></svg></button>
+</div>
+</div>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="{{t.closeMenu}}" onClick="{{closeMenu}}"></button>
+<div class="drawer reveal" role="dialog" aria-modal="true" aria-label="{{t.mainNav}}">
+<div class="dr-h"><span class="logo" style="color: #252D29"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="flex: none; display: block"><rect width="40" height="40" rx="8" fill="#354A40"></rect><path d="M9 9h22v22h-8M17 31H9V9M20 9v12h11" fill="none" stroke="#F5F3EE" stroke-width="2.6" stroke-linecap="square"></path></svg><span><b>{{t.brand}}</b><small style="color: #5E645E">{{t.tagline}}</small></span></span><button class="burger" style="display: inline-flex" aria-label="{{t.closeMenu}}" onClick="{{closeMenu}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.x}}"></path></svg></button></div>
+<nav class="dr-l" aria-label="{{t.mainNav}}">
+<a href="Home-AR.dc.html">{{t.nHome}}</a>
+<a href="Services.dc.html">{{t.nServices}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></a>
+<div class="dr-sub"><sc-for list="{{svcs}}" as="s" hint-placeholder-count="9"><a href="ServiceDetail.dc.html">{{s.n}}</a></sc-for></div>
+<a href="Projects.dc.html">{{t.nProjects}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="Areas.dc.html">{{t.nAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="About.dc.html">{{t.nAbout}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="Blog.dc.html">{{t.nBlog}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="Contact.dc.html">{{t.nContact}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+</nav>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+<a href="Quote.dc.html" class="btn btn-p">{{t.ctaQuote}}</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><a href="tel:" class="btn btn-q"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg>{{t.ctaCall}}</a><a href="https://wa.me/" class="btn btn-q"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg>{{t.ctaWa}}</a></div>
+<button class="lang" style="justify-content: center" onClick="{{toggleLang}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.globe}}"></path></svg>{{t.otherLang}}</button>
+</div>
+</div>
+</sc-if>
+<main id="main">
+
+<section class="wrap" style="padding-block: 28px 40px"><nav aria-label="breadcrumb"><ol class="crumb"><li><a href="Home-AR.dc.html">{{t.crumbHome}}</a></li><sc-for list="{{crumbs}}" as="c" hint-placeholder-count="2"><li class="row" style="gap: 8px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg><sc-if value="{{c.h}}" hint-placeholder-val="{{ true }}"><a href="{{c.h}}">{{c.n}}</a></sc-if><sc-if value="{{c.cur}}" hint-placeholder-val="{{ false }}"><span aria-current="page">{{c.n}}</span></sc-if></li></sc-for></ol></nav>
+<div class="between" style="margin-top: 32px; align-items: flex-end"><div class="col" style="gap: 14px; max-width: 720px"><span class="eyebrow">{{t.hE}}</span><h1 class="h1">{{t.hT}}</h1><p class="lead">{{t.hD}}</p></div><span class="tag line hide-m"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.clock}}"></path></svg>{{t.time}}</span></div>
+</section>
+<section class="wrap" style="padding-bottom: 96px">
+<div class="g g12 t-stack" style="gap: 32px; align-items: start">
+<div class="wz" style="grid-column: span 8" id="wizard">
+<div class="wz-h"><div class="between" style="align-items: center; margin-bottom: 16px"><span class="sm b">{{stepOf}} · {{stepName}}</span><span class="xs mut">{{pct}}</span></div>
+<nav class="wsteps" aria-label="progress"><sc-for list="{{wsteps}}" as="w" hint-placeholder-count="7"><button type="button" class="{{w.cls}}" disabled="{{w.dis}}" onClick="{{w.go}}" aria-current="{{w.cur}}"><span class="bar"></span><span>{{w.n}}</span></button></sc-for></nav></div>
+<div class="wz-b">
+<sc-if value="{{showSum}}" hint-placeholder-val="{{ false }}"><div class="errsum" role="alert"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eSum}}</div></sc-if>
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}"><fieldset style="border: 0; margin: 0; padding: 0"><legend class="wq">{{t.q1}}</legend>
+<div class="g g3 wz-grid" style="gap: 14px; margin-top: 28px"><sc-for list="{{ptypes}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.go}}"><span class="ck r"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.check}}"></path></svg></span><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{o.ic}}"></path></svg></span><b style="font-size: 17px">{{o.n}}</b><span class="sm mut">{{o.d}}</span></button></sc-for></div>
+<div style="margin-top: 12px"><sc-if value="{{e.type}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eType}}</span></sc-if></div>
+<sc-if value="{{typeOther}}" hint-placeholder-val="{{ false }}"><div class="fld" style="margin-top: 20px; max-width: 480px"><label class="lbl" for="q-to">{{t.otherType}} <span style="color: #B74843">*</span></label><input id="q-to" class="{{cls.typeOther}}" value="{{d.typeOther}}" onChange="{{on.typeOther}}"><sc-if value="{{e.typeOther}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eTypeOther}}</span></sc-if></div></sc-if>
+</fieldset></sc-if><sc-if value="{{s2}}" hint-placeholder-val="{{ false }}"><fieldset style="border: 0; margin: 0; padding: 0"><legend class="wq">{{t.q2}}</legend><p class="sm mut" style="margin-top: 8px">{{t.q2h}} <b style="color: #354A40">{{svcCount}} {{t.selected}}</b></p>
+<div class="g g4 wz-grid" style="gap: 12px; margin-top: 24px"><sc-for list="{{svcOpts}}" as="o" hint-placeholder-count="11"><button type="button" class="{{o.cls}}" role="checkbox" aria-checked="{{o.on}}" onClick="{{o.go}}" style="padding: 16px; gap: 10px"><span class="ck"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.check}}"></path></svg></span><span style="color: #354A40"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{o.ic}}"></path></svg></span><b class="sm" style="font-size: 15px">{{o.n}}</b></button></sc-for></div>
+<div style="margin-top: 12px"><sc-if value="{{e.svc}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eSvc}}</span></sc-if></div>
+<sc-if value="{{svcOther}}" hint-placeholder-val="{{ false }}"><div class="fld" style="margin-top: 20px"><label class="lbl" for="q-so">{{t.otherSvc}} <span style="color: #B74843">*</span></label><input id="q-so" class="{{cls.svcOther}}" value="{{d.svcOther}}" onChange="{{on.svcOther}}"><sc-if value="{{e.svcOther}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eSvcOther}}</span></sc-if></div></sc-if>
+</fieldset></sc-if><sc-if value="{{s3}}" hint-placeholder-val="{{ false }}"><h2 class="wq">{{t.q3}}</h2>
+<div class="g g3" style="gap: 20px; margin-top: 28px">
+<div class="fld"><label class="lbl" for="q-g">{{t.gov}} <span style="color: #B74843">*</span></label><div class="sel-w"><select id="q-g" class="{{cls.gov}}" value="{{d.gov}}" onChange="{{on.gov}}" disabled="{{d.notListed}}"><option value="">{{t.pick}}</option><sc-for list="{{govs}}" as="g" hint-placeholder-count="3"><option value="{{g.k}}">{{g.n}}</option></sc-for></select><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></div><sc-if value="{{e.gov}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eGov}}</span></sc-if></div>
+<div class="fld"><label class="lbl" for="q-c">{{t.city}} <span style="color: #B74843">*</span></label><div class="sel-w"><select id="q-c" class="{{cls.city}}" value="{{d.city}}" onChange="{{on.city}}" disabled="{{cityDis}}"><option value="">{{cityPh}}</option><sc-for list="{{cities}}" as="c" hint-placeholder-count="5"><option value="{{c.k}}">{{c.n}}</option></sc-for></select><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></div><sc-if value="{{e.city}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eCity}}</span></sc-if></div>
+<div class="fld"><label class="lbl" for="q-d">{{t.district}} <span class="opt">{{t.opt}}</span></label><input id="q-d" class="inp" value="{{d.district}}" onChange="{{on.district}}" disabled="{{d.notListed}}"></div>
+</div>
+<sc-if value="{{covered}}" hint-placeholder-val="{{ false }}"><p class="row sm" style="gap: 8px; color: #287A5B; font-weight: 600; margin-top: 16px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.check}}"></path></svg>{{t.covered}}</p></sc-if>
+<label class="row sm" style="gap: 10px; margin-top: 24px; cursor: pointer"><input type="checkbox" checked="{{d.notListed}}" onChange="{{on.notListed}}" style="width: 20px; height: 20px; accent-color: #354A40">{{t.notListed}}</label>
+<sc-if value="{{d.notListed}}" hint-placeholder-val="{{ false }}"><div class="fld" style="margin-top: 16px"><label class="lbl" for="q-l">{{t.notListedT}} <span style="color: #B74843">*</span></label><input id="q-l" class="{{cls.locText}}" value="{{d.locText}}" onChange="{{on.locText}}"><sc-if value="{{e.locText}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eLocText}}</span></sc-if><p class="ibox info" style="margin: 8px 0 0; font-size: 14px">{{t.notListedN}}</p></div></sc-if>
+</sc-if><sc-if value="{{s4}}" hint-placeholder-val="{{ false }}"><h2 class="wq">{{t.q4}}</h2>
+<div class="col" style="gap: 28px; margin-top: 28px">
+<div class="fld" style="max-width: 280px"><label class="lbl" for="q-sz">{{t.size}} <span style="color: #B74843">*</span></label><div style="position: relative"><input id="q-sz" type="number" min="10" inputmode="numeric" dir="ltr" class="{{cls.size}}" value="{{d.size}}" onChange="{{on.size}}" placeholder="150" style="padding-inline-end: 52px"><span class="sm mut" style="position: absolute; top: 15px; inset-inline-end: 16px">{{t.sqm}}</span></div><sc-if value="{{e.size}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eSize}}</span></sc-if></div>
+<div class="fld"><span class="lbl">{{t.level}} <span style="color: #B74843">*</span></span><div class="row" style="gap: 8px; flex-wrap: wrap"><sc-for list="{{levels}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div><sc-if value="{{e.level}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eLevel}}</span></sc-if></div>
+<div class="fld"><span class="lbl">{{t.budget}} <span class="opt">{{t.opt}}</span></span><div class="row" style="gap: 8px; flex-wrap: wrap"><sc-for list="{{budgets}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div><span class="hint">{{t.budgetNote}}</span></div>
+<div class="fld"><span class="lbl">{{t.start}} <span class="opt">{{t.opt}}</span></span><div class="row" style="gap: 8px; flex-wrap: wrap"><sc-for list="{{starts}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div><div class="row" style="gap: 10px; margin-top: 4px"><label class="sm mut" for="q-m">{{t.month}}</label><input id="q-m" type="month" class="inp" style="height: 44px; width: 200px" value="{{d.month}}" onChange="{{on.month}}"></div></div>
+<div class="fld"><label class="lbl" for="q-n">{{t.details}} <span class="opt">{{t.opt}}</span></label><textarea id="q-n" class="inp" value="{{d.notes}}" onChange="{{on.notes}}"></textarea></div>
+</div></sc-if><sc-if value="{{s5}}" hint-placeholder-val="{{ false }}"><h2 class="wq">{{t.q5}}</h2><p class="sm mut" style="margin-top: 8px">{{t.q5h}}</p>
+<div class="{{dropCls}}" style="margin-top: 24px" onDragOver="{{dragOver}}" onDragLeave="{{dragLeave}}" onDrop="{{drop}}">
+<input type="file" multiple="" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange="{{pick}}" aria-label="{{t.dropT}}">
+<span class="chipi" style="background: #fff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.upload}}"></path></svg></span><b>{{dropLabel}}</b><span class="sm mut">{{t.dropD}}</span><span class="xs mut">{{t.kinds}}</span></div>
+<button type="button" class="lnk" style="background: none; border: 0; border-bottom: 1px solid; cursor: pointer; margin-top: 14px; font-size: 13px" onClick="{{sample}}">{{t.sampleFiles}}</button>
+<ul class="col" style="gap: 10px; margin-top: 20px"><sc-for list="{{files}}" as="f" hint-placeholder-count="3"><li class="{{f.cls}}"><span class="fthumb">{{f.kind}}</span><div style="min-width: 0"><div class="row" style="gap: 10px; justify-content: space-between"><b class="sm" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis" dir="ltr">{{f.name}}</b><span class="xs mut" dir="ltr" style="white-space: nowrap">{{f.size}}</span></div>
+<sc-if value="{{f.up}}" hint-placeholder-val="{{ false }}"><div class="upbar"><span style="width: {{f.pct}}"></span></div><span class="xs mut">{{t.uploading}} {{f.pct}}</span></sc-if>
+<sc-if value="{{f.ok}}" hint-placeholder-val="{{ false }}"><span class="xs row" style="gap: 6px; color: #287A5B; font-weight: 600"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.check}}"></path></svg>{{t.done}}</span></sc-if>
+<sc-if value="{{f.bad}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{f.msg}}</span></sc-if></div>
+<div class="row" style="gap: 6px"><sc-if value="{{f.canRetry}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-q btn-sm" style="height: 36px; padding: 0 12px" onClick="{{f.retry}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.refresh}}"></path></svg>{{t.retry}}</button></sc-if><button type="button" class="btn btn-q" style="width: 36px; height: 36px; padding: 0" aria-label="{{t.remove}} {{f.name}}" onClick="{{f.rm}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.x}}"></path></svg></button></div></li></sc-for></ul>
+</sc-if><sc-if value="{{s6}}" hint-placeholder-val="{{ false }}"><h2 class="wq">{{t.q6}}</h2>
+<div class="g g2" style="gap: 20px; margin-top: 28px">
+<div class="fld"><label class="lbl" for="q-nm">{{t.name}} <span style="color: #B74843">*</span></label><input id="q-nm" class="{{cls.name}}" value="{{d.name}}" onChange="{{on.name}}" autocomplete="name"><sc-if value="{{e.name}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eName}}</span></sc-if></div>
+<div class="fld"><label class="lbl" for="q-ph">{{t.phone}} <span style="color: #B74843">*</span></label><input id="q-ph" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01X XXXX XXXX" class="{{cls.phone}}" value="{{d.phone}}" onChange="{{on.phone}}"><sc-if value="{{e.phone}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.ePhone}}</span></sc-if></div>
+<label class="row sm" style="gap: 10px; cursor: pointer; grid-column: 1 / -1"><input type="checkbox" checked="{{d.same}}" onChange="{{on.same}}" style="width: 20px; height: 20px; accent-color: #354A40">{{t.same}}</label>
+<sc-if value="{{waField}}" hint-placeholder-val="{{ false }}"><div class="fld"><label class="lbl" for="q-wa">{{t.wa}} <span style="color: #B74843">*</span></label><input id="q-wa" dir="ltr" inputmode="tel" placeholder="01X XXXX XXXX" class="{{cls.wa}}" value="{{d.wa}}" onChange="{{on.wa}}"><sc-if value="{{e.wa}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eWa}}</span></sc-if></div></sc-if>
+<div class="fld"><label class="lbl" for="q-em">{{t.email}} <span class="opt">{{t.opt}}</span></label><input id="q-em" dir="ltr" inputmode="email" placeholder="name@example.com" class="{{cls.email}}" value="{{d.email}}" onChange="{{on.email}}"><sc-if value="{{e.email}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eEmail}}</span></sc-if></div>
+<div class="fld" style="grid-column: 1 / -1"><span class="lbl">{{t.method}} <span style="color: #B74843">*</span></span><div class="row" style="gap: 10px; flex-wrap: wrap"><sc-for list="{{methods}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.go}}" style="height: 52px; padding: 0 20px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{o.ic}}"></path></svg>{{o.n}}</button></sc-for></div><sc-if value="{{e.method}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eMethod}}</span></sc-if></div>
+<div style="grid-column: 1 / -1"><label class="row sm" style="gap: 12px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{d.consent}}" onChange="{{on.consent}}" style="width: 20px; height: 20px; accent-color: #354A40; flex: none; margin-top: 2px"><span>{{t.consent}} <span style="color: #B74843">*</span></span></label><sc-if value="{{e.consent}}" hint-placeholder-val="{{ false }}"><span class="emsg"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.eConsent}}</span></sc-if></div>
+</div></sc-if><sc-if value="{{s7}}" hint-placeholder-val="{{ false }}"><h2 class="wq">{{t.q7}}</h2>
+<sc-if value="{{fail}}" hint-placeholder-val="{{ false }}"><div class="errsum" role="alert" style="margin-top: 20px; align-items: flex-start"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg><div><b style="display: block">{{t.failT}}</b><span style="font-weight: 500">{{t.failD}}</span></div></div></sc-if>
+<sc-if value="{{okSent}}" hint-placeholder-val="{{ false }}"><div role="status" class="col" style="gap: 12px; align-items: flex-start; margin-top: 20px; padding: 24px; border-radius: 14px; background: #F3F8F5; border: 1px solid #B9DCCB"><span class="chipi" style="background: #DCEFE6; color: #287A5B"><svg class="ic ic-l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.check}}"></path></svg></span><b class="h4">{{t.okT}}</b><p class="sm mut">{{t.okD}}</p><a href="ThankYou.dc.html" class="btn btn-p btn-sm">{{t.okB}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div></sc-if>
+<div class="col" style="gap: 12px; margin-top: 24px"><sc-for list="{{review}}" as="r" hint-placeholder-count="6"><div class="rv-s"><div style="flex: 1; min-width: 0"><b class="sm" style="display: block; margin-bottom: 10px">{{r.h}}</b><dl><sc-for list="{{r.rows}}" as="x" hint-placeholder-count="2"><dt>{{x.k}}</dt><dd>{{x.v}}</dd></sc-for></dl></div><button type="button" class="btn btn-q btn-sm" style="height: 36px" onClick="{{r.edit}}" aria-label="{{t.edit}} {{r.h}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.pen}}"></path></svg>{{t.edit}}</button></div></sc-for></div>
+<label class="row xs mut" style="gap: 8px; cursor: pointer; padding: 8px 10px; border: 1px dashed #CFCBC1; border-radius: 8px; margin-top: 16px"><input type="checkbox" checked="{{simFail}}" onChange="{{toggleFail}}" style="accent-color: #A8785E">{{t.proto}}</label>
+</sc-if>
+</div>
+<div class="wz-f">
+<sc-if value="{{hasPrev}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-q btn-sm" onClick="{{prev}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{back}}"></path></svg>{{t.prev}}</button></sc-if><sc-if value="{{noPrev}}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+<div class="row" style="gap: 10px">
+<sc-if value="{{s5}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-q btn-sm" onClick="{{next}}">{{t.skip}}</button></sc-if>
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-p btn-sm" onClick="{{next}}">{{t.next}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></button></sc-if>
+<sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-p btn-sm" onClick="{{submit}}" disabled="{{subDis}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: sp .8s linear infinite"></span>{{t.sending}}</sc-if><sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">{{t.submit}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.send}}"></path></svg></sc-if></button></sc-if>
+</div></div>
+</div>
+<aside style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 110px" class="side-sticky">
+<div class="side-c"><b class="h4" style="font-size: 18px">{{t.sideT}}</b><ol class="col" style="gap: 14px"><sc-for list="{{side}}" as="x" hint-placeholder-count="3"><li class="row" style="gap: 14px; align-items: flex-start"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #252D29; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none">{{x.n}}</span><span><b class="sm" style="display: block">{{x.t}}</b><span class="sm mut">{{x.d}}</span></span></li></sc-for></ol></div>
+<div class="side-c" style="background: #252D29; color: #F5F3EE; border: 0"><b>{{t.sideC}}</b><a href="https://wa.me/" class="btn btn-w btn-sm"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg>{{t.ctaWa}}</a><a href="tel:" class="btn btn-g btn-sm"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg>{{t.ctaCall}}</a></div>
+<div class="row sm" style="gap: 12px; align-items: flex-start; padding: 4px"><span style="color: #354A40"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.lock}}"></path></svg></span><span><b style="display: block">{{t.privT}}</b><span class="mut">{{t.privD}}</span></span></div>
+<p class="note"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.info}}"></path></svg>{{t.trustNote}}</p>
+</aside>
+</div></section>
+
+</main>
+<footer class="ftr">
+<div class="wrap" style="padding-block: 80px 32px">
+<div class="g g12" style="gap: 40px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
+<span class="logo" style="color: #F5F3EE"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="flex: none; display: block"><rect width="40" height="40" rx="8" fill="#354A40"></rect><path d="M9 9h22v22h-8M17 31H9V9M20 9v12h11" fill="none" stroke="#F5F3EE" stroke-width="2.6" stroke-linecap="square"></path></svg><span><b>{{t.brand}}</b><small style="color: #AEB4AE">{{t.tagline}}</small></span></span>
+<p class="sm" style="line-height: 1.8; max-width: 340px">{{t.fDesc}}</p>
+<div class="row" style="gap: 8px"><a class="soc" href="#" aria-label="Facebook">Fb</a><a class="soc" href="#" aria-label="Instagram">Ig</a><a class="soc" href="#" aria-label="YouTube">Yt</a><a class="soc" href="#" aria-label="TikTok">Tk</a><a class="soc" href="#" aria-label="LinkedIn">In</a></div>
+</div>
+<div style="grid-column: span 3"><h4>{{t.fServices}}</h4><ul><sc-for list="{{svcs}}" as="s" hint-placeholder-count="9"><li><a href="ServiceDetail.dc.html">{{s.n}}</a></li></sc-for></ul></div>
+<div style="grid-column: span 2"><h4>{{t.fPages}}</h4><ul><sc-for list="{{t.pages}}" as="p" hint-placeholder-count="5"><li><a href="{{p.h}}">{{p.n}}</a></li></sc-for></ul>
+<h4 style="margin-top: 28px">{{t.fAreas}}</h4><ul><sc-for list="{{areasFlat}}" as="a" hint-placeholder-count="6"><li><a href="AreaDetail.dc.html">{{a}}</a></li></sc-for></ul></div>
+<div style="grid-column: span 3"><h4>{{t.fContact}}</h4>
+<ul>
+<li><a class="row" style="gap: 10px" href="tel:"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg><span dir="ltr">{{t.phone}}</span></a></li>
+<li><a class="row" style="gap: 10px" href="https://wa.me/"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg><span>{{t.wa}}</span></a></li>
+<li><a class="row" style="gap: 10px" href="mailto:"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.mail}}"></path></svg><span>{{t.email}}</span></a></li>
+<li class="row" style="gap: 10px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.clock}}"></path></svg><span>{{t.hours}}</span></li>
+</ul>
+<a href="Quote.dc.html" class="btn btn-w btn-sm" style="margin-top: 12px">{{t.ctaQuote}}</a>
+</div>
+</div>
+<hr class="rule" style="background: rgba(245,243,238,.12); margin: 56px 0 24px">
+<div class="between sm" style="align-items: center"><span>{{t.copy}}</span>
+<div class="row" style="flex-wrap: wrap; gap: 20px"><a href="Utility.dc.html">{{t.privacy}}</a><a href="Utility.dc.html">{{t.terms}}</a><a href="Utility.dc.html">{{t.cookies}}</a><button class="lang" style="color: #F5F3EE; border-color: rgba(245,243,238,.25)" onClick="{{toggleLang}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.globe}}"></path></svg>{{t.otherLang}}</button></div></div>
+</div>
+</footer>
+<nav class="fab" aria-label="{{t.fContact}}"><a href="tel:"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg>{{t.ctaCall}}</a><a href="https://wa.me/"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg>{{fabWa}}</a><a class="p" href="Quote.dc.html">{{t.ctaQuote}}</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang": {"editor": "enum", "options": ["ar", "en"], "default": "ar"}, "$preview": {"width": 1440, "height": 900}}'>
+const I = {"phone": "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z", "msg": "M7.9 20A9 9 0 1 0 4 16.1L2 22Z", "arrowR": "M5 12h14M12 5l7 7-7 7", "arrowL": "M19 12H5M12 19l-7-7 7-7", "chevD": "m6 9 6 6 6-6", "chevR": "m9 18 6-6-6-6", "chevL": "m15 18-6-6 6-6", "chevU": "m18 15-6-6-6 6", "menu": "M4 6h16M4 12h16M4 18h16", "x": "M18 6 6 18M6 6l12 12", "search": "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3", "globe": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z", "pin": "M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "check": "M20 6 9 17l-5-5", "plus": "M5 12h14M12 5v14", "minus": "M5 12h14", "mail": "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7", "clock": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2", "zap": "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z", "drop": "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z", "brush": "M16 2H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM18 5h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8v3M10 14h4v8h-4z", "layers": "m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5", "grid": "M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18", "panels": "M3 3h18v18H3zM3 9h18M9 21V9", "ruler": "M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0zM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2", "wrench": "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z", "building": "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4", "shield": "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4", "dash": "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z", "inbox": "M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z", "folder": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z", "map": "M14.1 5.9 9 3.5 3.6 5.8A1 1 0 0 0 3 6.7v13.4l6-2.6 6 2.6 5.4-2.3a1 1 0 0 0 .6-.9V3.5l-6 2.4zM9 3.5v14M15 6v14", "target": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "brief": "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z", "pen": "M12 20h9M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z", "file": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M9 13h6M9 17h4", "image": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21", "form": "M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01", "redirect": "M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5", "chart": "M3 3v18h18M18 17V9M13 17V5M8 17v-3", "users": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75", "sliders": "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6", "bell": "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0", "filter": "M22 3H2l8 9.46V19l4 2v-8.54z", "download": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3", "upload": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12", "more": "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z", "trash": "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", "cal": "M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18", "user": "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "eye": "M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "link": "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", "lock": "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4", "alert": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 8v4M12 16h.01", "info": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01", "expand": "M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3", "area": "M3 3h18v18H3zM3 9h4M3 15h4M9 3v4M15 3v4", "quote": "M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z", "star": "M11.5 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z", "copy": "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", "list": "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01", "refresh": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5", "logout": "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9", "send": "M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11zM21.85 2.15 10.91 13.09", "home": "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "sparkle": "M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1", "palette": "M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22zM7.5 10.5h.01M10.5 7.5h.01M15.5 7.5h.01M17.5 11.5h.01", "code": "m16 18 6-6-6-6M8 6l-6 6 6 6"};
+const C = {"ar": {"skip": "تخطي إلى المحتوى", "home": "الصفحة الرئيسية", "mainNav": "التنقل الرئيسي", "brand": "اسم الشركة", "tagline": "تشطيب · تصميم · صيانة", "nHome": "الرئيسية", "nServices": "الخدمات", "nProjects": "أعمالنا", "nAreas": "مناطق الخدمة", "nAbout": "من نحن", "nBlog": "المدونة", "nContact": "تواصل معنا", "otherLang": "English", "switchLang": "Switch to English", "openMenu": "فتح القائمة", "closeMenu": "إغلاق القائمة", "ctaQuote": "اطلب عرض سعر", "ctaExplore": "استكشف أعمالنا", "ctaCall": "اتصل بنا", "ctaWa": "تواصل عبر واتساب", "ctaVisit": "اطلب معاينة الآن", "discover": "اكتشف الخدمة", "viewProject": "عرض المشروع", "viewAll": "عرض الكل", "readMore": "اقرأ المزيد", "allServices": "كل الخدمات", "allAreas": "كل المناطق", "needHelp": "غير متأكد من الخدمة المناسبة؟", "phLabel": "صورة مؤقتة", "sample": "بيانات تجريبية للعرض", "fDesc": "شركة تشطيبات وتصميم داخلي وصيانة في القاهرة والجيزة والمدن الجديدة. نعمل بخطة واضحة ومتابعة في كل مرحلة.", "fServices": "الخدمات", "fPages": "روابط مهمة", "fAreas": "مناطق الخدمة", "fContact": "تواصل", "phone": "[رقم الهاتف]", "wa": "[رقم واتساب]", "email": "[البريد الإلكتروني]", "hours": "[مواعيد العمل]", "privacy": "سياسة الخصوصية", "terms": "الشروط والأحكام", "cookies": "تفضيلات ملفات الارتباط", "copy": "© 2026 اسم الشركة. جميع الحقوق محفوظة.", "pages": [{"n": "من نحن", "h": "About.dc.html"}, {"n": "أعمالنا", "h": "Projects.dc.html"}, {"n": "المدونة", "h": "Blog.dc.html"}, {"n": "اطلب عرض سعر", "h": "Quote.dc.html"}, {"n": "تواصل معنا", "h": "Contact.dc.html"}, {"n": "البحث", "h": "Search.dc.html"}], "svcs": [{"k": "apt", "icon": "layers", "n": "تشطيب الشقق بالكامل", "d": "من المحارة والتأسيس حتى التسليم، بالمستوى الذي يناسب ميزانيتك.", "v": "v1"}, {"k": "villa", "icon": "building", "n": "تشطيب الفلل", "d": "تشطيب داخلي وخارجي بتنسيق كامل بين كل التخصصات.", "v": "v3"}, {"k": "elec", "icon": "zap", "n": "الأعمال الكهربائية", "d": "تأسيس وتشطيب كهرباء آمن ومنظم، من اللوحات حتى الإنارة.", "v": "v5"}, {"k": "plumb", "icon": "drop", "n": "أعمال السباكة", "d": "شبكات مياه وصرف مختبرة بالضغط وتركيب الأدوات الصحية.", "v": "v8"}, {"k": "paint", "icon": "brush", "n": "الدهانات والديكورات", "d": "معالجة الحوائط وأنظمة الدهانات والتشطيبات الديكورية.", "v": "v6"}, {"k": "gyps", "icon": "panels", "n": "الجبس بورد", "d": "أسقف وقواطيع وتفاصيل إضاءة مخفية بتنفيذ دقيق.", "v": "v9"}, {"k": "floor", "icon": "grid", "n": "الأرضيات والسيراميك", "d": "سيراميك وبورسلين ورخام وباركيه بمناسيب منضبطة.", "v": "v2"}, {"k": "design", "icon": "ruler", "n": "التصميم الداخلي", "d": "مساحات عملية وجميلة بمخططات وتصورات قبل التنفيذ.", "v": "v4"}, {"k": "reno", "icon": "wrench", "n": "الترميم والصيانة", "d": "تجديد الوحدات القائمة وصيانة دورية أو طارئة.", "v": "v7"}], "areaGroups": [{"g": "القاهرة", "items": ["القاهرة", "مدينة نصر", "المعادي"]}, {"g": "الجيزة", "items": ["الجيزة", "الشيخ زايد", "6 أكتوبر"]}, {"g": "المدن الجديدة", "items": ["القاهرة الجديدة", "التجمع الخامس", "العاصمة الإدارية الجديدة", "مدينتي", "الشروق", "العبور"]}], "searchL": "البحث في الموقع", "qfTitle": "اطلب عرض سعر مجاني", "qfText": "اترك بياناتك وسيتواصل معك مسؤول المشروعات خلال يوم عمل.", "qfName": "الاسم بالكامل", "qfPhone": "رقم الهاتف", "qfSvc": "الخدمة المطلوبة", "qfArea": "المنطقة", "qfSend": "إرسال الطلب", "qfPick": "اختر من القائمة", "qfErr": "من فضلك أدخل رقم هاتف مصري صحيح من 11 رقمًا يبدأ بـ 01", "qfOk": "تم استلام طلبك", "qfOkT": "سنتواصل معك قريبًا لتحديد موعد المعاينة.", "qfPriv": "بإرسال الطلب أنت توافق على سياسة الخصوصية.", "qfFull": "نموذج تفصيلي متعدد الخطوات", "crumbHome": "الرئيسية", "faqTitleS": "أسئلة شائعة", "related": "خدمات ذات صلة", "phPhone": "01X XXXX XXXX", "ctaTitle": "جاهز تبدأ مشروعك؟", "ctaText": "شاركنا تفاصيل مشروعك ودعنا نساعدك في اختيار الحل المناسب."}, "en": {"skip": "Skip to content", "home": "Home page", "mainNav": "Main navigation", "brand": "Company Name", "tagline": "Finishing · Design · Maintenance", "nHome": "Home", "nServices": "Services", "nProjects": "Our Projects", "nAreas": "Areas We Serve", "nAbout": "About Us", "nBlog": "Blog", "nContact": "Contact", "otherLang": "العربية", "switchLang": "التبديل إلى العربية", "openMenu": "Open menu", "closeMenu": "Close menu", "ctaQuote": "Request a Quote", "ctaExplore": "Explore Our Projects", "ctaCall": "Call Us", "ctaWa": "Chat on WhatsApp", "ctaVisit": "Book a Site Visit", "discover": "Discover service", "viewProject": "View project", "viewAll": "View all", "readMore": "Read more", "allServices": "All services", "allAreas": "All areas", "needHelp": "Not sure which service you need?", "phLabel": "Placeholder image", "sample": "Sample data for layout", "fDesc": "Finishing, interior design and maintenance across Cairo, Giza and the new cities. A clear plan, and follow-up at every stage.", "fServices": "Services", "fPages": "Company", "fAreas": "Areas we serve", "fContact": "Contact", "phone": "[Phone number]", "wa": "[WhatsApp number]", "email": "[Email address]", "hours": "[Working hours]", "privacy": "Privacy Policy", "terms": "Terms & Conditions", "cookies": "Cookie Preferences", "copy": "© 2026 Company Name. All rights reserved.", "pages": [{"n": "About Us", "h": "About.dc.html"}, {"n": "Our Projects", "h": "Projects.dc.html"}, {"n": "Blog", "h": "Blog.dc.html"}, {"n": "Request a Quote", "h": "Quote.dc.html"}, {"n": "Contact", "h": "Contact.dc.html"}, {"n": "Search", "h": "Search.dc.html"}], "svcs": [{"k": "apt", "icon": "layers", "n": "Complete Apartment Finishing", "d": "From plastering and rough-in to handover, at the level that fits your budget.", "v": "v1"}, {"k": "villa", "icon": "building", "n": "Villa Finishing", "d": "Interior and exterior finishing, coordinated across every trade.", "v": "v3"}, {"k": "elec", "icon": "zap", "n": "Electrical Works", "d": "Safe, organised wiring from distribution boards to lighting.", "v": "v5"}, {"k": "plumb", "icon": "drop", "n": "Plumbing Works", "d": "Pressure-tested water and drainage, plus sanitary fittings.", "v": "v8"}, {"k": "paint", "icon": "brush", "n": "Painting & Decoration", "d": "Wall preparation, paint systems and decorative finishes.", "v": "v6"}, {"k": "gyps", "icon": "panels", "n": "Gypsum Board", "d": "Ceilings, partitions and concealed-lighting details.", "v": "v9"}, {"k": "floor", "icon": "grid", "n": "Flooring & Tiling", "d": "Ceramic, porcelain, marble and parquet laid true and level.", "v": "v2"}, {"k": "design", "icon": "ruler", "n": "Interior Design", "d": "Functional, beautiful spaces with plans and visuals first.", "v": "v4"}, {"k": "reno", "icon": "wrench", "n": "Renovation & Maintenance", "d": "Renovating existing homes plus scheduled or urgent repairs.", "v": "v7"}], "areaGroups": [{"g": "Cairo", "items": ["Cairo", "Nasr City", "Maadi"]}, {"g": "Giza", "items": ["Giza", "Sheikh Zayed", "6th of October"]}, {"g": "New Cities", "items": ["New Cairo", "Fifth Settlement", "New Administrative Capital", "Madinaty", "El Shorouk", "Obour"]}], "searchL": "Search the site", "qfTitle": "Request a free quote", "qfText": "Leave your details and a project lead will contact you within one working day.", "qfName": "Full name", "qfPhone": "Phone number", "qfSvc": "Required service", "qfArea": "Area", "qfSend": "Send request", "qfPick": "Select from the list", "qfErr": "Please enter a valid 11-digit Egyptian number starting with 01", "qfOk": "Request received", "qfOkT": "We'll contact you shortly to book the site visit.", "qfPriv": "By sending, you agree to our Privacy Policy.", "qfFull": "Detailed multi-step form", "crumbHome": "Home", "faqTitleS": "Frequently asked questions", "related": "Related services", "phPhone": "01X XXXX XXXX", "ctaTitle": "Ready to start your project?", "ctaText": "Share your project details and let us help you choose the right solution."}};
+const P = {"ar": {"prev": "السابق", "next": "التالي", "explore": "استكشف الخدمة", "learnSvc": "تفاصيل الخدمة", "sampleNote": "محتوى نموذجي — يُدار ويُستبدل من لوحة التحكم.", "projSample": "مشروع نموذجي", "projNote": "مشاريع نموذجية للعرض — تُستبدل بأعمال حقيقية موثقة.", "readArt": "اقرأ المقال", "blogSample": "مقالات نموذجية — العناوين والتواريخ للعرض فقط.", "crumbs": [{"n": "اطلب عرض سعر", "cur": true}], "hE": "طلب عرض سعر", "hT": "احكيلنا عن مشروعك", "hD": "شاركنا تفاصيل المساحة والخدمة المطلوبة وسنتواصل معك لمناقشة الحل المناسب لمشروعك.", "time": "يستغرق حوالي 3 دقائق", "stepOf": "الخطوة {n} من 7", "steps": ["نوع الوحدة", "الخدمات", "الموقع", "التفاصيل", "المرفقات", "بيانات التواصل", "المراجعة"], "q1": "ما نوع الوحدة لديك؟", "q2": "ما الخدمات التي تحتاجها؟", "q2h": "يمكنك اختيار أكثر من خدمة.", "q3": "أين يقع المشروع؟", "q4": "أخبرنا عن تفاصيل المشروع", "q5": "هل لديك مخططات أو صور؟", "q5h": "خطوة اختيارية — تساعدنا على تجهيز المعاينة.", "q6": "كيف نتواصل معك؟", "q7": "راجع طلبك قبل الإرسال", "ptypes": [["apartment", "شقة", "سكنية أو في كمبوند", "layers"], ["villa", "فيلا", "فيلا، تاون هاوس، توين", "building"], ["office", "مكتب", "إداري أو عيادة", "brief"], ["commercial", "وحدة تجارية", "محل أو مطعم أو معرض", "grid"], ["other", "أخرى", "حدّثنا عنها", "plus"]], "svcOpts": [["complete", "تشطيب كامل", "layers"], ["partial", "تشطيب جزئي", "grid"], ["design", "تصميم داخلي", "ruler"], ["electrical", "أعمال كهرباء", "zap"], ["plumbing", "أعمال سباكة", "drop"], ["painting", "دهانات", "brush"], ["gypsum", "جبس بورد", "panels"], ["flooring", "أرضيات", "grid"], ["renovation", "ترميم", "wrench"], ["maintenance", "صيانة", "shield"], ["other", "أخرى", "plus"]], "selected": "مختارة", "otherSvc": "صف الخدمة المطلوبة", "otherType": "ما نوع الوحدة؟", "gov": "المحافظة", "city": "المدينة / المنطقة", "district": "الحي أو الكمبوند", "pick": "اختر", "pickGovFirst": "اختر المحافظة أولًا", "covered": "ضمن مناطق خدمتنا", "notListed": "منطقتي غير موجودة في القائمة", "notListedT": "اكتب موقع المشروع", "notListedN": "سنراجع إمكانية تقديم الخدمة في منطقتك ونرد عليك قبل أي التزام.", "size": "مساحة الوحدة", "sqm": "م²", "level": "مستوى التشطيب", "levels": [["economic", "اقتصادي"], ["standard", "ستاندرد"], ["premium", "بريميوم"], ["lux", "سوبر لوكس"], ["unsure", "لست متأكدًا بعد"]], "budget": "الميزانية التقديرية", "budgets": [["b1", "[النطاق الأول]"], ["b2", "[النطاق الثاني]"], ["b3", "[النطاق الثالث]"], ["b4", "[النطاق الرابع]"], ["discuss", "أفضل مناقشتها"]], "budgetNote": "النطاقات تُضبط من لوحة التحكم — لا أسعار ثابتة في التصميم.", "start": "موعد البدء المتوقع", "starts": [["1m", "خلال شهر"], ["3m", "خلال 1–3 أشهر"], ["6m", "خلال 3–6 أشهر"], ["tbd", "لم أحدد بعد"]], "month": "أو اختر شهرًا", "details": "تفاصيل إضافية", "dropT": "اسحب الملفات هنا أو اضغط للاختيار", "dropD": "PDF أو JPG أو PNG أو WEBP — حتى 10 ميجابايت للملف", "dropOver": "أفلت الملفات للرفع", "sampleFiles": "تجربة بملفات نموذجية", "kinds": "مخططات الشقة · رسومات معمارية · صور مرجعية · صور الموقع", "fBadType": "نوع الملف غير مدعوم. استخدم PDF أو صورة.", "fBig": "الملف أكبر من 10 ميجابايت.", "fFail": "تعذر رفع الملف.", "retry": "إعادة المحاولة", "remove": "إزالة", "uploading": "جارٍ الرفع", "done": "تم الرفع", "name": "الاسم بالكامل", "phone": "رقم الهاتف", "same": "رقم الواتساب هو نفس رقم الهاتف", "wa": "رقم واتساب", "email": "البريد الإلكتروني", "opt": "(اختياري)", "method": "طريقة التواصل المفضلة", "methods": [["call", "مكالمة هاتفية", "phone"], ["whatsapp", "واتساب", "msg"]], "consent": "أوافق على سياسة الخصوصية وعلى التواصل معي بخصوص هذا الطلب.", "skip": "تخطي", "submit": "إرسال طلب المشروع", "sending": "جارٍ إرسال الطلب…", "edit": "تعديل", "none": "—", "eSum": "أكمل الحقول المطلوبة للمتابعة", "eType": "اختر نوع الوحدة", "eSvc": "اختر خدمة واحدة على الأقل", "eOther": "اكتب وصفًا مختصرًا", "eGov": "اختر المحافظة", "eCity": "اختر المدينة", "eLoc": "اكتب موقع المشروع", "eSize": "أدخل مساحة صحيحة بالمتر المربع", "eLevel": "اختر مستوى التشطيب", "eName": "اكتب اسمك", "ePhone": "أدخل رقم موبايل مصري من 11 رقمًا يبدأ بـ 01", "eWa": "أدخل رقم واتساب صحيحًا", "eEmail": "صيغة البريد غير صحيحة", "eMethod": "اختر طريقة التواصل", "eConsent": "يجب الموافقة للمتابعة", "failT": "لم يتم إرسال الطلب", "failD": "حدثت مشكلة في الاتصال. بياناتك محفوظة في النموذج — حاول مرة أخرى أو أرسل التفاصيل عبر واتساب.", "proto": "للنموذج التفاعلي فقط: محاكاة فشل الإرسال", "okT": "تم استلام طلبك بنجاح", "okD": "في الموقع الفعلي يتم الانتقال لصفحة الشكر فقط بعد تأكيد الخادم.", "okB": "عرض صفحة الشكر", "sideT": "ماذا يحدث بعد الإرسال؟", "side": [["نراجع طلبك", "يقرأ مسؤول المشروعات التفاصيل والمرفقات."], ["نتواصل معك", "بالطريقة التي اخترتها لمناقشة احتياجك."], ["نحدد موعد المعاينة", "ثم نرسل عرض سعر مفصلًا بالبنود."]], "sideC": "تفضّل الحديث مباشرة؟", "privT": "بياناتك في أمان", "privD": "نستخدم بياناتك فقط للتواصل بخصوص هذا الطلب. لا نشاركها مع أي طرف.", "trustNote": "مؤشرات الثقة (عدد المشاريع، سنوات الخبرة) تظهر هنا فقط عند توفر بيانات موثقة.", "rv": {"type": "نوع الوحدة", "svc": "الخدمات", "loc": "الموقع", "det": "التفاصيل", "files": "المرفقات", "contact": "بيانات التواصل"}, "rvSize": "المساحة", "rvLevel": "المستوى", "rvBudget": "الميزانية", "rvStart": "البدء", "rvNotes": "ملاحظات", "rvNoFiles": "لا توجد مرفقات", "rvMethod": "التواصل عبر", "geo": [["cairo", "القاهرة", [["nasr-city", "مدينة نصر"], ["heliopolis", "مصر الجديدة"], ["maadi", "المعادي"], ["new-cairo", "القاهرة الجديدة"], ["fifth-settlement", "التجمع الخامس"], ["madinaty", "مدينتي"], ["el-shorouk", "الشروق"], ["el-rehab", "الرحاب"], ["mostakbal", "مدينة المستقبل"], ["new-capital", "العاصمة الإدارية الجديدة"]]], ["giza", "الجيزة", [["dokki", "الدقي"], ["mohandessin", "المهندسين"], ["sheikh-zayed", "الشيخ زايد"], ["6th-october", "6 أكتوبر"]]], ["qalyubia", "القليوبية", [["obour", "العبور"]]]]}, "en": {"prev": "Previous", "next": "Next", "explore": "Explore service", "learnSvc": "Service details", "sampleNote": "Sample content — managed and replaced from the admin.", "projSample": "Sample project", "projNote": "Sample projects for layout — replaced with real, documented work.", "readArt": "Read article", "blogSample": "Sample articles — titles and dates are for layout only.", "crumbs": [{"n": "Request a Quote", "cur": true}], "hE": "Request a quote", "hT": "Tell Us About Your Project", "hD": "Share your project details and our team will contact you to discuss the right solution.", "time": "Takes about 3 minutes", "stepOf": "Step {n} of 7", "steps": ["Property", "Services", "Location", "Details", "Attachments", "Contact", "Review"], "q1": "What type of property do you have?", "q2": "What services do you need?", "q2h": "You can choose more than one.", "q3": "Where is the project?", "q4": "Tell us about the project", "q5": "Do you have plans or photos?", "q5h": "Optional — it helps us prepare for the site visit.", "q6": "How should we contact you?", "q7": "Review your request before sending", "ptypes": [["apartment", "Apartment", "Building or compound", "layers"], ["villa", "Villa", "Villa, townhouse, twin house", "building"], ["office", "Office", "Administrative or clinic", "brief"], ["commercial", "Commercial property", "Shop, restaurant or showroom", "grid"], ["other", "Other", "Tell us about it", "plus"]], "svcOpts": [["complete", "Complete finishing", "layers"], ["partial", "Partial finishing", "grid"], ["design", "Interior design", "ruler"], ["electrical", "Electrical works", "zap"], ["plumbing", "Plumbing works", "drop"], ["painting", "Painting", "brush"], ["gypsum", "Gypsum board", "panels"], ["flooring", "Flooring", "grid"], ["renovation", "Renovation", "wrench"], ["maintenance", "Maintenance", "shield"], ["other", "Other", "plus"]], "selected": "selected", "otherSvc": "Describe the service you need", "otherType": "What type of property?", "gov": "Governorate", "city": "City / area", "district": "District or compound", "pick": "Select", "pickGovFirst": "Select a governorate first", "covered": "Within our service areas", "notListed": "My area isn’t listed", "notListedT": "Where is the project?", "notListedN": "We’ll check whether we can serve your area and reply before any commitment.", "size": "Property size", "sqm": "m²", "level": "Finishing level", "levels": [["economic", "Economic"], ["standard", "Standard"], ["premium", "Premium"], ["lux", "Super Luxury"], ["unsure", "Not sure yet"]], "budget": "Estimated budget", "budgets": [["b1", "[Range one]"], ["b2", "[Range two]"], ["b3", "[Range three]"], ["b4", "[Range four]"], ["discuss", "Prefer to discuss"]], "budgetNote": "Ranges are configured in the admin — no fixed prices in the design.", "start": "Expected start", "starts": [["1m", "Within a month"], ["3m", "In 1–3 months"], ["6m", "In 3–6 months"], ["tbd", "Not decided yet"]], "month": "or pick a month", "details": "Additional details", "dropT": "Drag files here or click to choose", "dropD": "PDF, JPG, PNG or WEBP — up to 10 MB each", "dropOver": "Drop files to upload", "sampleFiles": "Try with sample files", "kinds": "Floor plans · Architectural drawings · Reference images · Site photos", "fBadType": "File type not supported. Use a PDF or an image.", "fBig": "File is larger than 10 MB.", "fFail": "Upload failed.", "retry": "Retry", "remove": "Remove", "uploading": "Uploading", "done": "Uploaded", "name": "Full name", "phone": "Phone number", "same": "My WhatsApp number is the same", "wa": "WhatsApp number", "email": "Email address", "opt": "(optional)", "method": "Preferred contact method", "methods": [["call", "Phone call", "phone"], ["whatsapp", "WhatsApp", "msg"]], "consent": "I agree to the Privacy Policy and to being contacted about this request.", "skip": "Skip", "submit": "Submit Project Request", "sending": "Sending your request…", "edit": "Edit", "none": "—", "eSum": "Complete the required fields to continue", "eType": "Choose a property type", "eSvc": "Choose at least one service", "eOther": "Add a short description", "eGov": "Choose a governorate", "eCity": "Choose a city", "eLoc": "Tell us where the project is", "eSize": "Enter a valid size in m²", "eLevel": "Choose a finishing level", "eName": "Enter your name", "ePhone": "Enter an 11-digit Egyptian mobile starting with 01", "eWa": "Enter a valid WhatsApp number", "eEmail": "That email format doesn’t look right", "eMethod": "Choose a contact method", "eConsent": "Please agree to continue", "failT": "Your request wasn’t sent", "failD": "A connection problem occurred. Your details are kept in the form — try again or send them on WhatsApp.", "proto": "Prototype only: simulate a failed submission", "okT": "Request received", "okD": "On the live site the thank-you page opens only after the server confirms.", "okB": "View thank-you page", "sideT": "What happens next?", "side": [["We review your request", "A project lead reads your details and attachments."], ["We contact you", "Using the method you chose, to discuss your needs."], ["We book a site visit", "Then send an itemised quote."]], "sideC": "Prefer to talk directly?", "privT": "Your details are safe", "privD": "We use your details only to follow up on this request and never share them.", "trustNote": "Trust indicators (projects, years) appear here only when verified data is available.", "rv": {"type": "Property", "svc": "Services", "loc": "Location", "det": "Details", "files": "Attachments", "contact": "Contact"}, "rvSize": "Size", "rvLevel": "Level", "rvBudget": "Budget", "rvStart": "Start", "rvNotes": "Notes", "rvNoFiles": "No attachments", "rvMethod": "Contact via", "geo": [["cairo", "Cairo", [["nasr-city", "Nasr City"], ["heliopolis", "Heliopolis"], ["maadi", "Maadi"], ["new-cairo", "New Cairo"], ["fifth-settlement", "Fifth Settlement"], ["madinaty", "Madinaty"], ["el-shorouk", "El Shorouk"], ["el-rehab", "El Rehab"], ["mostakbal", "Mostakbal City"], ["new-capital", "New Administrative Capital"]]], ["giza", "Giza", [["dokki", "Dokki"], ["mohandessin", "Mohandessin"], ["sheikh-zayed", "Sheikh Zayed"], ["6th-october", "6th of October"]]], ["qalyubia", "Qalyubia", [["obour", "Obour"]]]]}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: null, menu: false, dd: null }, {});
+  }
+  componentDidMount() { this._sc = () => { const v = window.scrollY > 24; if (v !== !!this.state.sc) this.setState({ sc: v }); if (this.onScroll) this.onScroll(); }; window.addEventListener('scroll', this._sc, { passive: true }); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._sc); }
+  renderVals() {
+    const s = this.state;
+    const L = s.lang || this.props.lang || 'ar';
+    const ar = L === 'ar';
+    const t = Object.assign({}, C[L], P[L]);
+    const set = (o) => this.setState(o);
+    const base = {
+      t, i: I, ar, en: !ar, dir: ar ? 'rtl' : 'ltr', lang: L, otherCode: ar ? 'en' : 'ar', rootCls: 'pg ' + L,
+      fwd: ar ? I.arrowL : I.arrowR, back: ar ? I.arrowR : I.arrowL, chevFwd: ar ? I.chevL : I.chevR, chevBack: ar ? I.chevR : I.chevL,
+      svcs: t.svcs.map((x) => Object.assign({}, x, { ic: I[x.icon] })),
+      areasFlat: [].concat.apply([], t.areaGroups.map((g) => g.items)).slice(0, 6),
+      fabWa: ar ? 'واتساب' : 'WhatsApp',
+      toggleLang: () => set({ lang: ar ? 'en' : 'ar', dd: null }),
+      menuOpen: s.menu, openMenu: () => set({ menu: true }), closeMenu: () => set({ menu: false }),
+      ddSvc: s.dd === 'svc', ddArea: s.dd === 'area',
+      hdrCls: s.sc ? 'hdr sc' : 'hdr', openSvc: () => set({ dd: 'svc' }), openArea: () => set({ dd: 'area' }), closeDd: () => set({ dd: null }),
+      toggleSvc: () => set({ dd: s.dd === 'svc' ? null : 'svc' }), toggleArea: () => set({ dd: s.dd === 'area' ? null : 'area' }),
+      areasAll: [].concat.apply([], t.areaGroups.map((g) => g.items)),
+      qPhone: s.qPhone || '', qErr: !!s.qErr, qSent: !!s.qSent, qOpen: !s.qSent,
+      qPhoneCls: s.qErr ? 'inp err' : 'inp',
+      onQPhone: (e) => set({ qPhone: e.target.value, qErr: false }),
+      qSubmit: (e) => { e.preventDefault(); const v = (s.qPhone || '').replace(/\s/g, ''); if (!/^01[0125][0-9]{8}$/.test(v)) set({ qErr: true }); else set({ qSent: true }); },
+    };
+    return Object.assign(base, this.extra ? this.extra(s, t, ar, I, set) : {});
+  }
+
+  extra(s, t, ar, I, set) {
+    const self = this;
+    const step = s.step || 1, maxStep = Math.max(s.maxStep || 1, step);
+    const d = Object.assign({ type: '', typeOther: '', svc: [], svcOther: '', gov: '', city: '', district: '', notListed: false, locText: '', size: '', level: '', budget: '', start: '', month: '', notes: '', name: '', phone: '', same: true, wa: '', email: '', method: '', consent: false }, s.d || {});
+    const e = s.e || {};
+    const files = s.files || [];
+    const setD = (o, clr) => { const ne = Object.assign({}, e); (clr || Object.keys(o)).forEach((k) => { ne[k] = false; }); set({ d: Object.assign({}, d, o), e: ne, showSum: false }); };
+    const keys = ['typeOther', 'svcOther', 'gov', 'city', 'district', 'notListed', 'locText', 'size', 'month', 'notes', 'name', 'phone', 'same', 'wa', 'email', 'consent'];
+    const on = {}; keys.forEach((k) => { on[k] = (ev) => { const v = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; const o = {}; o[k] = v; if (k === 'gov') o.city = ''; setD(o, [k, k === 'notListed' ? 'locText' : k]); }; });
+    const cls = {}; ['typeOther', 'svcOther', 'gov', 'city', 'locText', 'size', 'name', 'phone', 'wa', 'email'].forEach((k) => { cls[k] = e[k] ? 'inp err' : 'inp'; });
+    const phoneOk = (v) => /^01[0125][0-9]{8}$/.test((v || '').replace(/\s/g, ''));
+    const val = (n) => {
+      const x = {};
+      if (n === 1) { x.type = !d.type; x.typeOther = d.type === 'other' && !d.typeOther.trim(); }
+      if (n === 2) { x.svc = d.svc.length === 0; x.svcOther = d.svc.indexOf('other') >= 0 && !d.svcOther.trim(); }
+      if (n === 3) { if (d.notListed) x.locText = !d.locText.trim(); else { x.gov = !d.gov; x.city = !d.city; } }
+      if (n === 4) { x.size = !(+d.size >= 10); x.level = !d.level; }
+      if (n === 6) { x.name = !d.name.trim(); x.phone = !phoneOk(d.phone); x.wa = !d.same && !phoneOk(d.wa); x.email = !!d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email); x.method = !d.method; x.consent = !d.consent; }
+      return x;
+    };
+    const go = (n) => set({ step: n, maxStep: Math.max(maxStep, n), showSum: false, e: {} });
+    const next = () => { const x = val(step); if (Object.keys(x).some((k) => x[k])) { set({ e: x, showSum: true }); return; } go(Math.min(7, step + 1)); };
+    const opt = (list, k, multi) => list.map((o) => { const on1 = multi ? d[k].indexOf(o[0]) >= 0 : d[k] === o[0]; return { k: o[0], n: o[1], d: o[2], ic: I[o[3] || o[2]] || I.check, on: on1, cls: (multi || k === 'type' ? 'otile' : 'ochip') + (on1 ? ' sel' : ''), go: () => { const v = multi ? (on1 ? d[k].filter((x) => x !== o[0]) : d[k].concat([o[0]])) : (on1 && k !== 'type' && k !== 'method' && k !== 'level' ? '' : o[0]); const p = {}; p[k] = v; setD(p, [k]); } }; });
+    const gov = t.geo.find((g) => g[0] === d.gov);
+    const cityName = gov ? ((gov[2].find((c) => c[0] === d.city) || [])[1] || '') : '';
+    // uploads
+    const OKT = ['pdf', 'jpg', 'jpeg', 'png', 'webp'];
+    const fmt = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+    const tick = () => { const fs = (self.state.files || []).map((f) => f.st === 'up' ? Object.assign({}, f, { p: Math.min(100, f.p + 20), st: f.p + 20 >= 100 ? (f.willFail ? 'fail' : 'ok') : 'up' }) : f); self.setState({ files: fs }); if (fs.some((f) => f.st === 'up')) self._ut = setTimeout(tick, 280); };
+    const addFiles = (arr) => { const nf = arr.map((f, i) => { const ext = (f.name.split('.').pop() || '').toLowerCase(); const bad = OKT.indexOf(ext) < 0 ? 'type' : (f.size > 10485760 ? 'big' : ''); return { id: Date.now() + '-' + i + '-' + f.name, name: f.name, size: f.size, ext, st: bad ? 'bad' : 'up', why: bad, p: 0, willFail: !!f.willFail }; }); set({ files: files.concat(nf), drag: false }); clearTimeout(self._ut); self._ut = setTimeout(tick, 250); };
+    const fileRows = files.map((f) => ({ name: f.name, size: fmt(f.size), kind: f.ext === 'pdf' ? 'PDF' : (OKT.indexOf(f.ext) >= 0 ? 'IMG' : (f.ext || '?').toUpperCase().slice(0, 4)), up: f.st === 'up', ok: f.st === 'ok', bad: f.st === 'bad' || f.st === 'fail', canRetry: f.st === 'fail', pct: f.p + '%', msg: f.st === 'fail' ? t.fFail : (f.why === 'type' ? t.fBadType : t.fBig), cls: 'fitem' + ((f.st === 'bad' || f.st === 'fail') ? ' bad' : ''), rm: () => set({ files: (self.state.files || []).filter((x) => x.id !== f.id) }), retry: () => { set({ files: (self.state.files || []).map((x) => x.id === f.id ? Object.assign({}, x, { st: 'up', p: 0, willFail: false }) : x) }); clearTimeout(self._ut); self._ut = setTimeout(tick, 250); } }));
+    const nm = (list, k) => (list.find((o) => o[0] === k) || [0, t.none])[1];
+    const okFiles = files.filter((f) => f.st === 'ok');
+    const review = [
+      { h: t.rv.type, s: 1, rows: [{ k: t.rv.type, v: d.type === 'other' ? d.typeOther : nm(t.ptypes, d.type) }] },
+      { h: t.rv.svc, s: 2, rows: [{ k: t.rv.svc, v: d.svc.map((k) => k === 'other' ? d.svcOther : nm(t.svcOpts, k)).join(ar ? '، ' : ', ') || t.none }] },
+      { h: t.rv.loc, s: 3, rows: [{ k: t.rv.loc, v: d.notListed ? d.locText : [gov ? gov[1] : '', cityName, d.district].filter(Boolean).join(' · ') || t.none }] },
+      { h: t.rv.det, s: 4, rows: [{ k: t.rvSize, v: d.size ? d.size + ' ' + t.sqm : t.none }, { k: t.rvLevel, v: nm(t.levels, d.level) }, { k: t.rvBudget, v: nm(t.budgets, d.budget) }, { k: t.rvStart, v: d.month || nm(t.starts, d.start) }, { k: t.rvNotes, v: d.notes || t.none }] },
+      { h: t.rv.files, s: 5, rows: [{ k: t.rv.files, v: okFiles.length ? okFiles.map((f) => f.name).join(ar ? '، ' : ', ') : t.rvNoFiles }] },
+      { h: t.rv.contact, s: 6, rows: [{ k: t.name, v: d.name || t.none }, { k: t.phone, v: d.phone || t.none }, { k: t.wa, v: d.same ? d.phone || t.none : d.wa || t.none }, { k: t.email, v: d.email || t.none }, { k: t.rvMethod, v: nm(t.methods, d.method) }] },
+    ].map((r) => Object.assign({}, r, { edit: () => set({ step: r.s }) }));
+    const o = {
+      crumbs: t.crumbs, d, e, cls, on, files: fileRows,
+      stepOf: t.stepOf.replace('{n}', step), stepName: t.steps[step - 1], pct: Math.round((step - 1) / 6 * 100) + '%',
+      wsteps: t.steps.map((n, i) => ({ n, cls: 'ws' + (i + 1 < step ? ' done' : '') + (i + 1 === step ? ' cur' : ''), dis: i + 1 > maxStep, cur: i + 1 === step ? 'step' : null, go: () => go(i + 1) })),
+      ptypes: opt(t.ptypes, 'type'), svcOpts: opt(t.svcOpts.map((x) => [x[0], x[1], '', x[2]]), 'svc', true), svcCount: d.svc.length,
+      typeOther: d.type === 'other', svcOther: d.svc.indexOf('other') >= 0,
+      govs: t.geo.map((g) => ({ k: g[0], n: g[1] })), cities: gov ? gov[2].map((c) => ({ k: c[0], n: c[1] })) : [], cityDis: !gov || d.notListed, cityPh: gov ? t.pick : t.pickGovFirst,
+      covered: !!d.city && !d.notListed,
+      levels: opt(t.levels, 'level'), budgets: opt(t.budgets, 'budget'), starts: opt(t.starts, 'start'), methods: opt(t.methods.map((x) => [x[0], x[1], '', x[2]]), 'method'),
+      waField: !d.same,
+      dropCls: s.drag ? 'drop over' : 'drop', dropLabel: s.drag ? t.dropOver : t.dropT,
+      dragOver: (ev) => { ev.preventDefault(); if (!s.drag) set({ drag: true }); }, dragLeave: () => set({ drag: false }),
+      drop: (ev) => { ev.preventDefault(); addFiles(Array.from(ev.dataTransfer.files || [])); },
+      pick: (ev) => { addFiles(Array.from(ev.target.files || [])); ev.target.value = ''; },
+      sample: () => addFiles([{ name: 'floor-plan.pdf', size: 2400000 }, { name: 'living-room-reference.jpg', size: 860000 }, { name: 'site-photo-01.png', size: 3100000, willFail: true }, { name: 'drawing.dwg', size: 1200000 }, { name: 'walkthrough.jpg', size: 14800000 }]),
+      review, side: t.side.map((x, n) => ({ n: n + 1, t: x[0], d: x[1] })),
+      showSum: !!s.showSum, hasPrev: step > 1 && !s.okSent, noPrev: step === 1 || !!s.okSent, notLast: step < 7, isLast: step === 7,
+      prev: () => go(Math.max(1, step - 1)), next,
+      busy: !!s.busy, idle: !s.busy, subDis: !!s.busy || !!s.okSent, fail: !!s.fail, okSent: !!s.okSent,
+      simFail: !!s.simFail, toggleFail: () => set({ simFail: !s.simFail }),
+      submit: () => { for (let n = 1; n <= 6; n++) { const x = val(n); if (Object.keys(x).some((k) => x[k])) { set({ step: n, e: x, showSum: true }); return; } } set({ busy: true, fail: false }); setTimeout(() => { if (self.state.simFail) self.setState({ busy: false, fail: true }); else self.setState({ busy: false, okSent: true }); }, 1400); },
+    };
+    o.s1 = step === 1; o.s2 = step === 2; o.s3 = step === 3; o.s4 = step === 4; o.s5 = step === 5; o.s6 = step === 6; o.s7 = step === 7;
+    return o;
+  }
+
+  car(s, set, ar, n, per, key) {
+    key = key || 'car';
+    const i = s[key] || 0; const max = Math.max(0, n - per);
+    const o = {};
+    o[key + 'X'] = 'calc(' + (ar ? 1 : -1) + ' * ' + i + ' * (' + (100 / per) + '% + ' + (20 / per) + 'px))';
+    o[key + 'Prev'] = () => { const p = {}; p[key] = Math.max(0, i - 1); set(p); };
+    o[key + 'Next'] = () => { const p = {}; p[key] = Math.min(max, i + 1); set(p); };
+    o[key + 'AtStart'] = i <= 0; o[key + 'AtEnd'] = i >= max;
+    return o;
+  }
+
+}
+</script>
+</body>
+</html>

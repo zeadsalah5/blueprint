@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>القاهرة الجديدة — منطقة خدمة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5F3EE}
+.pg *{box-sizing:border-box}
+.pg{container-type:inline-size;container-name:pg;position:relative;background:#F5F3EE;color:#252D29;font-family:Manrope,'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.pg.ar{font-family:'IBM Plex Sans Arabic',Manrope,system-ui,sans-serif}
+.pg h1,.pg h2,.pg h3,.pg h4,.pg p,.pg ul,.pg ol,.pg figure,.pg blockquote{margin:0}
+.pg ul,.pg ol{padding:0;list-style:none}
+.pg a{color:inherit}
+.pg button{font:inherit}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding-inline:40px}
+.sec{padding-block:112px}.sec-m{padding-block:80px}.sec-s{padding-block:56px}
+.bg-sand{background:#E9E5DC}.bg-white{background:#fff}.bg-clay{background:#E7D8CE}
+.bg-dark{background:#252D29;color:#F5F3EE}.bg-green{background:#354A40;color:#F5F3EE}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A5F48}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.ar .eyebrow{letter-spacing:0;font-size:14px;text-transform:none}
+.bg-dark .eyebrow,.bg-green .eyebrow{color:#D9B9A4}
+.hx{font-size:68px;line-height:1.04;font-weight:700;letter-spacing:-.028em}
+.ar .hx{font-size:60px;line-height:1.28;letter-spacing:0}
+.h1{font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-.022em}
+.h2{font-size:40px;line-height:1.14;font-weight:700;letter-spacing:-.018em}
+.h3{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.h4{font-size:20px;line-height:1.35;font-weight:600}
+.ar .h1,.ar .h2,.ar .h3,.ar .h4{letter-spacing:0;line-height:1.42}
+.lead{font-size:18px;line-height:1.7;color:#5E645E}
+.txt{font-size:16px;line-height:1.75;color:#5E645E}
+.ar .lead,.ar .txt{line-height:1.9}
+.sm{font-size:14px}.xs{font-size:12px}.mut{color:#5E645E}.b{font-weight:700}
+.bg-dark .lead,.bg-dark .txt,.bg-dark .mut,.bg-green .lead,.bg-green .txt,.bg-green .mut{color:#C9CEC9}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.ic-s{width:16px;height:16px}.ic-l{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:#354A40;color:#fff}.btn-p:hover{background:#293B33}
+.btn-s{background:transparent;color:#252D29;border-color:#252D29}.btn-s:hover{background:#252D29;color:#F5F3EE}
+.btn-w{background:#F5F3EE;color:#252D29}.btn-w:hover{background:#fff}
+.btn-g{background:transparent;color:#F5F3EE;border-color:rgba(245,243,238,.45)}.btn-g:hover{border-color:#F5F3EE;background:rgba(245,243,238,.08)}
+.btn-q{background:#fff;color:#252D29;border-color:#DFDDD5}.btn-q:hover{border-color:#252D29}
+.btn-sm{height:42px;padding:0 18px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#354A40;text-decoration:none;padding-block:4px;border-bottom:1px solid rgba(53,74,64,.3);transition:gap .2s,border-color .2s}
+.lnk:hover{gap:12px;border-color:#354A40}
+.bg-dark .lnk,.bg-green .lnk{color:#F5F3EE;border-color:rgba(245,243,238,.4)}
+.pg :focus-visible{outline:2px solid #A8785E;outline-offset:3px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:100;background:#252D29;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none}.skip:focus{top:12px}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(245,243,238,.95);backdrop-filter:blur(10px);border-bottom:1px solid #DFDDD5}
+.hdr.sc{background:rgba(245,243,238,.98);box-shadow:0 10px 30px -22px rgba(37,45,41,.45)}
+.hdr.sc .hdr-in{height:68px}
+.hdr-in{transition:height .25s;height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#252D29}
+.logo b{display:block;font-size:17px;font-weight:700;line-height:1.15;white-space:nowrap}
+.logo small{display:block;font-size:11px;color:#5E645E;line-height:1.3;margin-top:3px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px}
+.nl{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:500;color:#252D29;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
+.nl:hover{background:#E9E5DC}
+.nl.on{color:#354A40;font-weight:700;box-shadow:inset 0 -2px 0 #354A40;border-radius:0}
+.dd-w{position:relative}
+.dd::before{content:"";position:absolute;inset-inline:0;top:-16px;height:16px}
+.dd{position:absolute;top:calc(100% + 14px);inset-inline-start:-16px;background:#fff;border:1px solid #DFDDD5;border-radius:12px;box-shadow:0 24px 48px -24px rgba(37,45,41,.35);padding:16px;z-index:50}
+.mega{width:680px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.mi{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:8px;text-decoration:none}
+.mi:hover{background:#F5F3EE}
+.mi b{display:block;font-size:15px;font-weight:600}
+.mi span{display:block;font-size:13px;color:#5E645E;line-height:1.5;margin-top:2px}
+.chipi{width:44px;height:44px;border-radius:10px;background:#E9E5DC;color:#354A40;display:grid;place-items:center;flex:none}
+.dd-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px 12px 4px;border-top:1px solid #DFDDD5;font-size:14px}
+.hdr-act{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:1px solid #DFDDD5;border-radius:8px;background:transparent;font-size:14px;font-weight:600;color:#252D29;cursor:pointer}
+.lang:hover{border-color:#252D29}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #DFDDD5;border-radius:8px;background:#fff;cursor:pointer;color:#252D29}
+.scrim{position:fixed;inset:0;background:rgba(37,45,41,.5);z-index:60;border:0;width:100%;cursor:pointer}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,90%);background:#F5F3EE;z-index:61;display:flex;flex-direction:column;overflow:auto}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #DFDDD5}
+.dr-l a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-size:18px;font-weight:600;text-decoration:none;border-bottom:1px solid #E9E5DC}
+.dr-sub a{padding:12px 20px 12px 36px;font-size:15px;font-weight:500;color:#5E645E}
+.ar .dr-sub a{padding:12px 36px 12px 20px}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:#D8CDBF;isolation:isolate}
+.ph-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.zoom:hover .ph-in{transform:scale(1.045)}
+.ph-tag{position:absolute;inset-inline-start:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(37,45,41,.8);color:#F5F3EE;font-size:11px;font-weight:600;padding:5px 9px;border-radius:5px;line-height:1.3}
+.v1 .ph-in{background:linear-gradient(180deg,transparent 0 70%,#B49B83 70% 100%),linear-gradient(90deg,#E2D7C9 0 54%,#F4EFE7 54% 80%,#E2D7C9 80% 100%)}
+.v2 .ph-in{background:repeating-linear-gradient(90deg,transparent 0 63px,rgba(255,255,255,.4) 63px 64px),linear-gradient(180deg,#D3CCC1 0 60%,#A69E92 60% 100%)}
+.v3 .ph-in{background:radial-gradient(34% 64% at 50% 100%,#E9E5DC 0 98%,transparent 100%),linear-gradient(180deg,#56685D,#45554C)}
+.v4 .ph-in{background:linear-gradient(180deg,#EDE6DB 0 58%,transparent 58%),repeating-linear-gradient(90deg,#B68B6A 0 46px,#A57B5C 46px 48px)}
+.v5 .ph-in{background:linear-gradient(90deg,transparent 0 18%,rgba(233,229,220,.18) 18% 44%,transparent 44%),linear-gradient(180deg,#3A433E 0 72%,#2B322E 72%)}
+.v6 .ph-in{background:radial-gradient(28% 56% at 72% 100%,#F5F3EE 0 98%,transparent 100%),linear-gradient(180deg,#E3D2C5,#D9C3B3)}
+.v7 .ph-in{background:linear-gradient(180deg,#EFEBE4 0 38%,#C9C1B4 38% 42%,#EFEBE4 42% 60%,#7E8A82 60% 100%)}
+.v8 .ph-in{background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.6) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.6) 39px 40px),#CBD3CE}
+.v9 .ph-in{background:repeating-linear-gradient(135deg,#BDB3A6 0 2px,transparent 2px 22px),#D9D1C5}
+.card{background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:#C9C5BA;box-shadow:0 22px 44px -30px rgba(37,45,41,.4)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:#E9E5DC;color:#252D29;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.clay{background:#E7D8CE;color:#6E4A37}.tag.green{background:#DCE5DF;color:#293B33}.tag.line{background:transparent;border:1px solid #DFDDD5}
+.g{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column}
+.between{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.rule{height:1px;background:#DFDDD5;border:0;margin:0}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#5E645E}
+.crumb a{text-decoration:none;color:#5E645E}.crumb a:hover{color:#252D29;text-decoration:underline}
+.crumb [aria-current]{color:#252D29;font-weight:600}
+.faq details{border-bottom:1px solid #DFDDD5}
+.faq details:first-child{border-top:1px solid #DFDDD5}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.pm{width:38px;height:38px;border-radius:50%;border:1px solid #DFDDD5;display:grid;place-items:center;flex:none;transition:transform .25s,background .25s,color .25s}
+.faq details[open] .pm{transform:rotate(45deg);background:#354A40;color:#fff;border-color:#354A40}
+.faq .ans{padding:0 0 28px;max-width:780px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:14px;font-weight:600;color:#252D29}
+.lbl .opt{font-weight:400;color:#5E645E}
+.inp{height:52px;padding:0 16px;border:1px solid #CFCBC1;border-radius:8px;background:#fff;font:inherit;font-size:16px;color:#252D29;width:100%;transition:border-color .15s,box-shadow .15s}
+textarea.inp{height:120px;padding:14px 16px;resize:vertical;line-height:1.6}
+.inp::placeholder{color:#8C918B}
+.inp:hover{border-color:#9EA39D}
+.inp:focus{outline:none;border-color:#354A40;box-shadow:0 0 0 3px rgba(53,74,64,.16)}
+.inp.err{border-color:#B74843;box-shadow:0 0 0 3px rgba(183,72,67,.12)}
+.inp:disabled{background:#EFEDE7;color:#8C918B;cursor:not-allowed}
+select.inp{appearance:none;-webkit-appearance:none;padding-inline-end:44px;cursor:pointer}
+.sel-w{position:relative}.sel-w .ic{position:absolute;top:16px;inset-inline-end:14px;pointer-events:none;color:#5E645E}
+.emsg{display:flex;gap:6px;align-items:center;font-size:13px;color:#B74843;font-weight:500}
+.hint{font-size:13px;color:#5E645E}
+.ftr{background:#1E2522;color:#C9CEC9}
+.ftr a{text-decoration:none;color:#C9CEC9}.ftr a:hover{color:#fff;text-decoration:underline}
+.ftr h4{font-size:13px;font-weight:700;color:#F5F3EE;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.ar .ftr h4{letter-spacing:0;font-size:15px}
+.ftr li{margin-bottom:10px;font-size:15px}
+.soc{width:42px;height:42px;border:1px solid rgba(245,243,238,.2);border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#F5F3EE}
+.fab{display:none;position:sticky;bottom:0;z-index:30;gap:8px;padding:10px 12px 12px;background:rgba(245,243,238,.97);backdrop-filter:blur(8px);border-top:1px solid #DFDDD5}
+.fab a{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #DFDDD5;background:#fff;color:#252D29}
+.fab a.p{background:#354A40;color:#fff;border-color:#354A40;flex:1.4}
+.note{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#6E4A37;background:#F1E7E0;border:1px dashed #C9A48E;padding:6px 10px;border-radius:6px}
+.bg-dark .note{background:rgba(231,216,206,.08);color:#E7D8CE;border-color:rgba(231,216,206,.35)}
+.reveal{animation:rv .6s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pg *{animation:none!important;transition:none!important}}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center}
+.pager a,.pager span{min-width:44px;height:44px;display:grid;place-items:center;border:1px solid #DFDDD5;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;background:#fff}
+.pager .cur{background:#252D29;color:#fff;border-color:#252D29}
+.seg{display:inline-flex;gap:4px;padding:4px;background:#E9E5DC;border-radius:10px;flex-wrap:wrap}
+.seg button{height:40px;padding:0 16px;border:0;border-radius:7px;background:transparent;font-size:14px;font-weight:600;color:#5E645E;cursor:pointer}
+.seg button:hover{color:#252D29}
+.seg button.on{background:#fff;color:#252D29;box-shadow:0 1px 2px rgba(37,45,41,.12)}
+.pill{height:40px;padding:0 16px;border:1px solid #DFDDD5;border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:#252D29;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill:hover{border-color:#252D29}.pill.on{background:#252D29;color:#fff;border-color:#252D29}
+@container pg (max-width:1180px){
+ .nav{display:none}.burger{display:inline-flex}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hx{font-size:56px}.ar .hx{font-size:50px}.h1{font-size:44px}
+ .hide-t{display:none!important}
+ .t-stack{grid-template-columns:minmax(0,1fr)!important}
+ .t-stack>*{grid-column:1/-1!important}
+}
+@container pg (max-width:760px){
+ .wrap{padding-inline:20px}
+ .sec{padding-block:72px}.sec-m{padding-block:56px}.sec-s{padding-block:40px}
+ .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+ .g12>*{grid-column:1/-1!important;grid-row:auto!important}
+ .hx,.ar .hx{font-size:38px;line-height:1.18}.ar .hx{line-height:1.4}
+ .h1{font-size:34px}.h2{font-size:28px}.h3{font-size:22px}.h4{font-size:18px}
+ .lead{font-size:16px}
+ .hdr-in{height:68px}.logo small{display:none}
+ .hide-m{display:none!important}.show-m{display:flex!important}
+ .fab{display:flex}
+ .ftr{padding-bottom:12px}
+ .m-col{flex-direction:column!important;align-items:stretch!important}
+ .m-col>.btn{width:100%}
+ .between{flex-direction:column;align-items:flex-start}
+ .faq summary{font-size:17px;padding:20px 0}
+ .m-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .m-scroll{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}
+ .m-scroll>*{flex:0 0 82%;scroll-snap-align:start}
+}
+.show-m{display:none}
+</style><!--p3--><style>
+.subnav{position:sticky;top:80px;z-index:30;background:rgba(245,243,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid #DFDDD5;transition:top .25s}
+.hdr.sc ~ main .subnav{top:68px}
+.subnav-in{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.sn{height:40px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#5E645E;text-decoration:none;white-space:nowrap;border:0;background:none;cursor:pointer;flex:none}
+.sn:hover{color:#252D29;background:#E9E5DC}.sn.on{background:#252D29;color:#fff}
+.sn .cnt{font-size:12px;font-weight:500;opacity:.75}
+.anchor{scroll-margin-top:150px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.shead .col{gap:14px;max-width:680px}
+.svr{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid #DFDDD5;text-decoration:none;transition:background .2s}
+.svr .ph{height:92px;border-radius:10px}
+.svr:hover{background:rgba(233,229,220,.5)}.svr:hover .arr{background:#354A40;color:#fff;border-color:#354A40}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid #CFCBC1;display:grid;place-items:center;transition:all .2s;flex:none}
+.sc{text-decoration:none;display:flex;flex-direction:column;gap:16px}
+.sc:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sc:hover .ph-in{transform:scale(1.045)}
+.sc .ph{position:relative}
+.sct{text-decoration:none;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #DFDDD5;transition:border-color .2s,transform .2s}
+.sct:hover{border-color:#354A40;transform:translateY(-3px)}
+.lv{background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s;text-align:start;font:inherit;color:inherit;padding:0;cursor:pointer}
+.lv:hover{border-color:#354A40;transform:translateY(-4px)}
+.lv.sel{border-color:#354A40;box-shadow:inset 0 0 0 1px #354A40}
+.lv.dk{background:#252D29;color:#F5F3EE;border-color:#252D29}.lv.dk .txt,.lv.dk .mut{color:#C9CEC9}
+.tl{display:flex;flex-direction:column}
+.tl-i{display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;position:relative;padding-bottom:36px}
+.tl-i::before{content:"";position:absolute;top:48px;bottom:0;inset-inline-start:23px;width:1px;background:#CFCBC1}
+.tl-i:last-child::before{display:none}
+.tl-n{width:48px;height:48px;border-radius:50%;border:1px solid #252D29;background:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.tl-i:last-child .tl-n{background:#354A40;border-color:#354A40;color:#fff}
+.pstep{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.pstep::before{content:"";position:absolute;top:22px;inset-inline:22px;height:1px;background:#CFCBC1}
+.pstep li{display:flex;flex-direction:column;gap:16px;padding-inline-end:16px;position:relative}
+.pstep .n{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #252D29;display:grid;place-items:center;font-weight:700;font-size:14px}
+.mtbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden}
+.mtbl th,.mtbl td{padding:16px 18px;text-align:start;border-bottom:1px solid #EFEDE7;vertical-align:top}
+.mtbl thead th{background:#252D29;color:#F5F3EE;font-size:13px;font-weight:700}
+.mtbl tbody th{font-weight:700;background:#F5F3EE;white-space:nowrap}
+.mtbl tr:last-child td,.mtbl tr:last-child th{border-bottom:0}
+.tblw{overflow-x:auto;border-radius:14px}
+.car{overflow:hidden}
+.car-t{display:flex;gap:20px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.car-t>*{flex:0 0 calc((100% - 60px)/4)}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid #252D29;background:transparent;display:grid;place-items:center;cursor:pointer;color:#252D29}
+.cbtn:hover{background:#252D29;color:#fff}.cbtn[disabled]{opacity:.3;cursor:default;background:transparent;color:#252D29}
+.locc{text-decoration:none;display:flex;flex-direction:column;background:#fff;border:1px solid #DFDDD5;border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.locc:hover{border-color:#354A40;transform:translateY(-3px)}.locc:hover .ph-in{transform:scale(1.045)}
+.locc .lb{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.locr{text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid #DFDDD5;border-radius:12px;background:#fff;transition:all .2s}
+.locr:hover{border-color:#354A40;background:#F3F6F4}
+.chk-y{color:#287A5B}.chk-n{color:#9EA39D}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fsel{position:relative}
+.fsel select{height:42px;padding:0 38px 0 14px;border:1px solid #DFDDD5;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#252D29;appearance:none;-webkit-appearance:none;cursor:pointer}
+.ar .fsel select{padding:0 14px 0 38px}
+.fsel select:hover{border-color:#252D29}.fsel select.on{border-color:#354A40;background:#F3F6F4;color:#354A40}
+.fsel .ic{position:absolute;top:13px;inset-inline-end:12px;pointer-events:none}
+.achip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:#E9E5DC;font-size:13px;font-weight:600;border:0;cursor:pointer;color:#252D29}
+.ar .achip{padding:0 12px 0 6px}
+.achip:hover{background:#DFDDD5}
+.pg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px}
+.pgc{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.pgc .ph{position:relative}
+.pgc:hover .ph-in{transform:scale(1.045)}
+.pgc:hover .pj-view{opacity:1;transform:none}
+.pj-view{position:absolute;bottom:14px;inset-inline-end:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:8px;background:#F5F3EE;color:#252D29;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.skel{border-radius:14px;background:linear-gradient(90deg,#EFEDE7 0%,#E5E1D8 50%,#EFEDE7 100%);background-size:200% 100%;animation:sk 1.1s linear infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.empty{border:1px dashed #CFCBC1;border-radius:16px;padding:64px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.lbx{position:fixed;inset:0;z-index:90;background:rgba(22,28,25,.96);display:flex;flex-direction:column;color:#F5F3EE}
+.lbx-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.lbx-main{flex:1;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:16px;padding:0 24px 24px;min-height:0}
+.lbx-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(245,243,238,.3);background:transparent;color:#F5F3EE;display:grid;place-items:center;cursor:pointer}
+.lbx-btn:hover{background:rgba(245,243,238,.1)}
+.bsheet{position:fixed;inset-inline:0;bottom:0;z-index:61;background:#F5F3EE;border-radius:20px 20px 0 0;max-height:88%;display:flex;flex-direction:column}
+.bs-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #DFDDD5}
+.bs-b{padding:20px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+.bs-f{padding:14px 20px;border-top:1px solid #DFDDD5;display:grid;grid-template-columns:1fr 2fr;gap:10px;background:#fff}
+.optg{display:flex;flex-wrap:wrap;gap:8px}
+.ba{position:relative;border-radius:16px;overflow:hidden;height:560px;user-select:none}
+.ba .ph{position:absolute;inset:0;border-radius:0}
+.ba-a{position:absolute;inset:0}
+.ba-line{position:absolute;top:0;bottom:0;width:2px;background:#F5F3EE;z-index:3;pointer-events:none}
+.ba-knob{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;margin-inline-start:-23px;border-radius:50%;background:#F5F3EE;display:grid;place-items:center;color:#252D29;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba-l{position:absolute;top:16px;z-index:3;background:rgba(37,45,41,.8);color:#F5F3EE;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px}
+.infop{background:#fff;border:1px solid #DFDDD5;border-radius:16px;padding:8px 28px}
+.infop dl{margin:0}.infop .r{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #EFEDE7}
+.infop .r:last-child{border-bottom:0}
+.infop dt{color:#5E645E;font-size:14px}.infop dd{margin:0;font-weight:700;text-align:end}
+.gal-tabs{display:inline-flex;gap:4px;padding:4px;background:#E9E5DC;border-radius:10px}
+.gal-tabs button{height:42px;padding:0 18px;border:0;border-radius:7px;background:transparent;font-weight:600;font-size:14px;color:#5E645E;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.gal-tabs button.on{background:#fff;color:#252D29;box-shadow:0 1px 2px rgba(37,45,41,.12)}
+.gimg{border:0;padding:0;cursor:zoom-in;display:block;width:100%;background:none;text-align:start}
+.gimg .ph{height:100%}
+.gimg:hover .ph-in{transform:scale(1.03)}
+.gx{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:38px;height:38px;border-radius:8px;background:rgba(245,243,238,.92);color:#252D29;display:grid;place-items:center}
+.place{background:#252D29;color:#F5F3EE;border-radius:20px;overflow:hidden;position:relative}
+.ptype{background:#fff;border:1px solid #DFDDD5;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.badge-loc{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.srch{position:relative;max-width:560px}
+.srch input{height:60px;padding-inline-start:52px;font-size:17px;border-radius:12px}
+.srch .si{position:absolute;top:20px;inset-inline-start:18px;color:#5E645E;pointer-events:none}
+.srch-r{position:absolute;top:68px;inset-inline:0;background:#fff;border:1px solid #DFDDD5;border-radius:12px;box-shadow:0 24px 48px -24px rgba(37,45,41,.35);padding:8px;z-index:20}
+.srch-r a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:8px;text-decoration:none}
+.srch-r a:hover{background:#F5F3EE}
+.regbtn{cursor:pointer}
+@container pg (max-width:1180px){
+ .car-t>*{flex:0 0 calc((100% - 20px)/2)}
+ .car{overflow-x:auto;scroll-snap-type:x mandatory}.car-t{transform:none!important}.car-ctl{display:none!important}
+ .pstep{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px}.pstep::before{display:none}
+ .pg-grid>*{grid-column:span 6!important;margin-top:0!important}
+ .pg-grid .ph{height:380px!important}
+}
+@container pg (max-width:760px){
+ .subnav{top:68px}
+ .shead{flex-direction:column;align-items:flex-start;margin-bottom:28px}
+ .svr{grid-template-columns:84px minmax(0,1fr) 36px;gap:14px;padding:14px 0}.svr .ph{height:72px}.svr .arr{width:36px;height:36px}.svr .txt{display:none}
+ .car-t>*{flex:0 0 84%}
+ .pstep{grid-template-columns:minmax(0,1fr);row-gap:0}
+ .pstep::before{display:block;top:22px;bottom:22px;inset-inline-start:22px;inset-inline-end:auto;width:1px;height:auto}
+ .pstep li{flex-direction:row;gap:16px;padding-bottom:22px}
+ .tl-i{grid-template-columns:40px minmax(0,1fr);gap:16px;padding-bottom:28px}.tl-n{width:40px;height:40px}.tl-i::before{inset-inline-start:19px;top:40px}
+ .pg-grid{gap:32px}.pg-grid>*{grid-column:1 / -1!important}.pg-grid .ph{height:300px!important}
+ .ba{height:360px}
+ .car{overflow-x:auto;scroll-snap-type:x mandatory}.car-t{transform:none!important}.car-t>*{scroll-snap-align:start}
+ .lbx-main{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}.lbx-side{display:none}
+ .mtbl{min-width:640px}
+ .fbar-d{display:none!important}
+ .infop{padding:4px 20px}
+ .srch input{height:54px}
+}
+.fbar-m{display:none}
+@container pg (max-width:760px){.fbar-m{display:flex}}
+</style><style>
+.place-hero{background:#252D29;color:#F5F3EE}
+.crumb-d .crumb,.crumb-d .crumb a{color:#AEB4AE}.crumb-d [aria-current]{color:#F5F3EE}
+.place-name{font-size:112px;line-height:.95;font-weight:700;letter-spacing:-.035em;margin:0}
+.ar .place-name{font-size:96px;line-height:1.2;letter-spacing:0}
+.mini-map{position:absolute;bottom:20px;inset-inline-start:-40px;background:#F5F3EE;border-radius:12px;padding:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.glance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid #DFDDD5;border-top:0;border-radius:0 0 16px 16px;margin:0}
+.glance>div{padding:22px 24px;border-inline-end:1px solid #EFEDE7;display:flex;flex-direction:column;gap:6px}
+.glance>div:last-child{border-inline-end:0}
+.glance dd{margin:0;font-weight:700;font-size:15px}
+@container pg (max-width:1180px){.place-name,.ar .place-name{font-size:76px}.glance{grid-template-columns:repeat(3,minmax(0,1fr))}.glance>div{border-bottom:1px solid #EFEDE7}}
+@container pg (max-width:760px){.place-name,.ar .place-name{font-size:48px}.glance{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:0 0 12px 12px}.glance>div{padding:16px}
+main .g[style*="repeat(5"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+</helmet>
+<div class="{{rootCls}}" dir="{{dir}}" lang="{{lang}}" style="width: 100%; min-height: 100vh">
+<a class="skip" href="#main">{{t.skip}}</a>
+<header class="{{hdrCls}}">
+<div class="wrap hdr-in">
+<a href="Home-AR.dc.html" aria-label="{{t.home}}" style="text-decoration: none"><span class="logo" style="color: #252D29"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="flex: none; display: block"><rect width="40" height="40" rx="8" fill="#354A40"></rect><path d="M9 9h22v22h-8M17 31H9V9M20 9v12h11" fill="none" stroke="#F5F3EE" stroke-width="2.6" stroke-linecap="square"></path></svg><span><b>{{t.brand}}</b><small style="color: #5E645E">{{t.tagline}}</small></span></span></a>
+<nav class="nav" aria-label="{{t.mainNav}}">
+<a href="Home-AR.dc.html" class="nl">{{t.nHome}}</a>
+<div class="dd-w" onMouseEnter="{{openSvc}}" onMouseLeave="{{closeDd}}">
+<button class="nl" aria-expanded="{{ddSvc}}" aria-haspopup="true" onClick="{{toggleSvc}}">{{t.nServices}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></button>
+<sc-if value="{{ddSvc}}" hint-placeholder-val="{{ false }}">
+<div class="dd mega reveal" role="menu">
+<sc-for list="{{svcs}}" as="s" hint-placeholder-count="9">
+<a class="mi" href="ServiceDetail.dc.html" role="menuitem"><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{s.ic}}"></path></svg></span><span><b>{{s.n}}</b><span>{{s.d}}</span></span></a>
+</sc-for>
+<div class="dd-foot"><span class="mut">{{t.needHelp}}</span><a class="lnk" href="Services.dc.html">{{t.allServices}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div>
+</div>
+</sc-if>
+</div>
+<a href="Projects.dc.html" class="nl">{{t.nProjects}}</a>
+<div class="dd-w" onMouseEnter="{{openArea}}" onMouseLeave="{{closeDd}}">
+<button class="nl on" aria-expanded="{{ddArea}}" aria-haspopup="true" onClick="{{toggleArea}}">{{t.nAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></button>
+<sc-if value="{{ddArea}}" hint-placeholder-val="{{ false }}">
+<div class="dd reveal" style="width: 560px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 24px">
+<sc-for list="{{t.areaGroups}}" as="g" hint-placeholder-count="3">
+<div><div class="xs b mut" style="margin-bottom: 10px">{{g.g}}</div>
+<sc-for list="{{g.items}}" as="a" hint-placeholder-count="3"><a href="AreaDetail.dc.html" style="display: block; padding: 6px 0; font-size: 15px; text-decoration: none">{{a}}</a></sc-for></div>
+</sc-for>
+<div style="grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid #DFDDD5"><a class="lnk" href="Areas.dc.html">{{t.allAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div>
+</div>
+</sc-if>
+</div>
+<a href="About.dc.html" class="nl">{{t.nAbout}}</a>
+<a href="Blog.dc.html" class="nl">{{t.nBlog}}</a>
+<a href="Contact.dc.html" class="nl">{{t.nContact}}</a>
+</nav>
+<div class="hdr-act">
+<button class="lang" onClick="{{toggleLang}}" aria-label="{{t.switchLang}}" lang="{{otherCode}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.globe}}"></path></svg><span>{{t.otherLang}}</span></button>
+<a href="Search.dc.html" class="burger" style="display: inline-flex" aria-label="{{t.searchL}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.search}}"></path></svg></a>
+<a href="Quote.dc.html" class="btn btn-p btn-sm hide-m">{{t.ctaQuote}}</a>
+<button class="burger" aria-label="{{t.openMenu}}" aria-expanded="{{menuOpen}}" onClick="{{openMenu}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.menu}}"></path></svg></button>
+</div>
+</div>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="{{t.closeMenu}}" onClick="{{closeMenu}}"></button>
+<div class="drawer reveal" role="dialog" aria-modal="true" aria-label="{{t.mainNav}}">
+<div class="dr-h"><span class="logo" style="color: #252D29"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="flex: none; display: block"><rect width="40" height="40" rx="8" fill="#354A40"></rect><path d="M9 9h22v22h-8M17 31H9V9M20 9v12h11" fill="none" stroke="#F5F3EE" stroke-width="2.6" stroke-linecap="square"></path></svg><span><b>{{t.brand}}</b><small style="color: #5E645E">{{t.tagline}}</small></span></span><button class="burger" style="display: inline-flex" aria-label="{{t.closeMenu}}" onClick="{{closeMenu}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.x}}"></path></svg></button></div>
+<nav class="dr-l" aria-label="{{t.mainNav}}">
+<a href="Home-AR.dc.html">{{t.nHome}}</a>
+<a href="Services.dc.html">{{t.nServices}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></a>
+<div class="dr-sub"><sc-for list="{{svcs}}" as="s" hint-placeholder-count="9"><a href="ServiceDetail.dc.html">{{s.n}}</a></sc-for></div>
+<a href="Projects.dc.html">{{t.nProjects}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="Areas.dc.html">{{t.nAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="About.dc.html">{{t.nAbout}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="Blog.dc.html">{{t.nBlog}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+<a href="Contact.dc.html">{{t.nContact}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a>
+</nav>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+<a href="Quote.dc.html" class="btn btn-p">{{t.ctaQuote}}</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><a href="tel:" class="btn btn-q"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg>{{t.ctaCall}}</a><a href="https://wa.me/" class="btn btn-q"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg>{{t.ctaWa}}</a></div>
+<button class="lang" style="justify-content: center" onClick="{{toggleLang}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.globe}}"></path></svg>{{t.otherLang}}</button>
+</div>
+</div>
+</sc-if>
+<main id="main">
+
+<section class="place-hero">
+<div class="wrap" style="padding-block: 28px 0">
+<div class="crumb-d"><nav aria-label="breadcrumb"><ol class="crumb"><li><a href="Home-AR.dc.html">{{t.crumbHome}}</a></li><sc-for list="{{crumbs}}" as="c" hint-placeholder-count="2"><li class="row" style="gap: 8px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg><sc-if value="{{c.h}}" hint-placeholder-val="{{ true }}"><a href="{{c.h}}">{{c.n}}</a></sc-if><sc-if value="{{c.cur}}" hint-placeholder-val="{{ false }}"><span aria-current="page">{{c.n}}</span></sc-if></li></sc-for></ol></nav></div>
+<div class="g g12 t-stack" style="gap: 48px; margin-top: 40px; align-items: end">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 22px; padding-bottom: 64px">
+<span class="badge-loc" style="background: rgba(245,243,238,.1); color: #E7D8CE; align-self: flex-start"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.pin}}"></path></svg>{{t.reg}}</span>
+<h1 class="place-name">{{t.name}}</h1>
+<p class="lead" style="color: #C9CEC9; max-width: 600px">{{t.lead}}</p>
+<div class="row m-col" style="gap: 12px; flex-wrap: wrap"><a href="#quote" class="btn btn-w">{{t.visit}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a><a href="https://wa.me/" class="btn btn-g"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg>{{t.ctaWa}}</a></div>
+</div>
+<div style="grid-column: 8 / span 5; position: relative; align-self: stretch; min-height: 460px" class="hide-m">
+<div class="ph v1" style="position: absolute; inset: 0 0 0 0; border-radius: 18px 18px 0 0"><div class="ph-in"></div><span class="ph-tag"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.image}}"></path></svg>{{t.phLabel}}</span></div>
+<div class="mini-map" aria-hidden="true"><svg viewBox="0 0 160 120" width="160" height="120"><path d="M50 0 C58 30 44 60 54 120" fill="none" stroke="#B9C9C0" stroke-width="6"></path><g fill="#9EA39D"><circle cx="30" cy="60" r="3"></circle><circle cx="78" cy="50" r="3"></circle><circle cx="130" cy="40" r="3"></circle><circle cx="140" cy="80" r="3"></circle></g><circle cx="104" cy="66" r="6" fill="#354A40"></circle><circle cx="104" cy="66" r="14" fill="none" stroke="#A8785E" stroke-width="1.5"></circle></svg></div>
+</div>
+</div></div>
+</section>
+
+<section class="wrap" style="margin-top: -1px">
+<dl class="glance"><sc-for list="{{t.gl}}" as="g" hint-placeholder-count="5"><div><dt class="xs b mut">{{g.k}}</dt><dd>{{g.v}}</dd></div></sc-for></dl>
+</section>
+
+<section class="sec-m">
+<div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 20px"><span class="eyebrow">{{t.inE}}</span><h2 class="h2">{{t.inT}}</h2>
+<sc-for list="{{t.inP}}" as="p" hint-placeholder-count="2"><p class="txt" style="font-size: 17px; color: #3B423E">{{p}}</p></sc-for></div>
+<aside style="grid-column: 9 / span 4" class="card"><div style="padding: 28px; display: flex; flex-direction: column; gap: 4px"><h3 class="h4" style="margin-bottom: 10px">{{t.notesT}}</h3>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="3"><div class="row" style="gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EFEDE7"><span style="color: #8A5F48; margin-top: 2px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.ic}}"></path></svg></span><span><b class="sm" style="display: block">{{n.t}}</b><span class="sm mut">{{n.d}}</span></span></div></sc-for></div></aside>
+</div></section>
+
+<section class="sec-m bg-white">
+<div class="wrap"><div class="shead"><div class="col"><span class="eyebrow">{{t.svE}}</span><h2 class="h2">{{t.svT}}</h2><p class="lead">{{t.svD}}</p></div></div>
+<div class="g g2" style="gap: 0 48px; border-top: 1px solid #DFDDD5">
+<sc-for list="{{svcs}}" as="s" hint-placeholder-count="10"><a href="{{s.h}}" class="svr" style="grid-template-columns: 52px minmax(0, 1fr) auto"><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{s.ic}}"></path></svg></span><div><div class="row" style="gap: 10px; flex-wrap: wrap"><h3 class="h4" style="font-size: 17px">{{s.n}}</h3><sc-if value="{{s.local}}" hint-placeholder-val="{{ false }}"><span class="tag green" style="height: 22px; font-size: 11px">{{t.localPage}}</span></sc-if><sc-if value="{{s.req}}" hint-placeholder-val="{{ false }}"><span class="tag" style="height: 22px; font-size: 11px">{{t.onReq}}</span></sc-if></div><p class="txt sm" style="margin-top: 2px">{{s.d}}</p></div><span class="arr" style="width: 38px; height: 38px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></span></a></sc-for>
+</div>
+<p class="note" style="margin-top: 20px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.info}}"></path></svg>{{t.sampleNote}}</p>
+</div></section>
+
+<section class="sec-m">
+<div class="wrap"><div class="shead"><div class="col"><span class="eyebrow">{{t.prE}}</span><h2 class="h2">{{t.prT}}</h2><p class="lead">{{t.prD}}</p></div><a class="lnk" href="Projects.dc.html">{{t.ctaExplore}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div>
+<div class="g g12" style="gap: 24px">
+<sc-for list="{{projCards}}" as="p" hint-placeholder-count="2"><a href="ProjectDetail.dc.html" class="pgc" style="grid-column: {{p.span}}"><div class="ph {{p.v}}" style="height: 480px"><div class="ph-in"></div><span class="ph-tag"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.image}}"></path></svg>{{t.projSample}}</span><span class="pj-view">{{t.viewProject}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></span></div><div class="col" style="gap: 6px"><span class="xs b" style="color: #8A5F48">{{p.cat}}</span><h3 class="h4">{{p.n}}</h3><p class="sm mut row" style="gap: 6px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.pin}}"></path></svg>{{p.loc}} · {{p.type}} · {{p.lvl}}</p></div></a></sc-for>
+</div>
+<p class="note" style="margin-top: 24px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.info}}"></path></svg>{{t.projNote}}</p>
+</div></section>
+
+<section class="sec-m bg-sand">
+<div class="wrap"><div class="shead"><div class="col"><span class="eyebrow">{{t.tyE}}</span><h2 class="h2">{{t.tyT}}</h2><p class="lead">{{t.tyD}}</p></div></div>
+<div class="g" style="grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{types}}" as="x" hint-placeholder-count="5"><div class="ptype"><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{x.ic}}"></path></svg></span><h3 class="h4" style="font-size: 17px">{{x.t}}</h3><p class="sm mut">{{x.d}}</p></div></sc-for>
+</div></div></section>
+
+<section class="sec-m bg-white">
+<div class="wrap"><div class="shead"><div class="col"><span class="eyebrow">{{t.psE}}</span><h2 class="h2">{{t.psT}}</h2><p class="lead">{{t.psD}}</p></div></div>
+<ol class="pstep" style="--n: 5"><sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><li><span class="n">{{s.n}}</span><div><h3 class="h4" style="font-size: 17px">{{s.t}}</h3><p class="sm mut" style="margin-top: 4px">{{s.d}}</p></div></li></sc-for></ol>
+</div></section>
+<section class="sec-m "><div class="wrap g g12 t-stack" style="gap: 48px">
+<div style="grid-column: span 4"><span class="eyebrow">FAQ</span><h2 class="h2" style="margin-top: 16px">{{t.faqTitleS}}</h2></div>
+<div class="faq" style="grid-column: 6 / span 7"><sc-for list="{{t.faqs}}" as="f" hint-placeholder-count="4"><details><summary>{{f.q}}<span class="pm" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.plus}}"></path></svg></span></summary><p class="txt ans">{{f.a}}</p></details></sc-for></div>
+</div></section>
+<section class="sec-m bg-white">
+<div class="wrap"><div class="shead"><div class="col"><span class="eyebrow">{{t.nbE}}</span><h2 class="h2">{{t.nbT}}</h2></div><a class="lnk" href="Areas.dc.html">{{t.allAreas}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></a></div>
+<div class="g g3" style="gap: 12px"><sc-for list="{{t.near}}" as="a" hint-placeholder-count="6"><a href="AreaDetail.dc.html" class="locr"><span class="row" style="gap: 12px"><span style="color: #354A40"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.pin}}"></path></svg></span><span><b style="display: block">{{a.n}}</b><span class="xs mut">{{a.g}} · {{a.kind}}</span></span></span><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{chevFwd}}"></path></svg></a></sc-for></div>
+</div></section>
+<section class="sec-m bg-sand" id="quote"><div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px"><span class="eyebrow">{{t.ctaQuote}}</span><h2 class="h2">{{t.qfTitle}}</h2><p class="lead">{{t.qfText}}</p>
+<div class="col" style="gap: 12px; margin-top: 12px"><a href="tel:" class="row" style="gap: 12px; text-decoration: none; font-weight: 600"><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg></span><span dir="ltr">{{t.phone}}</span></a><a href="https://wa.me/" class="row" style="gap: 12px; text-decoration: none; font-weight: 600"><span class="chipi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg></span>{{t.wa}}</a></div></div>
+<div class="card" style="grid-column: 7 / span 6; padding: 36px">
+<sc-if value="{{qSent}}" hint-placeholder-val="{{ false }}"><div class="col" style="gap: 14px; align-items: flex-start; padding-block: 24px" role="status"><span class="chipi" style="background: #DCEFE6; color: #287A5B"><svg class="ic ic-l" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.check}}"></path></svg></span><h3 class="h3">{{t.qfOk}}</h3><p class="txt">{{t.qfOkT}}</p></div></sc-if>
+<sc-if value="{{qOpen}}" hint-placeholder-val="{{ true }}">
+<form class="g g2" style="gap: 20px" onSubmit="{{qSubmit}}" novalidate="">
+<div class="fld"><label class="lbl" for="q-name">{{t.qfName}}</label><input class="inp" id="q-name" autocomplete="name"></div>
+<div class="fld"><label class="lbl" for="q-phone">{{t.qfPhone}}</label><input class="{{qPhoneCls}}" id="q-phone" type="tel" inputmode="tel" dir="ltr" placeholder="{{t.phPhone}}" value="{{qPhone}}" onChange="{{onQPhone}}" aria-invalid="{{qErr}}" aria-describedby="q-phone-e"><sc-if value="{{qErr}}" hint-placeholder-val="{{ false }}"><span class="emsg" id="q-phone-e"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.alert}}"></path></svg>{{t.qfErr}}</span></sc-if></div>
+<div class="fld"><label class="lbl" for="q-svc">{{t.qfSvc}}</label><div class="sel-w"><select class="inp" id="q-svc"><option value="">{{t.qfPick}}</option><sc-for list="{{svcs}}" as="s" hint-placeholder-count="9"><option>{{s.n}}</option></sc-for></select><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></div></div>
+<div class="fld"><label class="lbl" for="q-area">{{t.qfArea}}</label><div class="sel-w"><select class="inp" id="q-area"><option value="">{{t.qfPick}}</option><sc-for list="{{areasAll}}" as="a" hint-placeholder-count="12"><option>{{a}}</option></sc-for></select><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.chevD}}"></path></svg></div></div>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px"><button type="submit" class="btn btn-p" style="width: 100%">{{t.qfSend}} <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fwd}}"></path></svg></button>
+<div class="between xs mut" style="align-items: center"><span>{{t.qfPriv}}</span><a href="#quote" class="lnk" style="font-size: 13px">{{t.qfFull}}</a></div></div>
+</form>
+</sc-if>
+</div>
+</div></section>
+
+</main>
+<footer class="ftr">
+<div class="wrap" style="padding-block: 80px 32px">
+<div class="g g12" style="gap: 40px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
+<span class="logo" style="color: #F5F3EE"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="flex: none; display: block"><rect width="40" height="40" rx="8" fill="#354A40"></rect><path d="M9 9h22v22h-8M17 31H9V9M20 9v12h11" fill="none" stroke="#F5F3EE" stroke-width="2.6" stroke-linecap="square"></path></svg><span><b>{{t.brand}}</b><small style="color: #AEB4AE">{{t.tagline}}</small></span></span>
+<p class="sm" style="line-height: 1.8; max-width: 340px">{{t.fDesc}}</p>
+<div class="row" style="gap: 8px"><a class="soc" href="#" aria-label="Facebook">Fb</a><a class="soc" href="#" aria-label="Instagram">Ig</a><a class="soc" href="#" aria-label="YouTube">Yt</a><a class="soc" href="#" aria-label="TikTok">Tk</a><a class="soc" href="#" aria-label="LinkedIn">In</a></div>
+</div>
+<div style="grid-column: span 3"><h4>{{t.fServices}}</h4><ul><sc-for list="{{svcs}}" as="s" hint-placeholder-count="9"><li><a href="ServiceDetail.dc.html">{{s.n}}</a></li></sc-for></ul></div>
+<div style="grid-column: span 2"><h4>{{t.fPages}}</h4><ul><sc-for list="{{t.pages}}" as="p" hint-placeholder-count="5"><li><a href="{{p.h}}">{{p.n}}</a></li></sc-for></ul>
+<h4 style="margin-top: 28px">{{t.fAreas}}</h4><ul><sc-for list="{{areasFlat}}" as="a" hint-placeholder-count="6"><li><a href="AreaDetail.dc.html">{{a}}</a></li></sc-for></ul></div>
+<div style="grid-column: span 3"><h4>{{t.fContact}}</h4>
+<ul>
+<li><a class="row" style="gap: 10px" href="tel:"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg><span dir="ltr">{{t.phone}}</span></a></li>
+<li><a class="row" style="gap: 10px" href="https://wa.me/"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg><span>{{t.wa}}</span></a></li>
+<li><a class="row" style="gap: 10px" href="mailto:"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.mail}}"></path></svg><span>{{t.email}}</span></a></li>
+<li class="row" style="gap: 10px"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.clock}}"></path></svg><span>{{t.hours}}</span></li>
+</ul>
+<a href="#quote" class="btn btn-w btn-sm" style="margin-top: 12px">{{t.ctaQuote}}</a>
+</div>
+</div>
+<hr class="rule" style="background: rgba(245,243,238,.12); margin: 56px 0 24px">
+<div class="between sm" style="align-items: center"><span>{{t.copy}}</span>
+<div class="row" style="flex-wrap: wrap; gap: 20px"><a href="Utility.dc.html">{{t.privacy}}</a><a href="Utility.dc.html">{{t.terms}}</a><a href="Utility.dc.html">{{t.cookies}}</a><button class="lang" style="color: #F5F3EE; border-color: rgba(245,243,238,.25)" onClick="{{toggleLang}}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.globe}}"></path></svg>{{t.otherLang}}</button></div></div>
+</div>
+</footer>
+<nav class="fab" aria-label="{{t.fContact}}"><a href="tel:"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.phone}}"></path></svg>{{t.ctaCall}}</a><a href="https://wa.me/"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="{{i.msg}}"></path></svg>{{fabWa}}</a><a class="p" href="Quote.dc.html">{{t.ctaQuote}}</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang": {"editor": "enum", "options": ["ar", "en"], "default": "ar"}, "$preview": {"width": 1440, "height": 900}}'>
+const I = {"phone": "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z", "msg": "M7.9 20A9 9 0 1 0 4 16.1L2 22Z", "arrowR": "M5 12h14M12 5l7 7-7 7", "arrowL": "M19 12H5M12 19l-7-7 7-7", "chevD": "m6 9 6 6 6-6", "chevR": "m9 18 6-6-6-6", "chevL": "m15 18-6-6 6-6", "chevU": "m18 15-6-6-6 6", "menu": "M4 6h16M4 12h16M4 18h16", "x": "M18 6 6 18M6 6l12 12", "search": "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3", "globe": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z", "pin": "M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "check": "M20 6 9 17l-5-5", "plus": "M5 12h14M12 5v14", "minus": "M5 12h14", "mail": "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7", "clock": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2", "zap": "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z", "drop": "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z", "brush": "M16 2H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM18 5h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8v3M10 14h4v8h-4z", "layers": "m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5", "grid": "M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18", "panels": "M3 3h18v18H3zM3 9h18M9 21V9", "ruler": "M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0zM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2", "wrench": "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z", "building": "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4", "shield": "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4", "dash": "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z", "inbox": "M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z", "folder": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z", "map": "M14.1 5.9 9 3.5 3.6 5.8A1 1 0 0 0 3 6.7v13.4l6-2.6 6 2.6 5.4-2.3a1 1 0 0 0 .6-.9V3.5l-6 2.4zM9 3.5v14M15 6v14", "target": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "brief": "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z", "pen": "M12 20h9M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z", "file": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M9 13h6M9 17h4", "image": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21", "form": "M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01", "redirect": "M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5", "chart": "M3 3v18h18M18 17V9M13 17V5M8 17v-3", "users": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75", "sliders": "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6", "bell": "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0", "filter": "M22 3H2l8 9.46V19l4 2v-8.54z", "download": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3", "upload": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12", "more": "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z", "trash": "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", "cal": "M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18", "user": "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "eye": "M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "link": "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", "lock": "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4", "alert": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 8v4M12 16h.01", "info": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01", "expand": "M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3", "area": "M3 3h18v18H3zM3 9h4M3 15h4M9 3v4M15 3v4", "quote": "M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z", "star": "M11.5 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z", "copy": "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", "list": "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01", "refresh": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5", "logout": "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9", "send": "M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11zM21.85 2.15 10.91 13.09", "home": "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "sparkle": "M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1", "palette": "M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22zM7.5 10.5h.01M10.5 7.5h.01M15.5 7.5h.01M17.5 11.5h.01", "code": "m16 18 6-6-6-6M8 6l-6 6 6 6"};
+const C = {"ar": {"skip": "تخطي إلى المحتوى", "home": "الصفحة الرئيسية", "mainNav": "التنقل الرئيسي", "brand": "اسم الشركة", "tagline": "تشطيب · تصميم · صيانة", "nHome": "الرئيسية", "nServices": "الخدمات", "nProjects": "أعمالنا", "nAreas": "مناطق الخدمة", "nAbout": "من نحن", "nBlog": "المدونة", "nContact": "تواصل معنا", "otherLang": "English", "switchLang": "Switch to English", "openMenu": "فتح القائمة", "closeMenu": "إغلاق القائمة", "ctaQuote": "اطلب عرض سعر", "ctaExplore": "استكشف أعمالنا", "ctaCall": "اتصل بنا", "ctaWa": "تواصل عبر واتساب", "ctaVisit": "اطلب معاينة الآن", "discover": "اكتشف الخدمة", "viewProject": "عرض المشروع", "viewAll": "عرض الكل", "readMore": "اقرأ المزيد", "allServices": "كل الخدمات", "allAreas": "كل المناطق", "needHelp": "غير متأكد من الخدمة المناسبة؟", "phLabel": "صورة مؤقتة", "sample": "بيانات تجريبية للعرض", "fDesc": "شركة تشطيبات وتصميم داخلي وصيانة في القاهرة والجيزة والمدن الجديدة. نعمل بخطة واضحة ومتابعة في كل مرحلة.", "fServices": "الخدمات", "fPages": "روابط مهمة", "fAreas": "مناطق الخدمة", "fContact": "تواصل", "phone": "[رقم الهاتف]", "wa": "[رقم واتساب]", "email": "[البريد الإلكتروني]", "hours": "[مواعيد العمل]", "privacy": "سياسة الخصوصية", "terms": "الشروط والأحكام", "cookies": "تفضيلات ملفات الارتباط", "copy": "© 2026 اسم الشركة. جميع الحقوق محفوظة.", "pages": [{"n": "من نحن", "h": "About.dc.html"}, {"n": "أعمالنا", "h": "Projects.dc.html"}, {"n": "المدونة", "h": "Blog.dc.html"}, {"n": "اطلب عرض سعر", "h": "Quote.dc.html"}, {"n": "تواصل معنا", "h": "Contact.dc.html"}, {"n": "البحث", "h": "Search.dc.html"}], "svcs": [{"k": "apt", "icon": "layers", "n": "تشطيب الشقق بالكامل", "d": "من المحارة والتأسيس حتى التسليم، بالمستوى الذي يناسب ميزانيتك.", "v": "v1"}, {"k": "villa", "icon": "building", "n": "تشطيب الفلل", "d": "تشطيب داخلي وخارجي بتنسيق كامل بين كل التخصصات.", "v": "v3"}, {"k": "elec", "icon": "zap", "n": "الأعمال الكهربائية", "d": "تأسيس وتشطيب كهرباء آمن ومنظم، من اللوحات حتى الإنارة.", "v": "v5"}, {"k": "plumb", "icon": "drop", "n": "أعمال السباكة", "d": "شبكات مياه وصرف مختبرة بالضغط وتركيب الأدوات الصحية.", "v": "v8"}, {"k": "paint", "icon": "brush", "n": "الدهانات والديكورات", "d": "معالجة الحوائط وأنظمة الدهانات والتشطيبات الديكورية.", "v": "v6"}, {"k": "gyps", "icon": "panels", "n": "الجبس بورد", "d": "أسقف وقواطيع وتفاصيل إضاءة مخفية بتنفيذ دقيق.", "v": "v9"}, {"k": "floor", "icon": "grid", "n": "الأرضيات والسيراميك", "d": "سيراميك وبورسلين ورخام وباركيه بمناسيب منضبطة.", "v": "v2"}, {"k": "design", "icon": "ruler", "n": "التصميم الداخلي", "d": "مساحات عملية وجميلة بمخططات وتصورات قبل التنفيذ.", "v": "v4"}, {"k": "reno", "icon": "wrench", "n": "الترميم والصيانة", "d": "تجديد الوحدات القائمة وصيانة دورية أو طارئة.", "v": "v7"}], "areaGroups": [{"g": "القاهرة", "items": ["القاهرة", "مدينة نصر", "المعادي"]}, {"g": "الجيزة", "items": ["الجيزة", "الشيخ زايد", "6 أكتوبر"]}, {"g": "المدن الجديدة", "items": ["القاهرة الجديدة", "التجمع الخامس", "العاصمة الإدارية الجديدة", "مدينتي", "الشروق", "العبور"]}], "searchL": "البحث في الموقع", "qfTitle": "اطلب عرض سعر مجاني", "qfText": "اترك بياناتك وسيتواصل معك مسؤول المشروعات خلال يوم عمل.", "qfName": "الاسم بالكامل", "qfPhone": "رقم الهاتف", "qfSvc": "الخدمة المطلوبة", "qfArea": "المنطقة", "qfSend": "إرسال الطلب", "qfPick": "اختر من القائمة", "qfErr": "من فضلك أدخل رقم هاتف مصري صحيح من 11 رقمًا يبدأ بـ 01", "qfOk": "تم استلام طلبك", "qfOkT": "سنتواصل معك قريبًا لتحديد موعد المعاينة.", "qfPriv": "بإرسال الطلب أنت توافق على سياسة الخصوصية.", "qfFull": "نموذج تفصيلي متعدد الخطوات", "crumbHome": "الرئيسية", "faqTitleS": "أسئلة شائعة", "related": "خدمات ذات صلة", "phPhone": "01X XXXX XXXX", "ctaTitle": "جاهز تبدأ مشروعك؟", "ctaText": "شاركنا تفاصيل مشروعك ودعنا نساعدك في اختيار الحل المناسب."}, "en": {"skip": "Skip to content", "home": "Home page", "mainNav": "Main navigation", "brand": "Company Name", "tagline": "Finishing · Design · Maintenance", "nHome": "Home", "nServices": "Services", "nProjects": "Our Projects", "nAreas": "Areas We Serve", "nAbout": "About Us", "nBlog": "Blog", "nContact": "Contact", "otherLang": "العربية", "switchLang": "التبديل إلى العربية", "openMenu": "Open menu", "closeMenu": "Close menu", "ctaQuote": "Request a Quote", "ctaExplore": "Explore Our Projects", "ctaCall": "Call Us", "ctaWa": "Chat on WhatsApp", "ctaVisit": "Book a Site Visit", "discover": "Discover service", "viewProject": "View project", "viewAll": "View all", "readMore": "Read more", "allServices": "All services", "allAreas": "All areas", "needHelp": "Not sure which service you need?", "phLabel": "Placeholder image", "sample": "Sample data for layout", "fDesc": "Finishing, interior design and maintenance across Cairo, Giza and the new cities. A clear plan, and follow-up at every stage.", "fServices": "Services", "fPages": "Company", "fAreas": "Areas we serve", "fContact": "Contact", "phone": "[Phone number]", "wa": "[WhatsApp number]", "email": "[Email address]", "hours": "[Working hours]", "privacy": "Privacy Policy", "terms": "Terms & Conditions", "cookies": "Cookie Preferences", "copy": "© 2026 Company Name. All rights reserved.", "pages": [{"n": "About Us", "h": "About.dc.html"}, {"n": "Our Projects", "h": "Projects.dc.html"}, {"n": "Blog", "h": "Blog.dc.html"}, {"n": "Request a Quote", "h": "Quote.dc.html"}, {"n": "Contact", "h": "Contact.dc.html"}, {"n": "Search", "h": "Search.dc.html"}], "svcs": [{"k": "apt", "icon": "layers", "n": "Complete Apartment Finishing", "d": "From plastering and rough-in to handover, at the level that fits your budget.", "v": "v1"}, {"k": "villa", "icon": "building", "n": "Villa Finishing", "d": "Interior and exterior finishing, coordinated across every trade.", "v": "v3"}, {"k": "elec", "icon": "zap", "n": "Electrical Works", "d": "Safe, organised wiring from distribution boards to lighting.", "v": "v5"}, {"k": "plumb", "icon": "drop", "n": "Plumbing Works", "d": "Pressure-tested water and drainage, plus sanitary fittings.", "v": "v8"}, {"k": "paint", "icon": "brush", "n": "Painting & Decoration", "d": "Wall preparation, paint systems and decorative finishes.", "v": "v6"}, {"k": "gyps", "icon": "panels", "n": "Gypsum Board", "d": "Ceilings, partitions and concealed-lighting details.", "v": "v9"}, {"k": "floor", "icon": "grid", "n": "Flooring & Tiling", "d": "Ceramic, porcelain, marble and parquet laid true and level.", "v": "v2"}, {"k": "design", "icon": "ruler", "n": "Interior Design", "d": "Functional, beautiful spaces with plans and visuals first.", "v": "v4"}, {"k": "reno", "icon": "wrench", "n": "Renovation & Maintenance", "d": "Renovating existing homes plus scheduled or urgent repairs.", "v": "v7"}], "areaGroups": [{"g": "Cairo", "items": ["Cairo", "Nasr City", "Maadi"]}, {"g": "Giza", "items": ["Giza", "Sheikh Zayed", "6th of October"]}, {"g": "New Cities", "items": ["New Cairo", "Fifth Settlement", "New Administrative Capital", "Madinaty", "El Shorouk", "Obour"]}], "searchL": "Search the site", "qfTitle": "Request a free quote", "qfText": "Leave your details and a project lead will contact you within one working day.", "qfName": "Full name", "qfPhone": "Phone number", "qfSvc": "Required service", "qfArea": "Area", "qfSend": "Send request", "qfPick": "Select from the list", "qfErr": "Please enter a valid 11-digit Egyptian number starting with 01", "qfOk": "Request received", "qfOkT": "We'll contact you shortly to book the site visit.", "qfPriv": "By sending, you agree to our Privacy Policy.", "qfFull": "Detailed multi-step form", "crumbHome": "Home", "faqTitleS": "Frequently asked questions", "related": "Related services", "phPhone": "01X XXXX XXXX", "ctaTitle": "Ready to start your project?", "ctaText": "Share your project details and let us help you choose the right solution."}};
+const P = {"ar": {"prev": "السابق", "next": "التالي", "explore": "استكشف الخدمة", "learnSvc": "تفاصيل الخدمة", "sampleNote": "محتوى نموذجي — يُدار ويُستبدل من لوحة التحكم.", "projSample": "مشروع نموذجي", "projNote": "مشاريع نموذجية للعرض — تُستبدل بأعمال حقيقية موثقة.", "crumbs": [{"n": "مناطق الخدمة", "h": "Areas.dc.html"}, {"n": "القاهرة", "h": "Areas.dc.html"}, {"n": "القاهرة الجديدة", "cur": true}], "reg": "القاهرة · شرق القاهرة", "name": "القاهرة الجديدة", "lead": "تشطيب وتصميم وصيانة للشقق والفلل في القاهرة الجديدة وكمبونداتها — من الاستلام على الطوب حتى التسليم، بفريق يعرف اشتراطات المنطقة.", "visit": "اطلب معاينة في القاهرة الجديدة", "glT": "المنطقة باختصار", "gl": [{"k": "المحافظة", "v": "القاهرة"}, {"k": "طبيعة المنطقة", "v": "مدينة جديدة وكمبوندات"}, {"k": "أكثر الوحدات", "v": "شقق كمبوند · فلل · دوبلكس"}, {"k": "الخدمات المتاحة", "v": "[00] خدمة"}, {"k": "مشاريع منشورة", "v": "[00] مشروع"}], "inE": "عن المنطقة", "inT": "تشطيب في القاهرة الجديدة: ما الذي يختلف؟", "inP": ["[مقدمة خاصة بالمنطقة تُكتب من لوحة التحكم — تشرح طبيعة الوحدات والاحتياجات الشائعة فيها، وليست نصًا مكررًا بين المناطق.]", "كثير من الوحدات في القاهرة الجديدة تُستلم من المطور على الطوب أو نصف تشطيب، داخل كمبوندات لها اشتراطاتها الخاصة. لذلك نبدأ كل مشروع هنا بمراجعة لوائح الكمبوند وحالة الاستلام قبل وضع جدول التنفيذ."], "notesT": "اعتبارات محلية", "notes": [{"i": "shield", "t": "اشتراطات الكمبوند", "d": "تصاريح دخول العمالة، مواعيد العمل، ونقل المخلفات."}, {"i": "layers", "t": "حالة الاستلام", "d": "على الطوب، نصف تشطيب، أو تشطيب مطور يحتاج تعديلًا."}, {"i": "clock", "t": "تنظيم المواعيد", "d": "جدولة توريد الخامات حسب ساعات الدخول المسموحة."}], "svE": "الخدمات في المنطقة", "svT": "ما نقدمه في القاهرة الجديدة", "svD": "الخدمات المفعّلة لهذه المنطقة. الخدمات التي لها صفحة محلية مخصصة مميزة بعلامة.", "localPage": "صفحة محلية", "onReq": "حسب الطلب", "prE": "مشاريع محلية", "prT": "أعمال في القاهرة الجديدة", "prD": "تظهر هنا فقط المشاريع الموثقة في هذه المنطقة.", "tyE": "أنواع الوحدات", "tyT": "الوحدات التي نعمل عليها هنا", "tyD": "من الشقق داخل الكمبوندات إلى الفلل والوحدات الإدارية.", "types": [{"i": "building", "t": "شقق الكمبوندات", "d": "تشطيب كامل أو تعديل تشطيب المطور."}, {"i": "home", "t": "فلل وتاون هاوس", "d": "تشطيب داخلي وخارجي ولاندسكيب."}, {"i": "layers", "t": "دوبلكس وبنتهاوس", "d": "سلالم وأسقف مزدوجة ورووف."}, {"i": "brief", "t": "وحدات إدارية", "d": "مكاتب وعيادات بمتطلبات تشغيل."}, {"i": "wrench", "t": "وحدات قائمة", "d": "تجديد وصيانة للمسكون منها."}], "psE": "طريقة العمل", "psT": "من أول مكالمة حتى التسليم في منطقتك", "psD": "نفس الخطوات الواضحة، مع مراعاة اشتراطات كل كمبوند.", "steps": [{"t": "تواصل", "d": "مكالمة أو واتساب."}, {"t": "معاينة في موقعك", "d": "موعد يناسبك."}, {"t": "عرض سعر مفصل", "d": "بنود ومدة."}, {"t": "تصاريح وجدولة", "d": "حسب الكمبوند."}, {"t": "تنفيذ وتسليم", "d": "متابعة يومية."}], "faqs": [{"q": "هل تستخرجون تصاريح العمل داخل الكمبوند؟", "a": "نساعد في تجهيز المستندات المطلوبة، والتصريح يصدر من إدارة الكمبوند وفق لوائحها."}, {"q": "هل تعدلون تشطيب المطور؟", "a": "نعم، يمكن تعديل أو استكمال تشطيب المطور بدل إعادة التشطيب بالكامل."}, {"q": "هل تعملون في الرحاب ومدينتي أيضًا؟", "a": "راجع قسم المناطق المجاورة أدناه لمعرفة المناطق المفعّلة."}, {"q": "متى يمكن تحديد موعد معاينة؟", "a": "[يُكتب الوقت الفعلي من لوحة التحكم]."}], "nbE": "مناطق مجاورة", "nbT": "نخدم أيضًا بالقرب منك", "qfTitle": "اطلب معاينة في القاهرة الجديدة", "svcs3": [{"slug": "apartment-finishing", "n": "تشطيب الشقق", "d": "تشطيب كامل للشقق الجديدة بكل بنودها وبالمستوى الذي يناسب ميزانيتك.", "v": "v1", "icon": "layers"}, {"slug": "villa-finishing", "n": "تشطيب الفلل", "d": "تشطيب داخلي وخارجي للفلل والتاون هاوس بتنسيق كامل بين التخصصات.", "v": "v3", "icon": "building"}, {"slug": "turnkey", "n": "تشطيب تسليم مفتاح", "d": "نستلم الوحدة ونسلمها جاهزة للسكن، مع إدارة الخامات والموردين.", "v": "v6", "icon": "check"}, {"slug": "electrical", "n": "أعمال الكهرباء", "d": "تأسيس وتشطيب كهرباء آمن ومنظم، من اللوحات حتى الإنارة.", "v": "v5", "icon": "zap"}, {"slug": "plumbing", "n": "أعمال السباكة", "d": "شبكات مياه وصرف مختبرة بالضغط وتركيب الأدوات الصحية.", "v": "v8", "icon": "drop"}, {"slug": "gypsum-board", "n": "الجبس بورد", "d": "أسقف وقواطيع وتفاصيل إضاءة مخفية.", "v": "v9", "icon": "panels"}, {"slug": "ceramic-porcelain", "n": "السيراميك والبورسلين", "d": "تركيب بفواصل ومناسيب منضبطة للأرضيات والحوائط.", "v": "v8", "icon": "grid"}, {"slug": "interior-design", "n": "التصميم الداخلي", "d": "تصميم متكامل للمساحة بالألوان والخامات والإضاءة.", "v": "v4", "icon": "ruler"}, {"slug": "apartment-renovation", "n": "تجديد الشقق", "d": "تجديد كامل أو جزئي للشقق القائمة مع أقل إزعاج.", "v": "v7", "icon": "wrench"}, {"slug": "property-maintenance", "n": "الصيانة العامة للعقارات", "d": "عقود صيانة دورية للشقق والفلل والمباني.", "v": "v9", "icon": "shield"}], "projs": [{"id": 0, "n": "[اسم المشروع] — شقة عائلية", "cat": "تشطيب شقق", "ck": "apartment", "type": "شقة", "tk": "apartment", "loc": "القاهرة الجديدة", "lk": "new-cairo", "lvl": "بريميوم", "lv": "premium", "v": "v1"}, {"id": 8, "n": "[اسم المشروع] — شقة دوبلكس", "cat": "تشطيب شقق", "ck": "apartment", "type": "شقة", "tk": "apartment", "loc": "التجمع الخامس", "lk": "fifth-settlement", "lvl": "ستاندرد", "lv": "standard", "v": "v1"}, {"id": 10, "n": "[اسم المشروع] — عيادة طبية", "cat": "تشطيب مكاتب", "ck": "office", "type": "مكتب / عيادة", "tk": "office", "loc": "التجمع الخامس", "lk": "fifth-settlement", "lvl": "ستاندرد", "lv": "standard", "v": "v5"}], "near": [{"slug": "fifth-settlement", "n": "التجمع الخامس", "kind": "كمبوندات وأحياء", "v": "v3", "g": "القاهرة"}, {"slug": "new-capital", "n": "العاصمة الإدارية الجديدة", "kind": "مدينة جديدة", "v": "v5", "g": "المدن الجديدة"}, {"slug": "madinaty", "n": "مدينتي", "kind": "مجتمع متكامل", "v": "v1", "g": "المدن الجديدة"}, {"slug": "el-shorouk", "n": "الشروق", "kind": "مدينة جديدة", "v": "v4", "g": "المدن الجديدة"}, {"slug": "el-rehab", "n": "الرحاب", "kind": "مجتمع متكامل", "v": "v6", "g": "المدن الجديدة"}, {"slug": "mostakbal", "n": "مدينة المستقبل", "kind": "مدينة جديدة", "v": "v9", "g": "المدن الجديدة"}]}, "en": {"prev": "Previous", "next": "Next", "explore": "Explore service", "learnSvc": "Service details", "sampleNote": "Sample content — managed and replaced from the admin.", "projSample": "Sample project", "projNote": "Sample projects for layout — replaced with real, documented work.", "crumbs": [{"n": "Areas We Serve", "h": "Areas.dc.html"}, {"n": "Cairo", "h": "Areas.dc.html"}, {"n": "New Cairo", "cur": true}], "reg": "Cairo · East Cairo", "name": "New Cairo", "lead": "Finishing, design and maintenance for apartments and villas across New Cairo and its compounds — from core & shell to handover, with a team that knows the area’s requirements.", "visit": "Book a site visit in New Cairo", "glT": "At a glance", "gl": [{"k": "Governorate", "v": "Cairo"}, {"k": "Character", "v": "New city & compounds"}, {"k": "Common units", "v": "Compound apartments · Villas · Duplexes"}, {"k": "Services available", "v": "[00] services"}, {"k": "Published projects", "v": "[00] projects"}], "inE": "About the area", "inT": "Finishing in New Cairo: what’s different?", "inP": ["[Area-specific introduction written in the admin — explains the local housing stock and common needs; never text duplicated across areas.]", "Many units in New Cairo are handed over by developers as core & shell or semi-finished, inside compounds with their own rules. So every project here starts by reviewing compound regulations and the handover condition before the schedule is set."], "notesT": "Local considerations", "notes": [{"i": "shield", "t": "Compound rules", "d": "Worker access permits, working hours and debris removal."}, {"i": "layers", "t": "Handover condition", "d": "Core & shell, semi-finished, or developer finish to adapt."}, {"i": "clock", "t": "Scheduling", "d": "Material deliveries planned around permitted access hours."}], "svE": "Services in this area", "svT": "What we offer in New Cairo", "svD": "Services enabled for this area. Services with a dedicated local page are marked.", "localPage": "Local page", "onReq": "On request", "prE": "Local projects", "prT": "Work in New Cairo", "prD": "Only projects documented in this area appear here.", "tyE": "Property types", "tyT": "Properties we work on here", "tyD": "From compound apartments to villas and offices.", "types": [{"i": "building", "t": "Compound apartments", "d": "Full finishing or adapting the developer finish."}, {"i": "home", "t": "Villas & townhouses", "d": "Interior, exterior and landscape."}, {"i": "layers", "t": "Duplexes & penthouses", "d": "Stairs, double-height ceilings, roofs."}, {"i": "brief", "t": "Offices", "d": "Offices and clinics with operational needs."}, {"i": "wrench", "t": "Lived-in homes", "d": "Renovation and maintenance."}], "psE": "How we work", "psT": "From first call to handover, in your area", "psD": "The same clear steps, adapted to each compound’s rules.", "steps": [{"t": "Contact", "d": "Call or WhatsApp."}, {"t": "On-site visit", "d": "At a time that suits you."}, {"t": "Itemised quote", "d": "Items and timeline."}, {"t": "Permits & scheduling", "d": "Per compound."}, {"t": "Execution & handover", "d": "Daily follow-up."}], "faqs": [{"q": "Do you obtain work permits inside compounds?", "a": "We help prepare the required documents; permits are issued by compound management under its rules."}, {"q": "Can you adapt a developer finish?", "a": "Yes — we can modify or complete the developer finish instead of redoing everything."}, {"q": "Do you also work in Rehab and Madinaty?", "a": "See Nearby areas below for enabled locations."}, {"q": "How soon can a visit be booked?", "a": "[Actual lead time is written in the admin]."}], "nbE": "Nearby areas", "nbT": "We also serve near you", "qfTitle": "Book a site visit in New Cairo", "svcs3": [{"slug": "apartment-finishing", "n": "Apartment Finishing", "d": "Full finishing for new apartments, every item, at the level that fits your budget.", "v": "v1", "icon": "layers"}, {"slug": "villa-finishing", "n": "Villa Finishing", "d": "Interior and exterior finishing for villas and townhouses, all trades coordinated.", "v": "v3", "icon": "building"}, {"slug": "turnkey", "n": "Turnkey Finishing", "d": "We take the unit and hand it back ready to live in, materials and suppliers managed.", "v": "v6", "icon": "check"}, {"slug": "electrical", "n": "Electrical Works", "d": "Safe, organised wiring from distribution boards to lighting.", "v": "v5", "icon": "zap"}, {"slug": "plumbing", "n": "Plumbing Works", "d": "Pressure-tested water and drainage plus sanitary fittings.", "v": "v8", "icon": "drop"}, {"slug": "gypsum-board", "n": "Gypsum Board", "d": "Ceilings, partitions and concealed lighting details.", "v": "v9", "icon": "panels"}, {"slug": "ceramic-porcelain", "n": "Ceramic & Porcelain", "d": "Floor and wall tiling with precise joints and levels.", "v": "v8", "icon": "grid"}, {"slug": "interior-design", "n": "Interior Design", "d": "Complete design of space, colour, materials and light.", "v": "v4", "icon": "ruler"}, {"slug": "apartment-renovation", "n": "Apartment Renovation", "d": "Full or partial renovation of lived-in apartments.", "v": "v7", "icon": "wrench"}, {"slug": "property-maintenance", "n": "General Property Maintenance", "d": "Scheduled maintenance contracts for homes and buildings.", "v": "v9", "icon": "shield"}], "projs": [{"id": 0, "n": "[Project name] — Family apartment", "cat": "Apartment Finishing", "ck": "apartment", "type": "Apartment", "tk": "apartment", "loc": "New Cairo", "lk": "new-cairo", "lvl": "Premium", "lv": "premium", "v": "v1"}, {"id": 8, "n": "[Project name] — Duplex apartment", "cat": "Apartment Finishing", "ck": "apartment", "type": "Apartment", "tk": "apartment", "loc": "Fifth Settlement", "lk": "fifth-settlement", "lvl": "Standard", "lv": "standard", "v": "v1"}, {"id": 10, "n": "[Project name] — Medical clinic", "cat": "Office Finishing", "ck": "office", "type": "Office / clinic", "tk": "office", "loc": "Fifth Settlement", "lk": "fifth-settlement", "lvl": "Standard", "lv": "standard", "v": "v5"}], "near": [{"slug": "fifth-settlement", "n": "Fifth Settlement", "kind": "Compounds & districts", "v": "v3", "g": "Cairo"}, {"slug": "new-capital", "n": "New Administrative Capital", "kind": "New city", "v": "v5", "g": "New Cities"}, {"slug": "madinaty", "n": "Madinaty", "kind": "Integrated community", "v": "v1", "g": "New Cities"}, {"slug": "el-shorouk", "n": "El Shorouk", "kind": "New city", "v": "v4", "g": "New Cities"}, {"slug": "el-rehab", "n": "El Rehab", "kind": "Integrated community", "v": "v6", "g": "New Cities"}, {"slug": "mostakbal", "n": "Mostakbal City", "kind": "New city", "v": "v9", "g": "New Cities"}]}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: null, menu: false, dd: null }, {});
+  }
+  componentDidMount() { this._sc = () => { const v = window.scrollY > 24; if (v !== !!this.state.sc) this.setState({ sc: v }); if (this.onScroll) this.onScroll(); }; window.addEventListener('scroll', this._sc, { passive: true }); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._sc); }
+  renderVals() {
+    const s = this.state;
+    const L = s.lang || this.props.lang || 'ar';
+    const ar = L === 'ar';
+    const t = Object.assign({}, C[L], P[L]);
+    const set = (o) => this.setState(o);
+    const base = {
+      t, i: I, ar, en: !ar, dir: ar ? 'rtl' : 'ltr', lang: L, otherCode: ar ? 'en' : 'ar', rootCls: 'pg ' + L,
+      fwd: ar ? I.arrowL : I.arrowR, back: ar ? I.arrowR : I.arrowL, chevFwd: ar ? I.chevL : I.chevR, chevBack: ar ? I.chevR : I.chevL,
+      svcs: t.svcs.map((x) => Object.assign({}, x, { ic: I[x.icon] })),
+      areasFlat: [].concat.apply([], t.areaGroups.map((g) => g.items)).slice(0, 6),
+      fabWa: ar ? 'واتساب' : 'WhatsApp',
+      toggleLang: () => set({ lang: ar ? 'en' : 'ar', dd: null }),
+      menuOpen: s.menu, openMenu: () => set({ menu: true }), closeMenu: () => set({ menu: false }),
+      ddSvc: s.dd === 'svc', ddArea: s.dd === 'area',
+      hdrCls: s.sc ? 'hdr sc' : 'hdr', openSvc: () => set({ dd: 'svc' }), openArea: () => set({ dd: 'area' }), closeDd: () => set({ dd: null }),
+      toggleSvc: () => set({ dd: s.dd === 'svc' ? null : 'svc' }), toggleArea: () => set({ dd: s.dd === 'area' ? null : 'area' }),
+      areasAll: [].concat.apply([], t.areaGroups.map((g) => g.items)),
+      qPhone: s.qPhone || '', qErr: !!s.qErr, qSent: !!s.qSent, qOpen: !s.qSent,
+      qPhoneCls: s.qErr ? 'inp err' : 'inp',
+      onQPhone: (e) => set({ qPhone: e.target.value, qErr: false }),
+      qSubmit: (e) => { e.preventDefault(); const v = (s.qPhone || '').replace(/\s/g, ''); if (!/^01[0125][0-9]{8}$/.test(v)) set({ qErr: true }); else set({ qSent: true }); },
+    };
+    return Object.assign(base, this.extra ? this.extra(s, t, ar, I, set) : {});
+  }
+
+  extra(s, t, ar, I, set) {
+    const LOCAL = ['apartment-finishing'], REQ = ['property-maintenance'];
+    return {
+      crumbs: t.crumbs, notes: t.notes.map((x) => Object.assign({}, x, { ic: I[x.i] })),
+      svcs: t.svcs3.map((x) => Object.assign({}, x, { ic: I[x.icon], local: LOCAL.indexOf(x.slug) >= 0, req: REQ.indexOf(x.slug) >= 0, h: LOCAL.indexOf(x.slug) >= 0 ? 'ServiceArea.dc.html' : 'ServiceDetail.dc.html' })),
+      projCards: t.projs.slice(0, 2).map((p, n) => Object.assign({}, p, { span: n === 0 ? 'span 7' : 'span 5' })),
+      types: t.types.map((x) => Object.assign({}, x, { ic: I[x.i] })),
+      steps: t.steps.map((x, n) => Object.assign({}, x, { n: n + 1 })),
+    };
+  }
+
+  car(s, set, ar, n, per, key) {
+    key = key || 'car';
+    const i = s[key] || 0; const max = Math.max(0, n - per);
+    const o = {};
+    o[key + 'X'] = 'calc(' + (ar ? 1 : -1) + ' * ' + i + ' * (' + (100 / per) + '% + ' + (20 / per) + 'px))';
+    o[key + 'Prev'] = () => { const p = {}; p[key] = Math.max(0, i - 1); set(p); };
+    o[key + 'Next'] = () => { const p = {}; p[key] = Math.min(max, i + 1); set(p); };
+    o[key + 'AtStart'] = i <= 0; o[key + 'AtEnd'] = i >= max;
+    return o;
+  }
+
+}
+</script>
+</body>
+</html>
