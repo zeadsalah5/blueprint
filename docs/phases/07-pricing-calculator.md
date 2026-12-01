@@ -13,7 +13,7 @@
 1. `price_rules` per service × finishing level × unit (m², room, point, linear m) with `effective_from` dates; price history kept.
 2. `estimate_templates`: which items apply per property type (apartment, villa, office, shop, clinic).
 3. Public calculator (Livewire, 4 steps): property type, area m², rooms/bathrooms, level, optional extras. Shows a range (min–max) per section, never one falsely precise number.
-4. To see the detailed breakdown the visitor enters name + phone → creates a lead (source = calculator) and a saved `estimate`; a branded Arabic PDF (spatie/laravel-pdf) is sent by email and linked in the CRM.
+4. To see the detailed breakdown the visitor enters name + phone → creates a lead (source = calculator) and a saved `estimate`; a branded Arabic PDF is sent by email and linked in the CRM. Render it through the `PdfRenderer` contract (ADR 22/24) with the mPDF driver — `spatie/laravel-pdf` cannot run on this host.
 5. `/prices` page rendered from `price_rules` with a last-updated date, an answer-first intro paragraph, Dataset + FAQ schema.
 6. All figures editable only by admin / sales_manager; every change logged.
 

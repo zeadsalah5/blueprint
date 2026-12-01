@@ -55,11 +55,11 @@ Dec 1, 2026 · @zead
 | الطبقة | الاختيار | السبب |
 | --- | --- | --- |
 | Backend | Laravel 13 على PHP 8.4 | أحدث إصدار، وفيه AI SDK رسمي |
-| قاعدة البيانات | PostgreSQL 17 + pgvector | بحث نصي عربي ودلالي في نفس القاعدة |
-| Cache وQueue | Redis + Laravel Horizon | مهام الخلفية: صور، إشعارات، PDF، AI |
+| قاعدة البيانات | **MySQL** (ADR 18) | الاستضافة المشتركة مش بتدّي PostgreSQL. البحث العربي بـ FULLTEXT، والبحث الدلالي اتشال |
+| Cache وQueue | **database driver + كرون** (ADR 19 و20) | مفيش Redis ولا Horizon على الاستضافة المشتركة. الكرون بينادي `queue:work --stop-when-empty` كل دقيقة |
 | لوحة التحكم | Filament 5 | 3 لوحات: الإدارة `/admin`، وبوابة العميل `/portal`، والموظفين في الموقع `/field` |
 | الموقع العام | Blade + Livewire 4 + Alpine.js + Tailwind CSS 4 | صفحات بتترسم على السيرفر (SSR) فجوجل يقراها كاملة، وسرعة عالية |
-| Real-time | Laravel Reverb | تحديثات فورية في بوابة العميل |
+| Real-time | **Polling** خلف عقد `RealtimeChannel` (ADR 21) | مفيش عمليات دايمة على الاستضافة المشتركة، فالبوابة بتسأل السيرفر على فترات |
 | الصور والملفات | spatie/laravel-medialibrary + تخزين S3-compatible (Cloudflare R2) | صور WebP/AVIF بمقاسات متعددة تلقائيًا |
 | الصلاحيات | spatie/laravel-permission + Filament Shield | أدوار وصلاحيات مفصلة |
 | الترجمة | spatie/laravel-translatable | عربي الآن، وإنجليزي جاهز |
@@ -67,15 +67,15 @@ Dec 1, 2026 · @zead
 | Feature Flags | Laravel Pennant | تفعيل الميزات الجديدة تدريجيًا |
 | سجل التعديلات | spatie/laravel-activitylog | مين عدّل إيه وإمتى |
 | SEO | موديول SEO خاص + spatie/schema-org + spatie/laravel-sitemap | تحكم كامل في كل صفحة |
-| PDF | spatie/laravel-pdf | عروض أسعار وعقود وضمانات بالعربي |
+| PDF | **mPDF** خلف عقد `PdfRenderer` (ADR 22) | `proc_open` مقفولة على السيرفر، فـ Browsershot مش هيشتغل. mPDF بيدعم تشكيل العربي وRTL |
 | الذكاء الاصطناعي | Laravel AI SDK | مستقل عن مزود معين، فتقدر تغيّر المزود من غير ما تعدّل الكود |
 | API | Laravel Sanctum + JSON:API Resources | جاهز لتطبيق موبايل وتكاملات |
 | واتساب | WhatsApp Business Cloud API | إشعارات وتأكيد حجوزات |
 | الدفع (V2) | Paymob أو Fawry | دفع أونلاين للمقدمات والدفعات |
 | الجودة | Pest 4 + Larastan (level 8) + Pint + Rector | اختبارات وفحص كود تلقائي |
 | المراقبة | Laravel Nightwatch أو Sentry + Laravel Pulse | تنبيهات أخطاء وأداء |
-| النسخ الاحتياطي | spatie/laravel-backup | نسخ يومية خارج السيرفر |
-| الاستضافة | VPS (Hetzner أو DigitalOcean) + Laravel Forge، أو Laravel Cloud، ووراه Cloudflare | تحكم كامل وتكلفة معقولة |
+| النسخ الاحتياطي | **نسخ هوستنجر + تصدير SQL مجدول بـ PHP** (ADR 23) | `spatie/laravel-backup` بينادي `mysqldump` عبر `proc_open` المقفولة |
+| الاستضافة | **Hostinger shared hosting** (ADR 18) | الموجود فعلًا. الترقية لـ VPS بتبقى تبديل درايفر بفضل قاعدة قابلية النقل (ADR 24) |
 | CI/CD | GitHub Actions | اختبارات ونشر تلقائي مع كل تعديل |
 
 **هيكل المجلدات (Modular Monolith):** كل موديول بيبقى مجلد مستقل فيه كل حاجته، باستخدام حزمة `internachi/modular`.

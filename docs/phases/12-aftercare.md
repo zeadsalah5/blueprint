@@ -10,7 +10,7 @@
 
 ## Task
 
-1. On handover generate a warranty certificate per project (items, duration per item type) as a PDF with a QR code to a public verification page `/warranty/{ulid}` (noindex).
+1. On handover generate a warranty certificate per project (items, duration per item type) as a PDF with a QR code to a public verification page `/warranty/{ulid}` (noindex). Render through the `PdfRenderer` contract (mPDF driver, ADR 22).
 2. Customers open maintenance requests from the portal (category, photos, urgency); covered vs paid decided by warranty items; schedule a visit; close with photos.
 3. Periodic maintenance reminders (e.g. yearly checks) as an upsell.
 4. After handover send an automatic Google review request with the Business Profile review link.

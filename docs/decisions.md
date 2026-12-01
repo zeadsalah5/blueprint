@@ -12,6 +12,30 @@
 
 | 17 | 2026-12-01 | `areas` has **no "المدن الجديدة" node**. التجمع الخامس, مدينتي and الرحاب nest **under القاهرة الجديدة**; الشروق, العبور, العاصمة الإدارية and المستقبل سيتي sit directly under القاهرة as cities | "المدن الجديدة" is not a governorate, so it broke the governorate > city > district tree. التجمع الخامس / مدينتي / الرحاب are inside القاهرة الجديدة administratively and in how people refer to them. The remaining new cities are standalone, so they become cities. Grouping follows how customers search, not administrative boundaries: العبور is really in القليوبية and the العاصمة الإدارية has its own authority. Revisit only when a branch needs real administrative scoping. |
 
+## Hosting pivot — 2026-12-01
+
+The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is
+no VPS. Probing the live server showed the constraint is much wider than the database:
+
+```
+disable_functions: system, exec, shell_exec, passthru, popen, proc_open
+```
+
+PHP 8.4/8.5 are available and memory_limit reaches 1536M, but no process can be spawned and
+nothing can run continuously. The decision was to build on MySQL now and **keep the code
+portable**, so moving to a VPS later is a driver swap rather than a rewrite.
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 18 | 2026-12-01 | **Supersedes ADR 16.** Deployment target is Hostinger **shared hosting**; the database is **MySQL**, not PostgreSQL. `pgvector` and semantic search (phase 14) are dropped | Shared hosting offers MySQL only and no root, so no PostgreSQL server and no extensions. A VPS was offered and declined. |
+| 19 | 2026-12-01 | **No Redis.** Cache, sessions and queues all use the `database` driver | No Redis server on shared hosting, and no Redis PHP extension. MySQL tables are the only shared store available. |
+| 20 | 2026-12-01 | **No Horizon.** Queues run as a cron-triggered `queue:work --stop-when-empty` each minute | Horizon's supervisor needs `proc_open`, which the server disables. `pcntl` and `posix` are present but not sufficient. |
+| 21 | 2026-12-01 | **No Reverb.** The client portal (phase 10) polls on an interval instead of receiving WebSocket pushes | A WebSocket server is a long-running process; shared hosting allows none. |
+| 22 | 2026-12-01 | PDFs are rendered with **mPDF** (pure PHP, good Arabic RTL shaping), not `spatie/laravel-pdf` | `spatie/laravel-pdf` drives headless Chromium through Browsershot, which needs `proc_open` and Node. Affects phases 07, 09 and 12. |
+| 23 | 2026-12-01 | Backups come from **Hostinger's own backups plus a scheduled SQL export written in PHP**, not `spatie/laravel-backup` | The package shells out to `mysqldump` via `proc_open`. |
+| 24 | 2026-12-01 | **Portability rule.** Every capability the host constrains sits behind a Contract in its module: `PdfRenderer`, `SearchEngine`, `RealtimeChannel`, `BackupStore`. Application code depends on the interface, never the driver | This is the whole point of choosing "MySQL now, portable later": a VPS move becomes a config change plus one new driver class, not a rewrite of phases 07–14. |
+| 25 | 2026-12-01 | Local development uses **XAMPP's MariaDB 10.4.28** with `utf8mb4_unicode_ci`; only portable SQL is allowed (query builder and migrations, no vendor-specific JSON SQL, no MySQL-8-only collations) | It is already installed, so nothing new is downloaded onto a disk with 8 GB free. The version gap with the production server is a known risk and is verified in phase 08. |
+
 ## Blueprint review — 2026-12-01
 
 Eleven contradictions found while reading the starter kit in phase 00, and the owner's rulings on them.

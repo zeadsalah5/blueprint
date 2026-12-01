@@ -5,13 +5,31 @@ SEO-first business platform for an Egyptian finishing & maintenance company
 Primary language: Arabic (RTL, ar-EG) served at the root. English under /en/.
 
 ## Stack
-- Laravel 13, PHP 8.4, PostgreSQL 17 + pgvector, Redis, Horizon, Reverb
+- Laravel 13, PHP 8.4, **MySQL** (see ADR 18-25 in docs/decisions.md)
 - Filament 5 (Livewire 4): panels /admin (staff), /portal (customers), /field (site supervisors)
 - Public site: Blade + Livewire 4 + Alpine + Tailwind 4 + Vite, server-rendered
 - Modules via internachi/modular in app-modules/
 - spatie: permission, medialibrary, translatable, settings, activitylog, data,
-  sitemap, schema-org, pdf, backup. Laravel Pennant for feature flags. Laravel Scout for search.
+  sitemap, schema-org. Laravel Pennant for feature flags. Laravel Scout for search.
+- PDFs: mPDF behind a PdfRenderer contract. NOT spatie/laravel-pdf (needs proc_open).
 - Tests: Pest 4. Static analysis: Larastan level 8. Style: Pint. Refactors: Rector.
+
+## Host constraints — read before choosing any package
+Production is Hostinger **shared hosting**. The server sets
+`disable_functions: system, exec, shell_exec, passthru, popen, proc_open`
+and runs no long-lived processes. Therefore:
+- Cache, session and queue drivers are `database`. There is no Redis.
+- No Horizon, no Reverb, no pgvector, no Meilisearch, no Browsershot, no mysqldump.
+- The queue is drained by cron calling `queue:work --stop-when-empty` each minute.
+- Real-time UI polls; it never assumes a socket.
+- Before adding any package, check it does not shell out and does not need a daemon.
+
+## Portability rule (ADR 24)
+Every host-constrained capability lives behind a Contract in its module —
+`PdfRenderer`, `SearchEngine`, `RealtimeChannel`, `BackupStore`. Application code depends on
+the interface only, so moving to a VPS later means adding a driver and changing config, never
+rewriting features. Only portable SQL: query builder and migrations, no vendor-specific JSON
+SQL, no MySQL-8-only collations. Charset `utf8mb4`, collation `utf8mb4_unicode_ci`.
 
 ## Design (UI/UX) — source of truth
 - Read docs/design/README.md before any front-end work. It maps every template to its route,
