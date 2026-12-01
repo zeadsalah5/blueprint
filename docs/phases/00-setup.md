@@ -17,63 +17,57 @@
 
 ## Acceptance criteria
 
-- [ ] All required tools are installed and their versions are reported — **blocked, see Notes**
+- [x] All required tools are installed and their versions are reported
 - [x] Git repository initialised with a correct .gitignore
 - [x] Arabic summary of the blueprint delivered, with open questions listed
 
 ## Notes — 2026-12-01
 
-**Phase 00 is NOT complete.** The environment survey is done and reported, but the tools are not
-installed, so criterion 1 is open and phase 01 must not start.
+Phase 00 is complete. Phase 01 has **not** been started.
 
-### Environment survey
+### Final environment
 
-| Requirement | Found | Status |
+| Requirement | Installed | Verified by |
 | --- | --- | --- |
-| PHP 8.4 | 8.4.26 at `C:\Users\BTC\php84` (ZTS, VC2022 x64) — **not** on PATH | Present, needs wiring |
-| PHP on PATH | 8.2.4 from `C:\xampp4\php` | Too old; PATH order must change |
-| Composer | 2.8.3 | OK |
-| Node | 22.15.1 (npm 10.9.2) | OK |
-| Git | 2.55.0 | OK |
-| PostgreSQL 17 + pgvector | not installed | **Missing** |
-| Redis | not installed | **Missing** |
-| ext intl, gd, bcmath, zip, mbstring, openssl, curl, fileinfo, sodium, exif | enabled in 8.4.26 | OK |
-| ext pdo_pgsql, pgsql | `php_pdo_pgsql.dll` and `php_pgsql.dll` ship in `php84/ext` but are commented out in `php.ini` | One-line fix each, no download |
-| ext redis | `php_redis.dll` not present (PECL, not bundled) | Use `predis/predis` instead — no C extension needed |
-| ext imagick | not present | Not required; medialibrary uses GD |
+| PHP 8.4 | **8.4.26** (ZTS, VC2022 x64) at `C:\Users\BTC\php84`, first on the machine PATH | `php -v` |
+| Composer | 2.8.3 | `composer -V` |
+| Node | 22.15.1 (npm 10.9.2) | `node -v` |
+| Git | 2.55.0 | `git --version` |
+| PostgreSQL | **17.12** at `E:\pg17`, data in `E:\pg17\data`, service `postgresql-x64-17` running | `psql --version`, port 5432 open |
+| Redis | **Memurai Developer 4.1.2**, service running on 6379 | `PING` → `+PONG` |
+| ext pdo_pgsql, pgsql | enabled | PDO reached the server; auth rejected a random password |
+| ext intl, gd, bcmath, zip, mbstring, openssl, curl, fileinfo, sodium, exif, OPcache | enabled | `php -m` |
 
-### Root blocker: disk space
+The database connectivity test deliberately used a random wrong password: PostgreSQL answered
+`FATAL: password authentication failed for user "postgres"`, which proves the driver, the network
+path and authentication all work. **The `postgres` password is known only to the project owner**
+and was never shared with or typed by Claude; it goes into `DB_PASSWORD` in `.env` in phase 01.
 
-| Drive | Total | Free | |
-| --- | --- | --- | --- |
-| C: | 97 GB | **0.28 GB (0.3%)** | critically full |
-| D: | 0.6 GB | 0.01 GB | unusable |
-| E: | 140.7 GB | 9.85 GB (7%) | project drive |
+### What had to change, and why
 
-Both installs were attempted with winget and both failed:
+- **No Docker, no Herd.** C: had 0.28 GB free of 97 GB, so Docker Desktop could not even extract
+  (`need 575 MiB, only 271 MiB available`) and WSL2 was not set up. PHP 8.4.26 already existed on
+  the machine, so Herd was unnecessary. See ADR 16.
+- **Herd's winget package failed its SHA256 check** because the manifest pins a hash against a
+  rolling "latest" URL. The file's Authenticode signature was valid (`CN=Beyond Code GmbH`), but
+  the automated integrity check failed and was **not** bypassed.
+- `pdo_pgsql`, `pgsql` and `opcache` were enabled in `php.ini`; `extension_dir` was made absolute.
+  Backup: `C:\Users\BTC\php84\php.ini.bak-before-claude-20261201`.
+- `C:\Users\BTC\php84` was prepended to the **machine** PATH (ahead of `C:\xampp4\php`), keeping
+  the `REG_EXPAND_SZ` type intact. Backup: `E:\machine-path-backup-20261201.txt`.
+- Composer and npm caches moved to `E:\caches`; the 1.1 GB of orphaned caches on C: were deleted.
+  C: free space went from 0.28 GB to ~2.5 GB.
+- `php_redis.dll` is not bundled with PHP on Windows, so phase 01 installs **`predis/predis`**
+  rather than the C extension.
 
-- **Docker Desktop 4.101.0** — hash verified, installer ran, then: `not enough disk space to
-  extract installer data: need 575 MiB, only 271 MiB available`. WSL2 is also not set up
-  (`wsl --version` is unsupported on this build, so the inbox WSL is pre-2.0).
-- **Herd 1.30.0** — winget aborted on a SHA256 mismatch. The manifest pins the hash of a rolling
-  "latest" download URL (`herd.laravel.com/download/windows`) and Beyond Code shipped a newer
-  build, so the pinned hash is stale. The downloaded file's Authenticode signature is valid and
-  issued to `CN=Beyond Code GmbH` by DigiCert, so the file is genuine — but the automated
-  integrity check still failed and was **not** bypassed. Herd is in any case no longer needed for
-  PHP, since 8.4.26 is already on the machine.
+### Carried into phase 01
 
-Nothing was installed. The machine is unchanged apart from `git init` and the documentation edits.
-
-### Open before phase 01
-
-1. Free space on C: (at least ~10 GB for Docker Desktop + WSL2 images, or ~2 GB for the lighter
-   native route). Largest consumers: `AppData\Local\Google` 11.2 GB, `AppData\Local\Temp` 1.4 GB,
-   `AppData\Local\npm-cache` 0.9 GB.
-2. Decide how PostgreSQL 17 and Redis run on this machine — ADR 4 assumed Docker Desktop, which
-   does not currently fit on C:. See the open question in `docs/decisions.md`.
-3. Point `COMPOSER_HOME`/cache and any build caches at E:, not C:.
-4. Put `C:\Users\BTC\php84` ahead of `C:\xampp4\php` on PATH, and enable `pdo_pgsql`, `pgsql`
-   and `opcache` in `C:\Users\BTC\php84\php.ini`.
+1. `.env` needs `DB_CONNECTION=pgsql`, `DB_PORT=5432`, `DB_DATABASE`, `DB_USERNAME=postgres` and a
+   `DB_PASSWORD` the owner fills in. The application database itself has not been created yet.
+2. Use `predis/predis` for Redis; do not assume the `redis` C extension.
+3. `pgvector` is **not** installed (ADR 16). Nothing needs it before phase 14, but the production
+   database must have it.
+4. E: has roughly 8 GB free. `vendor/` and `node_modules/` live there, so watch the headroom.
 
 ## When you finish
 1. No Laravel app exists yet, so there is nothing to run: `composer test`, `composer analyse` and `vendor/bin/pint` become mandatory from phase 01 onwards.

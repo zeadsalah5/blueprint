@@ -10,6 +10,8 @@
 
 | 16 | 2026-12-01 | **Supersedes ADR 4 and 5.** Local development runs **native PostgreSQL 17 installed on `E:`** (not Docker), **Redis via Memurai Developer**, and **defers `pgvector` to phase 14** | Docker Desktop cannot be installed on this machine: C: has 0.28 GB free of 97 GB and the installer needs 575 MiB just to extract, and WSL2 is not set up. PHP 8.4.26 already exists at `C:\Users\BTC\php84`, so Herd is not needed either. `pgvector` is first used in phase 14, so deferring it blocks nothing now. Production still targets PostgreSQL 17 + pgvector as CLAUDE.md states; `docker-compose.yml` is kept as the reference for that setup and for any machine with the disk space. |
 
+| 17 | 2026-12-01 | `areas` has **no "المدن الجديدة" node**. التجمع الخامس, مدينتي and الرحاب nest **under القاهرة الجديدة**; الشروق, العبور, العاصمة الإدارية and المستقبل سيتي sit directly under القاهرة as cities | "المدن الجديدة" is not a governorate, so it broke the governorate > city > district tree. التجمع الخامس / مدينتي / الرحاب are inside القاهرة الجديدة administratively and in how people refer to them. The remaining new cities are standalone, so they become cities. Grouping follows how customers search, not administrative boundaries: العبور is really in القليوبية and the العاصمة الإدارية has its own authority. Revisit only when a branch needs real administrative scoping. |
+
 ## Blueprint review — 2026-12-01
 
 Eleven contradictions found while reading the starter kit in phase 00, and the owner's rulings on them.
@@ -31,5 +33,5 @@ Eleven contradictions found while reading the starter kit in phase 00, and the o
 
 | # | Question | Blocks |
 | --- | --- | --- |
-| 1 | The `areas` tree is governorate > city > district, but "المدن الجديدة" is not a governorate, and التجمع الخامس / مدينتي / الرحاب sit administratively inside القاهرة الجديدة. What is the intended nesting? | Phase 02 seeder |
+| ~~1~~ | ~~How do the new cities nest in the `areas` tree?~~ **Resolved by ADR 17.** | — |
 | 2 | **ADR 4 is at risk.** Docker Desktop cannot install on this machine: C: has 0.28 GB free of 97 GB and the installer needs 575 MiB just to extract, plus WSL2 is not set up. Either free ~10 GB on C: and keep Docker, or switch to native PostgreSQL 17 installed on E: and defer pgvector to phase 14 (with Redis replaced by Memurai, or by the database/file cache and queue drivers during development). See the Notes in `docs/phases/00-setup.md`. | Phase 01 |

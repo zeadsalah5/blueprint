@@ -18,12 +18,32 @@
    - `areas` self-referencing tree (governorate > city > district), slug per locale, lat/lng, image, is_active; `area_service` pivot with is_active and nullable landing_page_id.
    - `material_categories`, `materials` (brand, quality tier, unit, price, images), `brands`.
 3. Filament resources for all of the above: tree view for areas, drag-sort for services, media uploads with AVIF/WebP conversions 400/800/1200/1600, Arabic/English tabs for translatable fields.
-4. Seeders — all areas seeded with `is_active = false`; the company activates only what it really covers. Arabic name + English slug:
-   - **القاهرة** (`cairo`): مدينة نصر `nasr-city`, مصر الجديدة `heliopolis`, المعادي `maadi`, القاهرة الجديدة `new-cairo`
-   - **الجيزة** (`giza`): الدقي `dokki`, المهندسين `mohandessin`, الشيخ زايد `sheikh-zayed`, 6 أكتوبر `6th-october`
-   - **المدن الجديدة** (`new-cities`): التجمع الخامس `fifth-settlement`, العاصمة الإدارية `new-capital`, الشروق `shorouk`, العبور `obour`, مدينتي `madinaty`, الرحاب `rehab`, المستقبل سيتي `mostakbal-city`
+4. Seeders — the `areas` tree, governorate > city > district. Every node is seeded with
+   `is_active = false`, so the company activates only what it really covers. Arabic name + English slug:
 
-   Open point to settle before writing the seeder: the tree is governorate > city > district, but "المدن الجديدة" is not a governorate, and التجمع الخامس / مدينتي / الرحاب sit administratively inside القاهرة الجديدة. Confirm the intended nesting with me first; do not invent it.
+   - **القاهرة** `cairo`
+     - مدينة نصر `nasr-city`
+     - مصر الجديدة `heliopolis`
+     - المعادي `maadi`
+     - القاهرة الجديدة `new-cairo`
+       - التجمع الخامس `fifth-settlement`
+       - مدينتي `madinaty`
+       - الرحاب `rehab`
+     - الشروق `shorouk`
+     - العبور `obour`
+     - العاصمة الإدارية `new-capital`
+     - المستقبل سيتي `mostakbal-city`
+   - **الجيزة** `giza`
+     - الدقي `dokki`
+     - المهندسين `mohandessin`
+     - الشيخ زايد `sheikh-zayed`
+     - 6 أكتوبر `6th-october`
+
+   There is deliberately no "المدن الجديدة" node: it is not a governorate. The standalone new
+   cities sit directly under القاهرة as cities. Grouping is by how customers search, not by
+   administrative accuracy — العبور actually belongs to القليوبية and the العاصمة الإدارية has
+   its own authority. Revisit only if the company opens a branch that needs real administrative
+   scoping.
 
    Also seed the five service categories with their services, in `draft` status.
 5. Actions + Pest tests for create / update / publish. Publishing fires `ContentPublished`.
