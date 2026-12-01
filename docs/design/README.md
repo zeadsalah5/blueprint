@@ -39,6 +39,10 @@ Routing decision: Arabic is the default locale served at the root (`/services/..
 under `/en/...`. The design spec shows `/{locale}/...`; implement it as Arabic-at-root + `/en`
 prefix, with hreflang pairs only when both translations are published.
 
+Slug decision (ADR 26): **one shared Latin slug per record, not one per locale.** Both languages
+use the same path segment — `/areas/maadi` and `/en/areas/maadi` — which allows a real unique
+index and keeps redirects to one row per change.
+
 | Template | Route | Main Blade components | Data (Filament) | Schema |
 | --- | --- | --- | --- | --- |
 | Home | `/` | x-site.header, x-site.mega-menu, x-site.mobile-drawer, x-home.hero, x-home.scope-strip, x-ui.stat, x-service.card (variants), x-home.about, x-project.card, x-home.why-item, x-level.card, x-process.timeline, x-area.group-card, x-testimonial.card, x-ui.faq, x-lead.form (compact), x-site.footer, x-site.contact-bar | HomepageSettings (spatie/laravel-settings) + Services, Projects (featured), Levels, Process steps, Areas, Testimonials, FAQs | Organization, LocalBusiness/HomeAndConstructionBusiness, FAQPage |

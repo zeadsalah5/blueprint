@@ -12,10 +12,10 @@
 
 1. core: `branches`; `CompanySettings` (name, phones, WhatsApp, emails, socials, logo, working hours, address nullable, service-area-business flag, verified stats with nullable values) via spatie/laravel-settings with a Filament settings page.
 2. catalog:
-   - `service_categories`, `services` (translatable name/slug/summary, content as Filament Builder blocks: overview, included checklist, stages timeline, materials, levels, FAQs; hero + card image; card variant; featured; sort; status enum; starting_price nullable; price_unit).
+   - `service_categories`, `services` (translatable name/summary; **one shared Latin `slug`**, not translatable — ADR 26; content as Filament Builder blocks: overview, included checklist, stages timeline, materials, levels, FAQs; hero + card image; card variant; featured; sort; status enum; starting_price nullable; price_unit).
    - `service_features`.
    - `finishing_levels` (economic, standard, premium, super_lux) with descriptions and included items, no price field.
-   - `areas` self-referencing tree (governorate > city > district), slug per locale, lat/lng, image, is_active; `area_service` pivot with is_active and nullable landing_page_id.
+   - `areas` self-referencing tree (governorate > city > district) on a plain `parent_id` (ADR 27), one shared Latin `slug` with a unique index (ADR 26), lat/lng, image, is_active; `area_service` pivot with is_active and nullable landing_page_id.
    - `material_categories`, `materials` (brand, quality tier, unit, price, images), `brands`.
 3. Filament resources for all of the above: tree view for areas, drag-sort for services, media uploads with AVIF/WebP conversions 400/800/1200/1600, Arabic/English tabs for translatable fields.
 4. Seeders — the `areas` tree, governorate > city > district. Every node is seeded with

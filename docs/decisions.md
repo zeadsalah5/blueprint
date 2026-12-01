@@ -12,6 +12,16 @@
 
 | 17 | 2026-12-01 | `areas` has **no "المدن الجديدة" node**. التجمع الخامس, مدينتي and الرحاب nest **under القاهرة الجديدة**; الشروق, العبور, العاصمة الإدارية and المستقبل سيتي sit directly under القاهرة as cities | "المدن الجديدة" is not a governorate, so it broke the governorate > city > district tree. التجمع الخامس / مدينتي / الرحاب are inside القاهرة الجديدة administratively and in how people refer to them. The remaining new cities are standalone, so they become cities. Grouping follows how customers search, not administrative boundaries: العبور is really in القليوبية and the العاصمة الإدارية has its own authority. Revisit only when a branch needs real administrative scoping. |
 
+## Catalog — 2026-12-02
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 26 | 2026-12-02 | **One shared `slug` column per model, not one per locale.** Arabic and English share the path: `/areas/maadi` and `/en/areas/maadi` | The blueprint already requires Latin-letter slugs, so a second slug would only ever be another Latin string. One column takes a real database unique index, which a JSON translatable slug cannot have on MySQL or MariaDB, and it keeps the phase 04 redirect manager to one row per change. Supersedes "slug per locale" in `docs/phases/02-catalog.md` and `docs/design/README.md`. |
+| 27 | 2026-12-02 | The `areas` tree is a plain `parent_id` self-reference — no nested set, no recursive-CTE package | Three levels and tens of rows. PHP-side recursion over an eager-loaded collection costs less than nested-set write amplification, and it uses no vendor-specific SQL, which ADR 25 forbids. Revisit only if the tree reaches thousands of nodes. |
+| 28 | 2026-12-02 | Translatable fields use hand-built Filament `Tabs`, one per locale, with fields named `name.ar` / `name.en` | `filament/spatie-laravel-translatable-plugin` has no Filament 5 release; the newest is v3.3.60 for Filament 3. Dot-notation field names bind straight to the JSON casts, so the UI works today instead of waiting on an upstream release. |
+| 29 | 2026-12-02 | **Extends ADR 10:** 22 seeded areas across **three** governorates — القاهرة, الجيزة and **مطروح** — every one `is_active = false` | The owner supplied seven more areas (بدر, حدائق الأهرام, الهرم, العجوزة, فيصل, المقطم, الساحل الشمالي). الساحل الشمالي is in مطروح, three hours from Cairo, so forcing it under القاهرة would have made the tree lie about geography. التجمع الخامس keeps the `fifth-settlement` slug. |
+| 30 | 2026-12-02 | No third-party Filament tree plugin for areas; the resource shows an indented hierarchy with a parent select | `solution-forest/filament-tree` 4.0.2 does support Filament 5, but one screen does not justify a dependency that constrains the model's columns. Revisit if editors ask for drag-and-drop re-parenting. |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is
