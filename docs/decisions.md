@@ -1,0 +1,33 @@
+# Architecture decisions (ADR log)
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 1 | 2026-12-01 | Laravel 13 + Filament 5 + PostgreSQL modular monolith | Long-term platform, pgvector for AI search |
+| 2 | 2026-12-01 | Arabic at root, English under /en/ | Primary market is Arabic; no redirect on the homepage |
+| 3 | 2026-12-01 | "Architectural Modern" design kit is the UI source of truth | Approved design, see docs/design/README.md |
+| 4 | 2026-12-01 | Local dev: PHP + nginx from Laravel Herd on the host; PostgreSQL 17 and Redis in Docker (`docker-compose.yml`) | pgvector has no one-click Windows installer, and Herd's managed database services are a paid tier. The official `pgvector/pgvector:pg17` image guarantees the extension and keeps local storage engines identical to production. |
+| 5 | 2026-12-01 | Postgres extensions (`vector`, `pg_trgm`, `unaccent`) enabled by a container init script, not a migration | Keeps `CREATE EXTENSION` (a superuser operation) out of app migrations; production enables them once at provisioning. Revisit if a managed Postgres forbids init scripts. |
+
+## Blueprint review — 2026-12-01
+
+Eleven contradictions found while reading the starter kit in phase 00, and the owner's rulings on them.
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 6 | 2026-12-01 | The platform has **14** modules, not 13 | The folder list and the phase 01 acceptance criteria both say 14; the prose count was wrong. |
+| 7 | 2026-12-01 | **9** staff roles: super_admin, admin, seo_manager, content_editor, sales_manager, sales_agent, project_manager, site_supervisor, **finance** | `finance` records manual payments in phase 11, so it must exist from phase 01. Blueprint section 7 listed only 8. |
+| 8 | 2026-12-01 | Blog URLs: index `/blog`, category `/blog/category/{slug}`, article **`/blog/{slug}`** (category is NOT in the article path) | Shorter, permanent article URLs: re-categorising a post never changes its URL and so never needs a 301. The design kit's `/blog/{category}/{slug}` is overridden. |
+| 9 | 2026-12-01 | The **about page** and the **author profile page** move to phase 08 | Neither has a design board. Phase 03 asked for about and phase 05 for the author page, while the design kit scheduled both for phase 08. They are built from existing tokens and components, then design-reviewed. The `authors` model and the article byline stay in phase 05. |
+| 10 | 2026-12-01 | Fixed seed list of 15 areas across القاهرة / الجيزة / المدن الجديدة, every one `is_active = false` | Blueprint section 1 had no area list to seed from. Inactive by default so the company only ever activates coverage it can actually deliver. Tree nesting of the new cities is still an open question (see Open questions). |
+| 11 | 2026-12-01 | `finishing_levels` lives in **catalog** (description and included items); prices live in **pricing** (`price_rules`) | A finishing level is catalogue content an editor maintains from phase 02; its price is time-versioned commercial data that only arrives in phase 07. Splitting them keeps price history out of the content table. |
+| 12 | 2026-12-01 | Company identity (name, logo, phones, WhatsApp, covered areas) is required **before phase 02**, not phase 03 | Phase 02 builds `CompanySettings` and seeds areas; both are empty without it. START-HERE said phase 03. |
+| 13 | 2026-12-01 | `testimonials` and `reviews` merge into **one `testimonials` table**: linked to a real project and a real customer, optional `rating`, and both `approved` and `consent` required before it renders | Two tables with no described difference invited duplicate, unverifiable praise. One table with a hard consent gate enforces the "proof over promise, never fake reviews" rule in CLAUDE.md. |
+| 14 | 2026-12-01 | Laravel Scout is installed in **phase 05**, not phase 01 | Nothing is searchable before content and portfolio exist. It stays in the CLAUDE.md stack list as a declared dependency. |
+| 15 | 2026-12-01 | `composer test`, `composer analyse` and `vendor/bin/pint` are mandatory from **phase 01** onwards | Phase 00 creates no Laravel app, so there is no suite, no `composer.json` and nothing to analyse. |
+
+## Open questions
+
+| # | Question | Blocks |
+| --- | --- | --- |
+| 1 | The `areas` tree is governorate > city > district, but "المدن الجديدة" is not a governorate, and التجمع الخامس / مدينتي / الرحاب sit administratively inside القاهرة الجديدة. What is the intended nesting? | Phase 02 seeder |
+| 2 | **ADR 4 is at risk.** Docker Desktop cannot install on this machine: C: has 0.28 GB free of 97 GB and the installer needs 575 MiB just to extract, plus WSL2 is not set up. Either free ~10 GB on C: and keep Docker, or switch to native PostgreSQL 17 installed on E: and defer pgvector to phase 14 (with Redis replaced by Memurai, or by the database/file cache and queue drivers during development). See the Notes in `docs/phases/00-setup.md`. | Phase 01 |
