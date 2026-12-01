@@ -30,12 +30,16 @@ The folder already contains CLAUDE.md, docs/ and resources/css/tokens.css. Creat
 - [x] /admin, /portal and /field load in Arabic RTL with the brand colours
 - [x] A sales_agent user cannot open the users screen (Pest policy test)
 - [x] Money and HasUlid have unit tests
-- [ ] GitHub Actions is green — **open: nothing has been pushed yet**
+- [x] GitHub Actions is green
 
 ## Notes — 2026-12-01
 
-Phase 01 is complete except for CI, which cannot go green until the repository is
-pushed. Phase 02 has **not** been started.
+Phase 01 is complete. Phase 02 has **not** been started.
+
+The repository is public at github.com/zeadsalah5/blueprint on branch `main`, and
+CI is green on Linux + PHP 8.4 + MySQL 8 — a different OS and a different database
+server from local Windows + MariaDB 10.4, which is the portability check ADR 25
+exists for.
 
 ### Verified by running it
 
@@ -63,10 +67,26 @@ pushed. Phase 02 has **not** been started.
 - `Filament::getPanels()['admin']` is used in tests instead of `getPanel('admin')`,
   which is typed nullable.
 
+### The bug CI caught
+
+The first CI run failed at `composer install`. The Laravel scaffold had been merged
+in with `robocopy /XF .gitignore` to protect the starter kit's root `.gitignore`,
+but `/XF` excludes by filename **anywhere in the tree**, so it also skipped the 13
+nested `.gitignore` files Laravel ships to keep `bootstrap/cache`, `storage/app`,
+`storage/framework/*` and `storage/logs` present in git.
+
+Locally everything passed, because robocopy had still created the directories on
+disk. They were only missing in a fresh clone, where `artisan package:discover`
+then had nowhere to write. Fixed in `f613e0c`.
+
+Worth remembering: this is a "works on my machine" bug that only a clean
+environment can find. Treat "tests pass locally" as weaker evidence than CI.
+
 ### Open
 
-1. **CI has never run.** The GitHub remote is configured but nothing is pushed, and
-   the repository is currently public.
+1. The repository is **public**. The owner chose this deliberately after being told
+   that `docs/blueprint.md` and `docs/decisions.md` describe the business plan and
+   the server's configuration.
 2. The super admin does not exist yet: `ADMIN_EMAIL` and `ADMIN_PASSWORD` are empty
    in `.env`, and the seeder aborts by design rather than inventing a password.
 3. Filament Shield is installed but its permissions have not been generated; that
