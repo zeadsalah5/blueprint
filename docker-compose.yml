@@ -1,7 +1,11 @@
-# Local development services for the finishing platform.
+# Reference setup for PostgreSQL 17 + pgvector and Redis — NOT the active local stack.
 #
-# PHP, nginx and Composer come from Laravel Herd on the host.
-# Only the stateful services run in Docker, so the local stack matches production.
+# ADR 16 (docs/decisions.md) switched local development to a native PostgreSQL 17 on E:
+# plus Memurai for Redis, because Docker Desktop does not fit on this machine's C: drive.
+# This file is kept because production still targets PostgreSQL 17 with pgvector, and
+# because it is the quickest way to get that combination on any machine with the space.
+#
+# Only the stateful services run here; PHP and Composer stay on the host.
 #
 #   docker compose up -d      start PostgreSQL + Redis
 #   docker compose ps         check health

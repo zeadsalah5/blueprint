@@ -8,6 +8,8 @@
 | 4 | 2026-12-01 | Local dev: PHP + nginx from Laravel Herd on the host; PostgreSQL 17 and Redis in Docker (`docker-compose.yml`) | pgvector has no one-click Windows installer, and Herd's managed database services are a paid tier. The official `pgvector/pgvector:pg17` image guarantees the extension and keeps local storage engines identical to production. |
 | 5 | 2026-12-01 | Postgres extensions (`vector`, `pg_trgm`, `unaccent`) enabled by a container init script, not a migration | Keeps `CREATE EXTENSION` (a superuser operation) out of app migrations; production enables them once at provisioning. Revisit if a managed Postgres forbids init scripts. |
 
+| 16 | 2026-12-01 | **Supersedes ADR 4 and 5.** Local development runs **native PostgreSQL 17 installed on `E:`** (not Docker), **Redis via Memurai Developer**, and **defers `pgvector` to phase 14** | Docker Desktop cannot be installed on this machine: C: has 0.28 GB free of 97 GB and the installer needs 575 MiB just to extract, and WSL2 is not set up. PHP 8.4.26 already exists at `C:\Users\BTC\php84`, so Herd is not needed either. `pgvector` is first used in phase 14, so deferring it blocks nothing now. Production still targets PostgreSQL 17 + pgvector as CLAUDE.md states; `docker-compose.yml` is kept as the reference for that setup and for any machine with the disk space. |
+
 ## Blueprint review — 2026-12-01
 
 Eleven contradictions found while reading the starter kit in phase 00, and the owner's rulings on them.
