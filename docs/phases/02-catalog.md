@@ -50,10 +50,43 @@
 
 ## Acceptance criteria
 
-- [ ] Company data changes from the admin without touching code
-- [ ] A service with Builder blocks, images and two languages can be created and published
-- [ ] Areas display as a tree; only active areas are returned by the public query scope
-- [ ] ContentPublished is dispatched on publish (test)
+- [x] Company data changes from the admin without touching code
+- [x] A service with Builder blocks, images and two languages can be created and published
+- [x] Areas display as a tree; only active areas are returned by the public query scope
+- [x] ContentPublished is dispatched on publish (test)
+
+## Notes
+
+Done, verified in the browser at `/admin` as well as by the suite: 101 Pest tests pass,
+Larastan level 8 is clean with no ignores or baseline, `vendor/bin/pint --test` passes, and
+`php artisan migrate:fresh --seed` runs clean.
+
+**The seeded area count is 25 rows, not 22.** ADR 29 says "22 areas across three
+governorates", and that is 22 cities and districts plus the 3 governorates holding them —
+10 cities + 3 districts under القاهرة, 8 under الجيزة, 1 under مطروح. Every one is
+`is_active = false`. `CatalogSeederTest` asserts all three numbers so the reading cannot
+drift again.
+
+**Things deliberately left empty rather than invented.** The five seeded service categories
+and their 15 services carry a name and a slug and nothing else — no summary, no Builder
+blocks, no `starting_price`, no image — and all sit in `draft`. The four finishing levels are
+seeded with names and order only, `is_active = false`, because what a level includes is a
+commitment to the customer. `CompanySettings` stays as the migration left it. All of this is
+the "never invent a claim, a price or a statistic" rule applied to seed data, and
+`CatalogSeederTest` locks it in.
+
+**Open for later phases:**
+- The `area_service` pivot is seeded empty on purpose: which services the company offers
+  where is a commercial decision taken from `/admin`. `landing_page_id` has no foreign key
+  and stays null until the seo module fills it in phase 04.
+- Areas are re-parented with a plain select (ADR 30). Drag-and-drop re-parenting was not
+  built; revisit if editors ask.
+- The admin screens follow the tokens and `BrandPalette`, but none of them is in the design
+  kit, so they still need the design review CLAUDE.md asks for before polishing.
+- `ServiceFeature` has a model and a table but no admin screen yet: the same content is
+  served today by the "ما يشمله العمل" Builder block, and a second editing surface for it
+  would only invite divergence. It gets a relation manager when a public template needs the
+  separate icon + title rendering.
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.

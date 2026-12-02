@@ -4,10 +4,19 @@ declare(strict_types=1);
 
 namespace Finishing\Core\Concerns;
 
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
  * The platform's one image conversion set, declared once.
+ *
+ * It pulls in `InteractsWithMedia` itself rather than leaving the model to add
+ * both: a trait's own method wins over one it inherits from another trait, so
+ * overriding `registerMediaConversions()` here is clean, whereas a model using
+ * the two traits side by side is a fatal collision. The upshot is that a model
+ * that holds images needs one `use` line and `implements HasMedia`, and cannot
+ * end up with media but no conversions.
  *
  * CLAUDE.md: "Images via medialibrary with AVIF/WebP conversions
  * (400/800/1200/1600)". Those eight renditions feed the `srcset` the public
@@ -20,10 +29,12 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * single `thumb` is not queued, so the admin table has something to show
  * immediately.
  *
- * @phpstan-require-implements \Spatie\MediaLibrary\HasMedia
+ * @phpstan-require-implements HasMedia
  */
 trait HasImageConversions
 {
+    use InteractsWithMedia;
+
     /** Widths used for srcset, in CSS pixels. */
     public const array IMAGE_WIDTHS = [400, 800, 1200, 1600];
 
@@ -33,12 +44,17 @@ trait HasImageConversions
     public function registerMediaConversions(?Media $media = null): void
     {
         // Shown in Filament tables and pickers. Small and immediate.
+        //
+        // nonQueued() comes first because the manipulation methods after it
+        // (width, format, quality) are proxied to the image driver and return
+        // the driver, not the Conversion, so anything Conversion-specific has
+        // to be set before them.
         $this->addMediaConversion('thumb')
+            ->nonQueued()
             ->width(160)
             ->height(160)
             ->format('webp')
-            ->quality(80)
-            ->nonQueued();
+            ->quality(80);
 
         foreach (self::IMAGE_FORMATS as $format) {
             foreach (self::IMAGE_WIDTHS as $width) {

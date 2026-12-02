@@ -49,6 +49,16 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('منصة التشطيبات')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            // Modules own their own admin screens, so the panel discovers each
+            // module's Filament directory rather than every resource living in
+            // app/ (ADR 31). A module with no Filament folder is skipped.
+            ->discoverResources(in: base_path('app-modules/catalog/src/Filament/Resources'), for: 'Finishing\Catalog\Filament\Resources')
+            ->discoverPages(in: base_path('app-modules/core/src/Filament/Pages'), for: 'Finishing\Core\Filament\Pages')
+            ->navigationGroups([
+                'الكتالوج',
+                'الخامات',
+                'الإعدادات',
+            ])
             ->pages([
                 Dashboard::class,
             ])
