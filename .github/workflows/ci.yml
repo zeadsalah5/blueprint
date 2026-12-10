@@ -23,6 +23,14 @@ jobs:
           MYSQL_DATABASE: finishing_test
           MYSQL_ROOT_PASSWORD: root
         ports: ['3306:3306']
+        # CLAUDE.md fixes charset utf8mb4 and collation utf8mb4_unicode_ci.
+        # Left alone, MySQL 8 defaults the server and the new database to
+        # utf8mb4_0900_ai_ci, a collation MariaDB does not have - so CI and
+        # local development would disagree about comparisons and sorting,
+        # which is the drift ADR 25 exists to catch rather than cause.
+        command: >-
+          --character-set-server=utf8mb4
+          --collation-server=utf8mb4_unicode_ci
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
           --health-interval=10s
@@ -68,7 +76,18 @@ jobs:
           DB_PASSWORD: root
 
       - name: Tests
-        run: composer test
+        run: |
+          set +e
+          composer test 2>&1 | tee /tmp/pest.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            # Job annotations are public on a public repository; job logs need
+            # a token. Folding the tail of the output into a single line makes
+            # the cause readable from the API.
+            summary=$(tail -c 2500 /tmp/pest.log | tr -s '[:space:]' ' ')
+            echo "::error title=Test failures::${summary}"
+          fi
+          exit $code
         env:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
