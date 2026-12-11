@@ -62,9 +62,14 @@ it('round-trips every field through the database', function (): void {
         ->and($fresh->primaryPhone())->toBe('01000000000')
         ->and($fresh->whatsapp)->toBe('01000000000')
         ->and($fresh->socials)->toBe(['facebook' => 'https://facebook.com/example'])
-        ->and($fresh->working_hours)->toBe(['sat' => '09:00-18:00', 'sun' => '09:00-18:00'])
         ->and($fresh->address_city)->toBe('الجيزة')
-        ->and($fresh->verified_stats)->toBe(['projects_completed' => 42, 'years_experience' => 7]);
+        // toEqual, not toBe: MySQL 8 stores JSON in a binary form that
+        // reorders object keys, MariaDB stores the text as written. Asserting
+        // key order here would be asserting which database is underneath.
+        // What the app guarantees is the content, and a display order that
+        // comes from CompanySettings::DAY_KEYS and ::STAT_KEYS instead.
+        ->and($fresh->working_hours)->toEqual(['sat' => '09:00-18:00', 'sun' => '09:00-18:00'])
+        ->and($fresh->verified_stats)->toEqual(['projects_completed' => 42, 'years_experience' => 7]);
 });
 
 it('hides the address for a service area business', function (): void {
@@ -108,4 +113,20 @@ it('splits working hours into opens and closes for schema.org', function (): voi
     expect($settings->openingHours())->toBe([
         'sat' => ['opens' => '09:00', 'closes' => '18:00'],
     ]);
+});
+
+it('orders stats and opening hours from the code, not from the database', function (): void {
+    $settings = app(CompanySettings::class);
+
+    // Written deliberately out of order. MySQL 8 may hand these back in a
+    // different order again; neither order may reach a page.
+    $settings->verified_stats = ['team_size' => 12, 'projects_completed' => 42];
+    $settings->working_hours = ['mon' => '09:00-18:00', 'sat' => '10:00-16:00'];
+    $settings->save();
+
+    app()->forgetInstance(CompanySettings::class);
+    $fresh = app(CompanySettings::class);
+
+    expect(array_keys($fresh->publishedStats()))->toBe(['projects_completed', 'team_size'])
+        ->and(array_keys($fresh->openingHours()))->toBe(['sat', 'mon']);
 });

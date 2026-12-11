@@ -21,6 +21,31 @@ use Spatie\LaravelSettings\Settings;
  */
 class CompanySettings extends Settings
 {
+    /**
+     * The week in the order it is displayed, Saturday first as in Egypt.
+     *
+     * Display order must never come from the stored JSON. MySQL 8 keeps JSON
+     * in a binary form that reorders object keys, while MariaDB stores the
+     * text as written and preserves them - so reading the order back from the
+     * database would have shown the days in one order locally and another in
+     * production. CI caught exactly that.
+     *
+     * @var list<string>
+     */
+    public const array DAY_KEYS = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+
+    /**
+     * The stats in the order the hero strip shows them, for the same reason.
+     *
+     * @var list<string>
+     */
+    public const array STAT_KEYS = [
+        'projects_completed',
+        'years_experience',
+        'areas_covered',
+        'team_size',
+    ];
+
     /** @var array<string, string> keyed by locale: ar, en */
     public array $name;
 
@@ -124,10 +149,17 @@ class CompanySettings extends Settings
      */
     public function publishedStats(): array
     {
-        return array_filter(
-            $this->verified_stats,
-            static fn (int $value): bool => $value > 0,
-        );
+        $out = [];
+
+        foreach (self::STAT_KEYS as $key) {
+            $value = $this->verified_stats[$key] ?? null;
+
+            if (is_int($value) && $value > 0) {
+                $out[$key] = $value;
+            }
+        }
+
+        return $out;
     }
 
     /**
@@ -148,8 +180,10 @@ class CompanySettings extends Settings
     {
         $out = [];
 
-        foreach ($this->working_hours as $day => $range) {
-            if (! str_contains($range, '-')) {
+        foreach (self::DAY_KEYS as $day) {
+            $range = $this->working_hours[$day] ?? null;
+
+            if (! is_string($range) || ! str_contains($range, '-')) {
                 continue;
             }
 
