@@ -68,10 +68,29 @@ jobs:
       # throws "Vite manifest not found" and every page test fails. Building
       # here also means a stylesheet that does not compile fails CI rather than
       # reaching a deploy.
+      #
+      # `npm install`, not `npm ci`. Tailwind's oxide and lightningcss ship a
+      # native binary per platform as optional dependencies, and npm writes
+      # only the current platform's into package-lock.json — the lock was
+      # generated on Windows, so it names @tailwindcss/oxide-win32-x64-msvc and
+      # nothing else. `npm ci` installs exactly the lock and the Linux runner
+      # ends up with no binary to build with. `npm install` keeps the lock's
+      # versions and resolves the right native package for the platform it is
+      # running on.
       - name: Build front-end assets
         run: |
-          npm ci
-          npm run build
+          set +e
+          npm install --no-audit --no-fund 2>&1 | tee /tmp/npm.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -eq 0 ]; then
+            npm run build 2>&1 | tee /tmp/vite.log
+            code=${PIPESTATUS[0]}
+          fi
+          if [ "$code" -ne 0 ]; then
+            summary=$(tail -c 2000 /tmp/npm.log /tmp/vite.log | tr -s '[:space:]' ' ')
+            echo "::error title=Asset build failed::${summary}"
+          fi
+          exit $code
 
       - name: Prepare environment
         run: |
