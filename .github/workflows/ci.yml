@@ -62,21 +62,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
       # The public pages render through @vite, so without a build the layout
       # throws "Vite manifest not found" and every page test fails. Building
       # here also means a stylesheet that does not compile fails CI rather than
       # reaching a deploy.
       #
-      # `npm install`, not `npm ci`. Tailwind's oxide and lightningcss ship a
-      # native binary per platform as optional dependencies, and npm writes
-      # only the current platform's into package-lock.json — the lock was
-      # generated on Windows, so it names @tailwindcss/oxide-win32-x64-msvc and
-      # nothing else. `npm ci` installs exactly the lock and the Linux runner
-      # ends up with no binary to build with. `npm install` keeps the lock's
-      # versions and resolves the right native package for the platform it is
-      # running on.
+      # `npm install`, not `npm ci`, and no committed lock file.
+      # @tailwindcss/oxide, lightningcss and rolldown each ship a native binary
+      # per platform as an optional dependency, and npm records only the host
+      # platform's in the lock. A lock generated on Windows names the win32
+      # builds and nothing else, so a Linux runner installing from it has no
+      # binary to build with — see .gitignore. Resolving fresh here is what
+      # makes the build work on whatever platform it runs on.
       - name: Build front-end assets
         run: |
           set +e

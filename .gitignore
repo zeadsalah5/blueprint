@@ -1,6 +1,13 @@
 # ---------- Dependencies ----------
 /vendor
 /node_modules
+# npm writes only the host platform's native binaries into the lock file -
+# @tailwindcss/oxide, lightningcss and rolldown each ship one per platform as
+# an optional dependency. A lock generated on Windows therefore names only the
+# win32 builds, and `npm ci` on a Linux runner installs a tree with no binary
+# to build with. Until the project is built on one platform, package.json's
+# version ranges are the contract and each machine resolves its own tree.
+/package-lock.json
 /.pnp
 .pnp.js
 

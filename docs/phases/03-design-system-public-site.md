@@ -49,9 +49,10 @@ Commit message: `phase-03: design system and public site`
 - Both families are self-hosted and subset in `public/fonts` (568 KB across ten
   files, one per script per weight). The live site makes no request to Google.
   The locale's 400/700 are preloaded; `font-display: swap` throughout.
-- 37 Blade components under `resources/views/components/`, the names the design
+- 52 Blade components under `resources/views/components/`, the names the design
   fixes: `x-site.*`, `x-ui.*`, `x-home.*`, `x-service.*`, `x-area.*`,
-  `x-level.card`, `x-process.timeline`, `x-lead.form`, `x-form.*`.
+  `x-level.card`, `x-process.timeline`, `x-lead.form`, `x-form.*`, plus the one
+  layout.
 - Six Actions in `catalog` build the pages; the controllers hold no logic.
 - `HomepageSettings` (hero, about, commitments, process, property types, FAQ)
   and two new `areas` columns (`notes`, `faqs`) are the editable content, all
