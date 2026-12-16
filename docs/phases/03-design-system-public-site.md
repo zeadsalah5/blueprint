@@ -42,8 +42,10 @@ Commit message: `phase-03: design system and public site`
 
 - `resources/css/` is the design system: `tokens.css` (extended with every literal
   the boards use), then `base`, `layout`, `components`, `pages`, `placeholders`
-  and `fonts`. No component file holds a raw colour, size, radius or shadow.
-  **87 KB raw, 18.8 KB gzipped**, including Tailwind's own preflight.
+  and `fonts`. No component file holds a raw colour, size, radius or shadow,
+  and a test fails the build if one appears. **64 KB raw, 13 KB gzipped**,
+  including Tailwind's own preflight — inside the brief's ~30 KB target read as
+  transfer size.
 - Both families are self-hosted and subset in `public/fonts` (568 KB across ten
   files, one per script per weight). The live site makes no request to Google.
   The locale's 400/700 are preloaded; `font-display: swap` throughout.

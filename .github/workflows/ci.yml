@@ -58,6 +58,21 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # The public pages render through @vite, so without a build the layout
+      # throws "Vite manifest not found" and every page test fails. Building
+      # here also means a stylesheet that does not compile fails CI rather than
+      # reaching a deploy.
+      - name: Build front-end assets
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepare environment
         run: |
           cp .env.example .env
