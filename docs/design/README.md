@@ -9,6 +9,18 @@ CSS values and copy. Files depend on a design runtime (`support.js`) that is not
 so open them for their source, not as finished pages. When a value here disagrees with
 `resources/css/tokens.css`, the tokens file wins.
 
+**Reading a board.** Each one carries three things, and none of them is obvious from the
+rendered page, which looks empty: its real CSS in a `<style>` block, its markup as a
+`{{…}}` template using `<sc-if>` and `<sc-for>`, and a `<script type="text/x-dc">` data
+block declaring `I` (Lucide path data), `C` (chrome copy) and `P` (page copy) — **`C` and
+`P` each hold both `ar` and `en`**. That is where phase 03 took the copy and the icon set
+from, rather than retyping either (ADR 34).
+
+**Desktop and mobile are one file.** `pages-desktop-ar/X.html` and `pages-mobile-ar/X.html`
+differ only in the preview width; the responsiveness is in the CSS, at 1180px and 760px.
+"Mobile is its own composition" means the layout genuinely changes at those widths, not
+that there is a second template to build (ADR 36).
+
 ## Folders
 
 | Folder | What it holds | Use it for |

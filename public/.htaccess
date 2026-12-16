@@ -23,3 +23,53 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# ---------------------------------------------------------------------------
+# Transfer and caching.
+#
+# Lighthouse's two largest opportunities on this site are text compression and
+# cache lifetimes, and neither is a page-code problem: the HTML, CSS and JS are
+# already small, they were just being sent raw. Production is Apache on
+# Hostinger shared hosting, so both are configured here rather than in a server
+# block nobody on this plan can edit.
+#
+# Vite fingerprints every built asset (app-<hash>.css), so a year is safe:
+# a change ships under a new filename. The fonts are immutable by nature.
+# HTML is never cached — a published page has to appear at once.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/xml
+    AddOutputFilterByType DEFLATE application/rss+xml image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/xml
+    AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+    AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+    # woff2 and avif/webp are already compressed; compressing them again only
+    # costs CPU.
+    <FilesMatch "\.(woff2|avif|webp|jpg|jpeg|png|gif|ico)$">
+        SetEnv no-gzip 1
+    </FilesMatch>
+
+    <FilesMatch "\.(woff2|avif|webp|jpg|jpeg|png|gif|ico|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Fingerprinted build output only; anything else keeps the default.
+    <FilesMatch "^app-[A-Za-z0-9_-]+\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType image/avif .avif
+    AddType image/webp .webp
+</IfModule>

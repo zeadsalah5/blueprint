@@ -1,0 +1,39 @@
+/*
+ * The design's own image placeholders.
+ *
+ * The boards draw nine flat gradients so a layout reads before any photography
+ * exists. They are the fallback inside <x-ui.figure> and disappear the moment
+ * the company uploads a real image, so they are deliberately abstract: no
+ * stock photo, no AI image, nothing that could be mistaken for the company's
+ * own work (brand rule, docs/design/README.md).
+ */
+
+@layer components {
+  .v1 .ph-in { background:
+    linear-gradient(180deg, transparent 0 70%, var(--color-ph-screed) 70% 100%),
+    linear-gradient(90deg, var(--color-ph-plaster) 0 54%, var(--color-ph-plaster-lit) 54% 80%, var(--color-ph-plaster) 80% 100%); }
+  .v2 .ph-in { background:
+    repeating-linear-gradient(90deg, transparent 0 63px, rgb(255 255 255 / .4) 63px 64px),
+    linear-gradient(180deg, var(--color-ph-stone) 0 60%, var(--color-ph-stone-dark) 60% 100%); }
+  .v3 .ph-in { background:
+    radial-gradient(34% 64% at 50% 100%, var(--color-sand) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--color-ph-room), var(--color-ph-room-dark)); }
+  .v4 .ph-in { background:
+    linear-gradient(180deg, var(--color-ph-paint) 0 58%, transparent 58%),
+    repeating-linear-gradient(90deg, var(--color-ph-wood) 0 46px, var(--color-ph-wood-dark) 46px 48px); }
+  .v5 .ph-in { background:
+    linear-gradient(90deg, transparent 0 18%, rgb(from var(--color-sand) r g b / .18) 18% 44%, transparent 44%),
+    linear-gradient(180deg, var(--color-ph-night) 0 72%, var(--color-ph-night-dark) 72%); }
+  .v6 .ph-in { background:
+    radial-gradient(28% 56% at 72% 100%, var(--color-canvas) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--color-ph-clay), var(--color-ph-clay-dark)); }
+  .v7 .ph-in { background:
+    linear-gradient(180deg, var(--color-ph-slab) 0 38%, var(--color-ph-slab-line) 38% 42%, var(--color-ph-slab) 42% 60%, var(--color-ph-terrace) 60% 100%); }
+  .v8 .ph-in { background:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgb(255 255 255 / .6) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgb(255 255 255 / .6) 39px 40px),
+    var(--color-ph-tile); }
+  .v9 .ph-in { background:
+    repeating-linear-gradient(135deg, var(--color-ph-hatch) 0 2px, transparent 2px 22px),
+    var(--color-ph-hatch-bg); }
+}

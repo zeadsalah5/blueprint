@@ -6,13 +6,13 @@ namespace Finishing\Catalog\Models;
 
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
+use Finishing\Core\Contracts\HasPublicImages;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
-use Spatie\MediaLibrary\HasMedia;
 use Spatie\Translatable\HasTranslations;
 
 /**
@@ -33,7 +33,7 @@ use Spatie\Translatable\HasTranslations;
  * @property-read string $description
  * @property-write array<string, string>|string $description
  */
-class Brand extends Model implements HasMedia
+class Brand extends Model implements HasPublicImages
 {
     use HasImageConversions;
     use HasTranslations;

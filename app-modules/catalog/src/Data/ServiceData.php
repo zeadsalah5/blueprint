@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Finishing\Catalog\Data;
 
 use Finishing\Catalog\Enums\PriceUnit;
+use Finishing\Catalog\Enums\ServiceCardVariant;
 use Spatie\LaravelData\Data;
 
 /**
@@ -34,7 +35,7 @@ final class ServiceData extends Data
         public readonly ?array $body = null,
         public readonly ?int $startingPrice = null,
         public readonly ?PriceUnit $priceUnit = null,
-        public readonly string $cardVariant = 'standard',
+        public readonly ServiceCardVariant $cardVariant = ServiceCardVariant::Standard,
         public readonly bool $isFeatured = false,
         public readonly int $sort = 0,
     ) {}

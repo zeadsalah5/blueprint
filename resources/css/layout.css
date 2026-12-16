@@ -1,0 +1,82 @@
+/*
+ * Page shell, section rhythm, grids and the two responsive breakpoints.
+ *
+ * The boards express the breakpoints as `@container pg (max-width: …)`. They
+ * are media queries here: the container would be `body`, which is already the
+ * viewport, and `container-type: inline-size` applies layout containment —
+ * which would make `position: fixed` resolve against body and break the
+ * mobile drawer and its scrim. Same two widths, 1180 and 760 (ADR 33).
+ */
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: calc(var(--spacing) * 10);
+  }
+
+  .sec   { padding-block: var(--spacing-section-lg); }
+  .sec-m { padding-block: var(--spacing-section-md); }
+  .sec-s { padding-block: var(--spacing-section-sm); }
+
+  .bg-sand  { background: var(--color-sand); }
+  .bg-white { background: var(--color-surface); }
+  .bg-clay  { background: var(--color-clay-soft); }
+  .bg-dark  { background: var(--color-ink);  color: var(--color-canvas); }
+  .bg-green { background: var(--color-brand); color: var(--color-canvas); }
+
+  .g   { display: grid; gap: calc(var(--spacing) * 6); }
+  .g2  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g5  { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .g12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+
+  .row     { display: flex; align-items: center; gap: calc(var(--spacing) * 3); }
+  .row-wrap{ flex-wrap: wrap; }
+  .col     { display: flex; flex-direction: column; }
+  .between { display: flex; justify-content: space-between; align-items: flex-end; gap: calc(var(--spacing) * 8); }
+  .rule    { height: 1px; background: var(--color-border); border: 0; margin: 0; }
+
+  .show-m { display: none; }
+}
+
+@media (max-width: 1180px) {
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .t-display { font-size: 56px; }
+  :lang(ar) .t-display { font-size: 50px; }
+  .t-h1 { font-size: 44px; }
+  .hide-t { display: none !important; }
+  .t-stack { grid-template-columns: minmax(0, 1fr) !important; }
+  .t-stack > * { grid-column: 1 / -1 !important; }
+  /* Same reason as the 760px rule below: the tracks, not only the spans. */
+  .t-stack { column-gap: 0; }
+}
+
+@media (max-width: 760px) {
+  .wrap  { padding-inline: calc(var(--spacing) * 5); }
+  .sec   { padding-block: 72px; }
+  .sec-m { padding-block: 56px; }
+  .sec-s { padding-block: 40px; }
+  .g2, .g3, .g4, .g5 { grid-template-columns: minmax(0, 1fr); }
+  /*
+   * The twelve tracks have to go, not just the spans. Eleven column gaps are a
+   * floor on the grid's width — at a 40px gap that is 440px, wider than a
+   * phone — so leaving the tracks in place while stacking the children pushes
+   * the whole page sideways.
+   */
+  .g12 { grid-template-columns: minmax(0, 1fr); }
+  .g12 > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .between { flex-direction: column; align-items: flex-start; }
+  .hide-m { display: none !important; }
+  .show-m { display: flex !important; }
+  .m-col  { flex-direction: column !important; align-items: stretch !important; }
+  .m-col > .btn { width: 100%; }
+  .m-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* The one carousel mechanism on the site: scroll-snap, no library. */
+  .m-scroll { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 6px; }
+  .m-scroll > * { flex: 0 0 82%; scroll-snap-align: start; }
+}

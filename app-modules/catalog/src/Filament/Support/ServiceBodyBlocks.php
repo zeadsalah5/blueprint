@@ -105,6 +105,14 @@ final class ServiceBodyBlocks
                             TextInput::make("description.{$locale}")
                                 ->label('وصف قصير')
                                 ->maxLength(240),
+                            // What the customer has in hand when the stage
+                            // ends. The public timeline prints it as
+                            // "تستلم: …" and simply omits the line when it is
+                            // blank, so a stage with no deliverable cannot
+                            // imply one.
+                            TextInput::make("output.{$locale}")
+                                ->label('ما يستلمه العميل')
+                                ->maxLength(160),
                         ], 'stage-locales'),
                         TextInput::make('duration_days')
                             ->label('المدة بالأيام')

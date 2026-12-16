@@ -1,7 +1,44 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Http\Controllers\PublicSite\AreaController;
+use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\ServiceController;
+use App\Http\Middleware\SetLocale;
+use Finishing\Core\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| The public site
+|--------------------------------------------------------------------------
+|
+| The same routes are registered once per locale: Arabic at the root and
+| English behind /en (ADR 2). Each group names its locale in the middleware,
+| so the URL is the only thing that decides the language — no Accept-Language
+| sniffing, no session, and therefore never two languages behind one URL.
+|
+| Route names are prefixed with the locale, which is what `lroute()` resolves,
+| and what makes an hreflang alternate the same name in the other locale.
+|
+| Slugs are shared across locales (ADR 26), so /services/apartment-finishing
+| and /en/services/apartment-finishing are the same record.
+*/
+
+$public = static function (): void {
+    Route::get('/', HomeController::class)->name('home');
+
+    Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+    Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
+    Route::get('/areas', [AreaController::class, 'index'])->name('areas.index');
+    Route::get('/areas/{slug}', [AreaController::class, 'show'])->name('areas.show');
+};
+
+foreach (Locales::SUPPORTED as $locale) {
+    Route::middleware(SetLocale::class.':'.$locale)
+        ->prefix(Locales::prefix($locale))
+        ->name($locale.'.')
+        ->group($public);
+}

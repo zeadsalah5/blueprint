@@ -8,6 +8,7 @@ use Filament\Resources\Pages\CreateRecord;
 use Finishing\Catalog\Actions\CreateService as CreateServiceAction;
 use Finishing\Catalog\Data\ServiceData;
 use Finishing\Catalog\Enums\PriceUnit;
+use Finishing\Catalog\Enums\ServiceCardVariant;
 use Finishing\Catalog\Filament\Resources\ServiceResource;
 use Illuminate\Database\Eloquent\Model;
 
@@ -54,7 +55,7 @@ class CreateService extends CreateRecord
             body: $body,
             startingPrice: ($price === null || $price === '') ? null : (int) $price,
             priceUnit: is_string($unit) ? PriceUnit::from($unit) : null,
-            cardVariant: (string) ($data['card_variant'] ?? 'standard'),
+            cardVariant: ServiceCardVariant::tryFrom((string) ($data['card_variant'] ?? '')) ?? ServiceCardVariant::Standard,
             isFeatured: (bool) ($data['is_featured'] ?? false),
             sort: (int) ($data['sort'] ?? 0),
         );

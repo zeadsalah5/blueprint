@@ -31,6 +31,15 @@ enum QualityTier: string
         };
     }
 
+    /**
+     * The tier as a visitor reads it. `label()` is the admin's Arabic wording;
+     * the material comparison table on the public site needs both languages.
+     */
+    public function publicLabel(?string $locale = null): string
+    {
+        return (string) __('qualityTier.'.$this->value, locale: $locale);
+    }
+
     public function color(): string
     {
         return match ($this) {

@@ -41,6 +41,8 @@ auth.json
 !/storage/**/.gitignore
 /storage/debugbar
 /storage/clockwork
+# medialibrary's scratch directory for conversions; created by the suite.
+/storage/media-library
 
 # ---------- Tests & analysis caches ----------
 /.phpunit.cache

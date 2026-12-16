@@ -19,7 +19,10 @@ use Illuminate\Database\Seeder;
  * public site and absent from the sitemap, which is what makes seeding an
  * unfinished catalogue safe.
  *
- * Icons are Lucide names at stroke 1.75 (CLAUDE.md).
+ * Icons are names from `Finishing\Core\Support\Icons` — the exact glyphs the
+ * design boards draw (ADR 34). A name outside that set renders nothing, so
+ * `<x-ui.icon>` is the only consumer and this list is checked against it by
+ * CatalogSeederTest.
  *
  * Re-running is safe: rows are matched on slug and nothing already published
  * is pushed back to draft.
@@ -45,7 +48,7 @@ class ServiceCatalogSeeder extends Seeder
             'slug' => 'electrical-plumbing',
             'ar' => 'كهرباء وسباكة',
             'en' => 'Electrical and Plumbing',
-            'icon' => 'plug-zap',
+            'icon' => 'zap',
             'services' => [
                 ['slug' => 'electrical-works', 'ar' => 'تمديدات كهرباء', 'en' => 'Electrical Installations'],
                 ['slug' => 'plumbing-works', 'ar' => 'تمديدات سباكة', 'en' => 'Plumbing Installations'],
@@ -56,7 +59,7 @@ class ServiceCatalogSeeder extends Seeder
             'slug' => 'floors-walls',
             'ar' => 'أرضيات وحوائط',
             'en' => 'Floors and Walls',
-            'icon' => 'grid-2x2',
+            'icon' => 'grid',
             'services' => [
                 ['slug' => 'ceramic-porcelain', 'ar' => 'تركيب سيراميك وبورسلين', 'en' => 'Ceramic and Porcelain Fitting'],
                 ['slug' => 'marble-granite', 'ar' => 'تركيب رخام وجرانيت', 'en' => 'Marble and Granite Fitting'],
@@ -67,7 +70,7 @@ class ServiceCatalogSeeder extends Seeder
             'slug' => 'painting-decor',
             'ar' => 'دهانات وديكور',
             'en' => 'Painting and Decor',
-            'icon' => 'paint-roller',
+            'icon' => 'brush',
             'services' => [
                 ['slug' => 'interior-painting', 'ar' => 'دهانات داخلية', 'en' => 'Interior Painting'],
                 ['slug' => 'wallpaper', 'ar' => 'ورق حائط', 'en' => 'Wallpaper'],
@@ -78,7 +81,7 @@ class ServiceCatalogSeeder extends Seeder
             'slug' => 'carpentry-aluminium',
             'ar' => 'نجارة وألوميتال',
             'en' => 'Carpentry and Aluminium',
-            'icon' => 'hammer',
+            'icon' => 'wrench',
             'services' => [
                 ['slug' => 'wooden-doors', 'ar' => 'أبواب وشبابيك خشب', 'en' => 'Wooden Doors and Windows'],
                 ['slug' => 'kitchens', 'ar' => 'مطابخ', 'en' => 'Kitchens'],

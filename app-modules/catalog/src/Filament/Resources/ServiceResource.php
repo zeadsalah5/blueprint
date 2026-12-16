@@ -26,6 +26,7 @@ use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Finishing\Catalog\Actions\PublishService;
 use Finishing\Catalog\Enums\PriceUnit;
+use Finishing\Catalog\Enums\ServiceCardVariant;
 use Finishing\Catalog\Filament\Support\CatalogOptions;
 use Finishing\Catalog\Filament\Support\ServiceBodyBlocks;
 use Finishing\Catalog\Models\Service;
@@ -153,11 +154,7 @@ class ServiceResource extends Resource
 
                         Select::make('card_variant')
                             ->label('شكل الكارت')
-                            ->options([
-                                'standard' => 'عادي',
-                                'wide' => 'عريض',
-                                'compact' => 'مختصر',
-                            ])
+                            ->options(ServiceCardVariant::options())
                             ->default('standard')
                             ->required()
                             ->native(false),

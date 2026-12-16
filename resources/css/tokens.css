@@ -21,6 +21,48 @@
   --color-on-dark-muted: #C9CEC9;  /* muted text on charcoal / green */
   --color-on-dark-clay: #D9B9A4;   /* clay text on charcoal */
 
+  /* ---------- Surfaces and lines the boards use beyond the core palette ----------
+   * Read out of docs/design/pages-desktop-ar/*.html (ADR 31). Every literal the
+   * boards draw has a name here, so no component file carries a raw hex. */
+  --color-border-strong: #C9C5BA;   /* card border on hover */
+  --color-sand-hover: #E1DCD1;      /* text-only service card on hover */
+  --color-forest-wash: #F3F6F4;     /* row hover inside a green-accented list */
+  --color-text-placeholder: #8C918B;/* input ::placeholder */
+  --color-on-dark-subtle: #AEB4AE;  /* footer strapline on charcoal */
+  --color-on-dark-mark: #5D6E63;    /* the outlined logo watermark */
+  --color-note: #F1E7E0;            /* "sample content" note background */
+  --color-note-line: #C9A48E;       /* its dashed border */
+  --color-map-grid: #D7D2C7;        /* the illustrative map's grid */
+  --color-map-grid-soft: #DCD7CC;   /* the same grid on the areas page */
+
+  /* ---------- Placeholder art ----------
+   * The boards draw nine image placeholders as flat gradients so a board reads
+   * without photography. They stay until the company uploads real images, and
+   * are the one place colour is decorative rather than semantic. */
+  --color-ph-ground: #D8CDBF;
+  --color-ph-plaster: #E2D7C9;  --color-ph-plaster-lit: #F4EFE7;
+  --color-ph-screed: #B49B83;
+  --color-ph-stone: #D3CCC1;    --color-ph-stone-dark: #A69E92;
+  --color-ph-wood: #B68B6A;     --color-ph-wood-dark: #A57B5C;
+  --color-ph-paint: #EDE6DB;
+  --color-ph-room: #56685D;     --color-ph-room-dark: #45554C;
+  --color-ph-clay: #E3D2C5;     --color-ph-clay-dark: #D9C3B3;
+  --color-ph-night: #3A433E;    --color-ph-night-dark: #2B322E;
+  --color-ph-slab: #EFEBE4;     --color-ph-slab-line: #C9C1B4;
+  --color-ph-terrace: #7E8A82;
+  --color-ph-tile: #CBD3CE;
+  --color-ph-hatch: #BDB3A6;    --color-ph-hatch-bg: #D9D1C5;
+
+  /* ---------- Chrome heights and widths the behaviour spec pins ---------- */
+  --size-header: 80px;          /* compacts to --size-header-compact after 24px */
+  --size-header-compact: 68px;
+  --size-control: 52px;         /* button / input height */
+  --size-control-sm: 42px;
+  --size-touch: 44px;           /* smallest tap target */
+  --width-mega: 680px;
+  --width-area-menu: 560px;
+  --width-drawer: 420px;
+
   /* ---------- Tonal ramps ---------- */
   --color-forest-50: #EEF2EF;  --color-forest-100: #DCE5DF; --color-forest-200: #B9C9C0;
   --color-forest-300: #8FA698; --color-forest-400: #64806F; --color-forest-500: #4A6455;
@@ -56,6 +98,15 @@
   --text-body: 16px;     --text-body--line-height: 1.75;
   --text-small: 14px;    --text-small--line-height: 1.6;
   --text-caption: 12px;  --text-caption--line-height: 1.5;
+
+  /* Negative tracking tightens Latin display sizes; Arabic resets it to 0 in
+   * the base layer below, because Arabic letterforms must never be tracked. */
+  --tracking-display: -0.028em;
+  --tracking-h1: -0.022em;
+  --tracking-h2: -0.018em;
+  --tracking-h3: -0.01em;
+  --tracking-eyebrow: 0.16em;
+  --tracking-footer-head: 0.08em;
 
   /* Admin (Filament theme) */
   --text-admin-title: 24px;   --text-admin-section: 16px; --text-admin-body: 14px;
@@ -105,26 +156,26 @@
 
   /* Arabic: no letter-spacing, no uppercase, more leading, display one step smaller */
   :lang(ar) * { letter-spacing: 0 !important; text-transform: none; }
-  :lang(ar) .text-display { font-size: 60px; line-height: 1.28; }
-  :lang(ar) :is(.text-h1, .text-h2, .text-h3, .text-h4) { line-height: 1.42; }
-  :lang(ar) :is(.text-body, .text-body-lg) { line-height: 1.9; }
+  :lang(ar) .t-display { font-size: 60px; line-height: 1.28; }
+  :lang(ar) :is(.t-h1, .t-h2, .t-h3, .t-h4) { line-height: 1.42; }
+  :lang(ar) :is(.t-body, .t-lead) { line-height: 1.9; }
 
   h1, h2, h3 { text-wrap: balance; }
 
   @media (max-width: 767px) {
-    .text-display { font-size: 38px; }
-    :lang(ar) .text-display { font-size: 36px; }
-    .text-h1 { font-size: 34px; }
-    .text-h2 { font-size: 28px; }
-    .text-h3 { font-size: 22px; }
-    .text-h4 { font-size: 18px; }
-    .text-body-lg { font-size: 16px; }
-    .text-body { font-size: 15px; }
+    .t-display { font-size: 38px; line-height: 1.18; }
+    :lang(ar) .t-display { font-size: 38px; line-height: 1.4; }
+    .t-h1 { font-size: 34px; }
+    .t-h2 { font-size: 28px; }
+    .t-h3 { font-size: 22px; }
+    .t-h4 { font-size: 18px; }
+    .t-lead { font-size: 16px; }
+    .t-body { font-size: 15px; }
   }
 
   :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 }

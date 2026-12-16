@@ -46,6 +46,15 @@ enum PriceUnit: string
     }
 
     /**
+     * The short form a visitor reads, in their language. `abbreviation()` is
+     * the admin's Arabic wording; a price on an English page needs "m²".
+     */
+    public function publicAbbreviation(?string $locale = null): string
+    {
+        return (string) __('priceUnit.'.$this->value, locale: $locale);
+    }
+
+    /**
      * @return array<string, string>
      */
     public static function options(): array

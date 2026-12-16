@@ -1,0 +1,177 @@
+{{--
+    The homepage.
+
+    Section order, spacing and copy follow docs/design/pages-desktop-ar/Home.html.
+    Two of the board's twelve sections are absent: featured projects and
+    testimonials, whose models arrive in phase 05. That is the "empty optional
+    sections are not rendered" rule, not a gap — a heading over three
+    placeholder cards would be exactly the invented proof the brand rules
+    forbid.
+--}}
+<x-layouts.public :title="$title" :description="$description" :alternates="$alternates" active="home">
+
+    @if ($heroTitle)
+        <x-home.hero
+            :eyebrow="$heroEyebrow"
+            :title="$heroTitle"
+            :text="$heroText"
+            :caption="$heroCaption"
+        >
+            <x-home.scope-strip :items="$scopeItems" />
+        </x-home.hero>
+    @endif
+
+    <x-home.stats :stats="$stats" />
+
+    @if ($catalog->services !== [])
+        <section class="sec" id="services">
+            <div class="wrap">
+                <div class="between" style="margin-bottom: 48px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.svcEyebrow')"
+                        :title="__('home.svcTitle')"
+                        :text="__('home.svcText')"
+                        style="max-width: 680px"
+                    />
+                    <a href="{{ lroute('services.index') }}" class="lnk">
+                        {{ __('allServices') }} <x-ui.icon name="arrowR" size="sm" />
+                    </a>
+                </div>
+
+                <x-home.service-grid :services="$catalog->services" />
+            </div>
+        </section>
+    @endif
+
+    <x-home.about
+        :title="$aboutTitle"
+        :text="$aboutText"
+        :quote="$aboutQuote"
+        :steps="$aboutSteps"
+    />
+
+    @if ($strengths !== [])
+        <section class="sec bg-dark" id="why">
+            <div class="wrap g g12 t-stack" style="gap: 48px">
+                <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.whyEyebrow')"
+                        :title="__('home.whyTitle')"
+                    >
+                        <p class="t-body">{{ __('home.whyText') }}</p>
+                    </x-ui.section-heading>
+
+                    <div class="hide-t" style="margin-top: 32px; opacity: .5" aria-hidden="true">
+                        <x-site.monogram :size="140" stroke="1.1" />
+                    </div>
+                </div>
+
+                <ol class="why" style="grid-column: 6 / span 7">
+                    @foreach ($strengths as $strength)
+                        <x-home.why-item :item="$strength" :number="$loop->iteration" />
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+    @endif
+
+    @if ($catalog->levels !== [])
+        <section class="sec" id="levels">
+            <div class="wrap">
+                <div class="between" style="margin-bottom: 48px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.lvlEyebrow')"
+                        :title="__('home.lvlTitle')"
+                        :text="__('home.lvlText')"
+                        style="max-width: 680px"
+                    />
+                </div>
+
+                <div class="g g4 m-scroll lv-grid">
+                    @foreach ($catalog->levels as $level)
+                        <x-level.card :level="$level" />
+                    @endforeach
+                </div>
+
+                <p class="row t-small t-muted" style="gap: 10px; margin-top: 28px; justify-content: center">
+                    <x-ui.icon name="info" size="sm" />{{ __('home.lvlHelp') }}
+                </p>
+            </div>
+        </section>
+    @endif
+
+    @if ($processSteps !== [])
+        <section class="sec-m bg-white" id="process">
+            <div class="wrap">
+                <x-ui.section-heading
+                    :eyebrow="__('home.procEyebrow')"
+                    :title="__('home.procTitle')"
+                    style="max-width: 680px; margin-bottom: 64px"
+                />
+
+                <x-process.timeline :steps="$processSteps" />
+
+                <div class="row m-col" style="gap: 12px; margin-top: 56px; justify-content: center">
+                    <a href="#cta" class="btn btn-primary" data-event="cta_quote">
+                        {{ __('ctaVisit') }} <x-ui.icon name="arrowR" size="sm" />
+                    </a>
+                    <x-site.contact-buttons variant="quiet" />
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($catalog->regions !== [])
+        <section class="sec" id="areas">
+            <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
+                <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 20px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.areaEyebrow')"
+                        :title="__('home.areaTitle')"
+                        :text="__('home.areaText')"
+                    />
+
+                    <div class="map hide-m" aria-hidden="true">
+                        <x-site.coverage-sketch />
+                        <span class="ph-tag"><x-ui.icon name="map" size="sm" />{{ __('nAreas') }}</span>
+                    </div>
+                </div>
+
+                <div style="grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 16px">
+                    @foreach ($catalog->regions as $region)
+                        <x-area.group-card :region="$region" />
+                    @endforeach
+
+                    <div class="area-ask row m-col">
+                        <span class="t-bold">{{ __('home.areaAsk') }}</span>
+                        <x-site.contact-buttons variant="quiet" size="sm" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($faqs !== [])
+        <section class="sec" id="faq">
+            <div class="wrap g g12 t-stack" style="gap: 48px">
+                <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.faqEyebrow')"
+                        :title="__('home.faqTitle')"
+                    >
+                        <p class="t-body">{{ __('home.faqText') }}</p>
+                        <x-site.contact-buttons variant="quiet" size="sm" />
+                    </x-ui.section-heading>
+                </div>
+
+                <x-ui.faq :items="$faqs" style="grid-column: 6 / span 7" />
+            </div>
+        </section>
+    @endif
+
+    <x-ui.cta-banner
+        :eyebrow="__('ctaVisit')"
+        :title="__('home.ctaTitle')"
+        :text="__('home.ctaText')"
+    />
+</x-layouts.public>

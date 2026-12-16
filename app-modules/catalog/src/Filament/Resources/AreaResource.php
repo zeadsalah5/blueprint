@@ -9,6 +9,7 @@ use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
@@ -29,6 +30,7 @@ use Finishing\Catalog\Enums\AreaLevel;
 use Finishing\Catalog\Filament\Support\CatalogOptions;
 use Finishing\Catalog\Models\Area;
 use Finishing\Core\Filament\Support\LocaleTabs;
+use Finishing\Core\Support\Icons;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use UnitEnum;
@@ -114,6 +116,52 @@ class AreaResource extends Resource
                                 ->label('مقدمة الصفحة')
                                 ->rows(3),
                         ]),
+                    ]),
+
+                Section::make('محتوى محلي')
+                    ->description('يظهر فقط في صفحة هذه المنطقة. القسم الفارغ لا يُعرض.')
+                    ->schema([
+                        Repeater::make('notes')
+                            ->label('اعتبارات محلية')
+                            ->schema([
+                                TextInput::make('icon')
+                                    ->label('الأيقونة')
+                                    ->datalist(array_keys(Icons::all()))
+                                    ->helperText('اسم من مجموعة أيقونات التصميم'),
+                                LocaleTabs::make(fn (string $locale): array => [
+                                    TextInput::make("title_{$locale}")
+                                        ->label('العنوان')
+                                        ->required(LocaleTabs::isRequired($locale))
+                                        ->maxLength(120),
+                                    Textarea::make("text_{$locale}")
+                                        ->label('الوصف')
+                                        ->rows(2),
+                                ], 'area-note-locales'),
+                            ])
+                            ->addActionLabel('إضافة اعتبار')
+                            ->reorderable()
+                            ->collapsed()
+                            ->itemLabel(fn (array $state): ?string => $state['title_ar'] ?? null)
+                            ->helperText('اشتراطات الكمبوند، مواعيد الدخول، أي شيء يخص هذه المنطقة تحديدًا.'),
+
+                        Repeater::make('faqs')
+                            ->label('أسئلة شائعة عن المنطقة')
+                            ->schema([
+                                LocaleTabs::make(fn (string $locale): array => [
+                                    TextInput::make("question_{$locale}")
+                                        ->label('السؤال')
+                                        ->required(LocaleTabs::isRequired($locale))
+                                        ->maxLength(200),
+                                    Textarea::make("answer_{$locale}")
+                                        ->label('الإجابة')
+                                        ->rows(4)
+                                        ->required(LocaleTabs::isRequired($locale)),
+                                ], 'area-faq-locales'),
+                            ])
+                            ->addActionLabel('إضافة سؤال')
+                            ->reorderable()
+                            ->collapsed()
+                            ->itemLabel(fn (array $state): ?string => $state['question_ar'] ?? null),
                     ]),
 
                 Section::make('الموقع والصورة')

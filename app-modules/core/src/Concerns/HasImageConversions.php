@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Core\Concerns;
 
-use Spatie\MediaLibrary\HasMedia;
+use Finishing\Core\Contracts\HasPublicImages;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
@@ -15,8 +15,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * both: a trait's own method wins over one it inherits from another trait, so
  * overriding `registerMediaConversions()` here is clean, whereas a model using
  * the two traits side by side is a fatal collision. The upshot is that a model
- * that holds images needs one `use` line and `implements HasMedia`, and cannot
- * end up with media but no conversions.
+ * that holds images needs one `use` line and `implements HasPublicImages`, and
+ * cannot end up with media but no conversions.
  *
  * CLAUDE.md: "Images via medialibrary with AVIF/WebP conversions
  * (400/800/1200/1600)". Those eight renditions feed the `srcset` the public
@@ -29,7 +29,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * single `thumb` is not queued, so the admin table has something to show
  * immediately.
  *
- * @phpstan-require-implements HasMedia
+ * @phpstan-require-implements HasPublicImages
  */
 trait HasImageConversions
 {

@@ -6,9 +6,11 @@ namespace Finishing\Catalog\Models;
 
 use Finishing\Catalog\Database\Factories\ServiceFactory;
 use Finishing\Catalog\Enums\PriceUnit;
+use Finishing\Catalog\Enums\ServiceCardVariant;
 use Finishing\Core\Casts\MoneyCast;
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
+use Finishing\Core\Contracts\HasPublicImages;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\ValueObjects\Money;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,7 +23,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
-use Spatie\MediaLibrary\HasMedia;
 use Spatie\Translatable\HasTranslations;
 
 /**
@@ -42,7 +43,7 @@ use Spatie\Translatable\HasTranslations;
  * @property array<int, array<string, mixed>>|null $body
  * @property Money|null $starting_price
  * @property PriceUnit|null $price_unit
- * @property string $card_variant
+ * @property ServiceCardVariant $card_variant
  * @property bool $is_featured
  * @property PublishStatus $status
  * @property int $sort
@@ -51,8 +52,10 @@ use Spatie\Translatable\HasTranslations;
  * @property-write array<string, string>|string $name
  * @property-read string $summary
  * @property-write array<string, string>|string $summary
+ * @property-read AreaService|null $pivot the area_service row, when this model
+ *   was loaded through Area::services(); null on every other query
  */
-class Service extends Model implements HasMedia
+class Service extends Model implements HasPublicImages
 {
     /** @use HasFactory<ServiceFactory> */
     use HasFactory;
@@ -90,6 +93,7 @@ class Service extends Model implements HasMedia
             'body' => 'array',
             'starting_price' => MoneyCast::class,
             'price_unit' => PriceUnit::class,
+            'card_variant' => ServiceCardVariant::class,
             'is_featured' => 'boolean',
             'status' => PublishStatus::class,
             'sort' => 'integer',

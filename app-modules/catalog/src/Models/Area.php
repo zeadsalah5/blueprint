@@ -8,6 +8,10 @@ use Finishing\Catalog\Database\Factories\AreaFactory;
 use Finishing\Catalog\Enums\AreaLevel;
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
+use Finishing\Core\Contracts\HasPublicImages;
+use Finishing\Core\Data\FaqData;
+use Finishing\Core\Data\IconItemData;
+use Finishing\Core\Support\LocalisedList;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,7 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
-use Spatie\MediaLibrary\HasMedia;
 use Spatie\Translatable\HasTranslations;
 
 /**
@@ -40,6 +43,8 @@ use Spatie\Translatable\HasTranslations;
  * @property AreaLevel $level
  * @property string|null $latitude
  * @property string|null $longitude
+ * @property array<int, array<string, string>>|null $notes
+ * @property array<int, array<string, string>>|null $faqs
  * @property bool $is_active
  * @property int $sort
  * @property-read Area|null $parent
@@ -48,8 +53,10 @@ use Spatie\Translatable\HasTranslations;
  * @property-write array<string, string>|string $name
  * @property-read string $intro
  * @property-write array<string, string>|string $intro
+ * @property-read AreaService|null $pivot the area_service row, when this model
+ *   was loaded through Service::areas(); null on every other query
  */
-class Area extends Model implements HasMedia
+class Area extends Model implements HasPublicImages
 {
     /** @use HasFactory<AreaFactory> */
     use HasFactory;
@@ -64,7 +71,7 @@ class Area extends Model implements HasMedia
 
     /** @var list<string> */
     protected $fillable = [
-        'parent_id', 'name', 'intro', 'slug', 'level',
+        'parent_id', 'name', 'intro', 'notes', 'faqs', 'slug', 'level',
         'latitude', 'longitude', 'is_active', 'sort',
     ];
 
@@ -79,6 +86,8 @@ class Area extends Model implements HasMedia
         return [
             'name' => 'array',
             'intro' => 'array',
+            'notes' => 'array',
+            'faqs' => 'array',
             'level' => AreaLevel::class,
             'is_active' => 'boolean',
             'sort' => 'integer',
@@ -197,6 +206,31 @@ class Area extends Model implements HasMedia
     public function scopeRoots(Builder $query): Builder
     {
         return $query->whereNull('parent_id');
+    }
+
+    /**
+     * The local considerations panel on the area page.
+     *
+     * One JSON column of flat per-locale items rather than a translatable
+     * list, for the reason `LocalisedList` explains. An area with nothing
+     * local to say returns an empty list and the section is not rendered.
+     *
+     * @return list<IconItemData>
+     */
+    public function localNotes(?string $locale = null): array
+    {
+        return LocalisedList::iconItems($this->notes ?? [], $locale ?? app()->getLocale());
+    }
+
+    /**
+     * The area's own questions. The seo module turns these into FAQPage
+     * JSON-LD from phase 04.
+     *
+     * @return list<FaqData>
+     */
+    public function localFaqs(?string $locale = null): array
+    {
+        return LocalisedList::faqs($this->faqs ?? [], $locale ?? app()->getLocale());
     }
 
     /**

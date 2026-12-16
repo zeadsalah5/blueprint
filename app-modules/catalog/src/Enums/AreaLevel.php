@@ -27,6 +27,18 @@ enum AreaLevel: string
         };
     }
 
+    /**
+     * The label a visitor sees, in their language.
+     *
+     * `label()` above stays Arabic: it is the admin's wording, and the admin
+     * is Arabic-only. The public site has two languages, so its wording has to
+     * come from lang/*.json like every other string on a page.
+     */
+    public function publicLabel(?string $locale = null): string
+    {
+        return (string) __('areaLevel.'.$this->value, locale: $locale);
+    }
+
     public function depth(): int
     {
         return match ($this) {
