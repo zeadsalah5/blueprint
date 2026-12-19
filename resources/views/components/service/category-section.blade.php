@@ -42,7 +42,7 @@
                 </div>
             </div>
 
-            <div class="hide-m" style="grid-column: 9 / span 4; position: sticky; top: 160px">
+            <div class="hide-m stick-col" style="grid-column: 9 / span 4; top: 160px">
                 <x-ui.figure variant="v5" :ratio="0.65" style="height: 620px; border-radius: var(--radius-2xl)" />
             </div>
         </div>

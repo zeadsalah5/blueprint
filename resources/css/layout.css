@@ -42,7 +42,14 @@
   .show-m { display: none; }
 }
 
+/* A column that pins beside its content while the grid is side by side.
+   It must stop pinning the moment `.t-stack` collapses to one column: above
+   the content rather than beside it, a pinned heading parks itself on top of
+   whatever scrolls past. */
+.stick-col { position: sticky; top: 170px; }
+
 @media (max-width: 1180px) {
+  .stick-col { position: static; top: auto; }
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .t-display { font-size: 56px; }

@@ -80,7 +80,7 @@
     @if ($page->overviewParagraphs !== [])
         <section class="sec-m anchor" id="overview">
             <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
-                <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 170px">
+                <div class="stick-col" style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
                     {{-- The eyebrow becomes the section's heading when the
                          editor wrote no title of their own, so the page never
                          jumps from h1 straight to the h3s inside. --}}
@@ -147,7 +147,7 @@
     @if ($page->stages !== [])
         <section class="sec-m anchor" id="stages">
             <div class="wrap g g12 t-stack" style="gap: 56px; align-items: start">
-                <div style="grid-column: span 5; position: sticky; top: 170px; display: flex; flex-direction: column; gap: 20px">
+                <div class="stick-col" style="grid-column: span 5; display: flex; flex-direction: column; gap: 20px">
                     <x-ui.section-heading
                         :eyebrow="__('serviceDetail.stE')"
                         :title="__('serviceDetail.stT')"
