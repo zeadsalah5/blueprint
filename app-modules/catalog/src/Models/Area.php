@@ -11,7 +11,10 @@ use Finishing\Core\Concerns\HasUlid;
 use Finishing\Core\Contracts\HasPublicImages;
 use Finishing\Core\Data\FaqData;
 use Finishing\Core\Data\IconItemData;
+use Finishing\Core\Support\Locales;
 use Finishing\Core\Support\LocalisedList;
+use Finishing\Seo\Concerns\InteractsWithSeo;
+use Finishing\Seo\Contracts\HasSeoMeta;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Translatable\HasTranslations;
@@ -47,6 +51,8 @@ use Spatie\Translatable\HasTranslations;
  * @property array<int, array<string, string>>|null $faqs
  * @property bool $is_active
  * @property int $sort
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read Area|null $parent
  * @property-read EloquentCollection<int, Area> $children
  * @property-read string $name
@@ -56,7 +62,7 @@ use Spatie\Translatable\HasTranslations;
  * @property-read AreaService|null $pivot the area_service row, when this model
  *   was loaded through Service::areas(); null on every other query
  */
-class Area extends Model implements HasPublicImages
+class Area extends Model implements HasPublicImages, HasSeoMeta
 {
     /** @use HasFactory<AreaFactory> */
     use HasFactory;
@@ -64,6 +70,7 @@ class Area extends Model implements HasPublicImages
     use HasImageConversions;
     use HasTranslations;
     use HasUlid;
+    use InteractsWithSeo;
     use LogsActivity;
     use SoftDeletes;
 
@@ -242,6 +249,72 @@ class Area extends Model implements HasPublicImages
         $name = (string) $this->getTranslation('name', $locale ?? app()->getLocale());
 
         return str_repeat('— ', $this->level->depth()).$name;
+    }
+
+    public function seoRouteName(): string
+    {
+        return 'areas.show';
+    }
+
+    public function seoRouteParameters(): string
+    {
+        return $this->slug;
+    }
+
+    /**
+     * `is_active` is the single gate the public site goes through (ADR 29),
+     * so it decides indexability too: an area the company has not switched on
+     * answers 404 and is absent from the sitemap, and the two can never
+     * disagree.
+     */
+    public function isSeoIndexable(): bool
+    {
+        return $this->is_active;
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    public function seoTranslations(): array
+    {
+        $out = [];
+
+        foreach (Locales::SUPPORTED as $locale) {
+            $name = trim((string) $this->getTranslation('name', $locale, false));
+            $out[$locale] = $name === '' ? null : $name;
+        }
+
+        return $out;
+    }
+
+    public function seoFallbackTitle(string $locale): string
+    {
+        return (string) $this->getTranslation('name', $locale);
+    }
+
+    public function seoFallbackDescription(string $locale): ?string
+    {
+        $intro = trim((string) $this->getTranslation('intro', $locale));
+
+        if ($intro === '') {
+            return null;
+        }
+
+        // The first paragraph only: a meta description is one sentence of
+        // promise, not the page.
+        $first = preg_split('/\R{2,}/', $intro) ?: [$intro];
+
+        return trim((string) $first[0]);
+    }
+
+    public function seoImageCollection(): ?string
+    {
+        return self::MEDIA_COVER;
+    }
+
+    public function seoLastModified(): ?\DateTimeInterface
+    {
+        return $this->updated_at;
     }
 
     public function getActivitylogOptions(): LogOptions

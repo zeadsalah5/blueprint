@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\PublicSite\AreaController;
 use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\LandingPageController;
 use App\Http\Controllers\PublicSite\ServiceController;
 use App\Http\Middleware\SetLocale;
 use Finishing\Core\Support\Locales;
@@ -31,6 +32,11 @@ $public = static function (): void {
 
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
     Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
+    // Service x area. Declared after the service page so a two-segment path
+    // can never shadow a one-segment one, and both slugs are the records'
+    // own — this page has none of its own to drift out of step.
+    Route::get('/services/{service}/{area}', LandingPageController::class)->name('landing.show');
 
     Route::get('/areas', [AreaController::class, 'index'])->name('areas.index');
     Route::get('/areas/{slug}', [AreaController::class, 'show'])->name('areas.show');

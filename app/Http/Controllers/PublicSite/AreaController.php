@@ -10,6 +10,9 @@ use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetAreaPage;
 use Finishing\Catalog\Actions\GetAreasIndex;
 use Finishing\Catalog\Models\Area;
+use Finishing\Seo\Actions\BuildSeoData;
+use Finishing\Seo\Data\SeoPageContext;
+use Finishing\Seo\Schema\PageSchema;
 use Illuminate\Contracts\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -22,21 +25,38 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 class AreaController extends Controller
 {
-    public function index(GetAreasIndex $action, SiteChrome $chrome): View
+    public function index(GetAreasIndex $action, SiteChrome $chrome, BuildSeoData $seo): View
     {
         $locale = app()->getLocale();
+        $index = $action->handle($locale);
+
+        $items = [];
+        foreach ($index->regions as $region) {
+            foreach ($region->areas as $area) {
+                $items[] = ['name' => $area->name, 'url' => lroute('areas.show', $area->slug)];
+            }
+        }
 
         return view('pages.areas', [
-            'title' => __('areas.hT').' — '.$this->brand($chrome),
-            'description' => __('areas.hD'),
-            'alternates' => Alternates::forRoute('areas.index'),
-            'index' => $action->handle($locale),
+            'seo' => $seo->handle(SeoPageContext::forIndex(
+                title: (string) __('areas.hT'),
+                description: (string) __('areas.hD'),
+                alternates: Alternates::forRoute('areas.index'),
+                crumbs: [
+                    ['name' => (string) __('crumbHome'), 'url' => lroute('home')],
+                    ['name' => (string) __('areas.hE'), 'url' => null],
+                ],
+                graphs: array_filter([
+                    PageSchema::itemList($items, (string) __('areas.hE')),
+                ]),
+            )),
+            'index' => $index,
             'scopeItems' => $chrome->homepage()->scopeItems($locale),
             'faqs' => $chrome->homepage()->faqs($locale),
         ]);
     }
 
-    public function show(string $slug, GetAreaPage $action, SiteChrome $chrome): View
+    public function show(string $slug, GetAreaPage $action, SiteChrome $chrome, BuildSeoData $seo): View
     {
         $locale = app()->getLocale();
 
@@ -61,26 +81,39 @@ class AreaController extends Controller
 
         $crumbs[] = ['label' => $page->area->name, 'current' => true];
 
+        $schemaCrumbs = [['name' => (string) __('crumbHome'), 'url' => lroute('home')]];
+        foreach ($crumbs as $crumb) {
+            $schemaCrumbs[] = [
+                'name' => (string) $crumb['label'],
+                'url' => $crumb['url'] ?? null,
+            ];
+        }
+
         return view('pages.area', [
-            'title' => __('areaDetail.svT', ['area' => $page->area->name]).' — '.$this->brand($chrome),
-            'description' => $page->introParagraphs[0] ?? null,
-            'alternates' => Alternates::forTranslatable(
-                'areas.show',
-                $area->slug,
-                $area->getTranslations('name'),
-            ),
+            'seo' => $seo->handle(SeoPageContext::forRecord(
+                record: $area,
+                alternates: Alternates::forTranslatable(
+                    'areas.show',
+                    $area->slug,
+                    $area->getTranslations('name'),
+                ),
+                crumbs: $schemaCrumbs,
+                graphs: array_values(array_filter([
+                    PageSchema::place(
+                        name: $page->area->name,
+                        url: lroute('areas.show', $area->slug),
+                        description: $page->introParagraphs[0] ?? null,
+                        latitude: $area->latitude,
+                        longitude: $area->longitude,
+                    ),
+                    PageSchema::faqPage($page->faqs !== [] ? $page->faqs : $chrome->homepage()->faqs($locale)),
+                ])),
+            )),
             'crumbs' => $crumbs,
             'page' => $page,
             'propertyTypes' => $homepage->propertyTypes($locale),
             'processSteps' => $homepage->processSteps($locale),
             'faqs' => $page->faqs !== [] ? $page->faqs : $homepage->faqs($locale),
         ]);
-    }
-
-    private function brand(SiteChrome $chrome): string
-    {
-        $name = trim((string) ($chrome->company()->name[app()->getLocale()] ?? ''));
-
-        return $name !== '' ? $name : (string) __('brand');
     }
 }

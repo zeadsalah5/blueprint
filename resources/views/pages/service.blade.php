@@ -6,7 +6,7 @@
     survived — so a link can never scroll to an empty anchor, and a half-written
     service reads as a short page rather than a broken one.
 --}}
-<x-layouts.public :title="$title" :description="$description" :alternates="$alternates" active="services">
+<x-layouts.public :seo="$seo" active="services">
 
     @php($service = $page->service)
 

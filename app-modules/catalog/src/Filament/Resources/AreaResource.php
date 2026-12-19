@@ -31,6 +31,7 @@ use Finishing\Catalog\Filament\Support\CatalogOptions;
 use Finishing\Catalog\Models\Area;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Support\Icons;
+use Finishing\Seo\Filament\Support\SeoFields;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use UnitEnum;
@@ -189,6 +190,8 @@ class AreaResource extends Resource
                             ->maxSize(5120)
                             ->columnSpanFull(),
                     ]),
+
+                SeoFields::section()->collapsed(),
             ]);
     }
 

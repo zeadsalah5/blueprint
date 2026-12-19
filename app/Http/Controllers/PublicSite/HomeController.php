@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
+use App\Support\Alternates;
 use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetHomeCatalog;
 use Finishing\Core\Data\StatData;
-use Finishing\Core\Support\Locales;
+use Finishing\Seo\Actions\BuildSeoData;
+use Finishing\Seo\Data\SeoPageContext;
+use Finishing\Seo\Schema\PageSchema;
 use Illuminate\Contracts\View\View;
 
 /**
@@ -18,7 +21,7 @@ use Illuminate\Contracts\View\View;
  */
 class HomeController extends Controller
 {
-    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome): View
+    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo): View
     {
         $locale = app()->getLocale();
         $homepage = $chrome->homepage();
@@ -30,14 +33,18 @@ class HomeController extends Controller
             $stats[] = new StatData($key, $value);
         }
 
-        $name = trim((string) ($company->name[$locale] ?? '')) ?: __('brand');
+        $faqs = $homepage->faqs($locale);
 
         return view('pages.home', [
-            'title' => $homepage->heroTitle($locale) === null
-                ? $name
-                : $name.' — '.$homepage->heroTitle($locale),
-            'description' => $homepage->heroText($locale),
-            'alternates' => $this->alternates(),
+            // The homepage is the one page that carries the full Organization
+            // and WebSite graphs; every other page would only repeat them.
+            'seo' => $seo->handle(SeoPageContext::forIndex(
+                title: $homepage->heroTitle($locale) ?? (string) __('brand'),
+                description: $homepage->heroText($locale),
+                alternates: Alternates::forRoute('home'),
+                graphs: array_filter([PageSchema::faqPage($faqs)]),
+                withBusiness: true,
+            )),
             'catalog' => $catalog->handle($locale),
             'stats' => $stats,
             'heroEyebrow' => $homepage->heroEyebrow($locale),
@@ -51,24 +58,7 @@ class HomeController extends Controller
             'aboutSteps' => $homepage->aboutSteps($locale),
             'strengths' => $homepage->strengths($locale),
             'processSteps' => $homepage->processSteps($locale),
-            'faqs' => $homepage->faqs($locale),
+            'faqs' => $faqs,
         ]);
-    }
-
-    /**
-     * The homepage exists in both languages by definition, so it always
-     * publishes the pair.
-     *
-     * @return array<string, string>
-     */
-    private function alternates(): array
-    {
-        $out = [];
-
-        foreach (Locales::SUPPORTED as $locale) {
-            $out[$locale] = lroute('home', [], $locale);
-        }
-
-        return $out;
     }
 }

@@ -12,7 +12,10 @@ use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
 use Finishing\Core\Contracts\HasPublicImages;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Support\Locales;
 use Finishing\Core\ValueObjects\Money;
+use Finishing\Seo\Concerns\InteractsWithSeo;
+use Finishing\Seo\Contracts\HasSeoMeta;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -48,6 +51,8 @@ use Spatie\Translatable\HasTranslations;
  * @property PublishStatus $status
  * @property int $sort
  * @property Carbon|null $published_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read string $name
  * @property-write array<string, string>|string $name
  * @property-read string $summary
@@ -55,7 +60,7 @@ use Spatie\Translatable\HasTranslations;
  * @property-read AreaService|null $pivot the area_service row, when this model
  *   was loaded through Area::services(); null on every other query
  */
-class Service extends Model implements HasPublicImages
+class Service extends Model implements HasPublicImages, HasSeoMeta
 {
     /** @use HasFactory<ServiceFactory> */
     use HasFactory;
@@ -63,6 +68,7 @@ class Service extends Model implements HasPublicImages
     use HasImageConversions;
     use HasTranslations;
     use HasUlid;
+    use InteractsWithSeo;
     use LogsActivity;
     use SoftDeletes;
 
@@ -163,6 +169,66 @@ class Service extends Model implements HasPublicImages
     public function isPublished(): bool
     {
         return $this->status->isPublic();
+    }
+
+    public function seoRouteName(): string
+    {
+        return 'services.show';
+    }
+
+    public function seoRouteParameters(): string
+    {
+        return $this->slug;
+    }
+
+    public function isSeoIndexable(): bool
+    {
+        return $this->isPublished();
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    public function seoTranslations(): array
+    {
+        return $this->seoNameTranslations();
+    }
+
+    public function seoFallbackTitle(string $locale): string
+    {
+        return (string) $this->getTranslation('name', $locale);
+    }
+
+    public function seoFallbackDescription(string $locale): ?string
+    {
+        $summary = trim((string) $this->getTranslation('summary', $locale));
+
+        return $summary === '' ? null : $summary;
+    }
+
+    public function seoImageCollection(): ?string
+    {
+        return self::MEDIA_HERO;
+    }
+
+    public function seoLastModified(): ?\DateTimeInterface
+    {
+        return $this->updated_at;
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    private function seoNameTranslations(): array
+    {
+        $out = [];
+
+        foreach (Locales::SUPPORTED as $locale) {
+            $name = trim((string) $this->getTranslation('name', $locale, false));
+            $out[$locale] = $name === '' ? null : $name;
+        }
+
+        return $out;
     }
 
     public function getActivitylogOptions(): LogOptions

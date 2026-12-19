@@ -34,6 +34,7 @@ use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\ValueObjects\Money;
+use Finishing\Seo\Filament\Support\SeoFields;
 use Illuminate\Support\Str;
 use UnitEnum;
 
@@ -184,6 +185,8 @@ class ServiceResource extends Resource
                             ->dehydrated(static fn (?Service $record): bool => ! ($record?->isPublished() ?? false))
                             ->helperText('النشر من زر «نشر» في قائمة الخدمات، حتى تُسجَّل العملية وتُحدَّث خريطة الموقع'),
                     ]),
+
+                SeoFields::section()->collapsed(),
             ]);
     }
 

@@ -1,12 +1,39 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Finishing\Seo\Providers;
 
+use Finishing\Core\Events\ContentPublished;
+use Finishing\Seo\Listeners\ClearSeoCaches;
+use Finishing\Seo\Support\SeoSources;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * The module's own views and routes.
+ *
+ * `internachi/modular` creates `routes/seo-routes.php` by convention but
+ * loads nothing itself, so the provider does it. The routes here are the
+ * global, locale-less ones — `robots.txt`, `llms.txt` and the sitemaps. The
+ * public pages stay in `routes/web.php` with the rest of the site, because
+ * they belong to the locale groups `lroute()` resolves against.
+ */
 class SeoServiceProvider extends ServiceProvider
 {
-    public function register(): void {}
+    public function register(): void
+    {
+        // One registry for the whole request: each module adds its own URLs
+        // to it from its provider, so this module builds a sitemap of the
+        // site without naming another module's models.
+        $this->app->singleton(SeoSources::class);
+    }
 
-    public function boot(): void {}
+    public function boot(): void
+    {
+        $this->loadViewsFrom(__DIR__.'/../../resources/views', 'seo');
+        $this->loadRoutesFrom(__DIR__.'/../../routes/seo-routes.php');
+
+        Event::listen(ContentPublished::class, ClearSeoCaches::class);
+    }
 }

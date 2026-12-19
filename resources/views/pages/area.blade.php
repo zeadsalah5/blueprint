@@ -6,7 +6,7 @@
     switched on, what is particular about the place, and where else the company
     works in the same governorate.
 --}}
-<x-layouts.public :title="$title" :description="$description" :alternates="$alternates" active="areas">
+<x-layouts.public :seo="$seo" active="areas">
 
     @php($area = $page->area)
 

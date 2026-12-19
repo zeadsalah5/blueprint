@@ -5,7 +5,7 @@
     gate (ADR 29), because an active area means a public page and a promise to
     show up there.
 --}}
-<x-layouts.public :title="$title" :description="$description" :alternates="$alternates" active="areas">
+<x-layouts.public :seo="$seo" active="areas">
 
     <section class="wrap" style="padding-block: 28px 72px">
         <x-ui.breadcrumb :items="[['label' => __('areas.hE'), 'current' => true]]" />

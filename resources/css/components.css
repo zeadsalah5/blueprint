@@ -378,3 +378,9 @@
   .faq summary { font-size: 17px; padding-block: calc(var(--spacing) * 5); }
   .shead { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
 }
+
+@layer components {
+  /* The pair of chips above a service × area title: which service, which place. */
+  .badge-service { background: var(--color-forest-100); color: var(--color-brand-hover); text-decoration: none; }
+  .badge-area { background: var(--color-clay-soft); color: var(--color-clay-600); text-decoration: none; }
+}

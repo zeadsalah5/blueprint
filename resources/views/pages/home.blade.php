@@ -8,7 +8,7 @@
     placeholder cards would be exactly the invented proof the brand rules
     forbid.
 --}}
-<x-layouts.public :title="$title" :description="$description" :alternates="$alternates" active="home">
+<x-layouts.public :seo="$seo" active="home">
 
     @if ($heroTitle)
         <x-home.hero

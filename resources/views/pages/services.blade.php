@@ -5,7 +5,7 @@
     "where to start", the sticky group navigation, the featured pair, then one
     band per category in the design's five rotating compositions.
 --}}
-<x-layouts.public :title="$title" :description="$description" :alternates="$alternates" active="services">
+<x-layouts.public :seo="$seo" active="services">
 
     <section class="wrap" style="padding-block: 32px 64px">
         <x-ui.breadcrumb :items="[['label' => __('services.hE'), 'current' => true]]" />

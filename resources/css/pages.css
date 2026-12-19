@@ -279,10 +279,38 @@
 
   /* ============================================================ Empty state ===== */
   .empty { border: 1px dashed var(--color-stone-400); border-radius: var(--radius-2xl); padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 4); text-align: center; }
+  /* ============================================================ Service x area */
+  .sa-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: calc(var(--spacing) * 12); margin-top: 28px; align-items: stretch; }
+  .sa-txt { grid-column: span 6; display: flex; flex-direction: column; gap: calc(var(--spacing) * 6); justify-content: center; }
+  .sa-media { grid-column: 7 / span 6; position: relative; min-height: 540px; }
+  .sa-media .ph { position: absolute; inset: 0; height: 100%; }
+  .sa-plate {
+    position: absolute; bottom: calc(var(--spacing) * 6); inset-inline-end: calc(var(--spacing) * 6);
+    background: var(--color-ink); color: var(--color-canvas);
+    border-radius: var(--radius-lg); padding: 18px 20px;
+    display: flex; flex-direction: column; gap: var(--spacing); min-width: 200px;
+  }
+  /* The one step that is particular to this area — compound permits, say. */
+  .proc-n.is-local { background: var(--color-clay-soft); border-color: var(--color-clay); color: var(--color-clay-600); }
+  .lvc {
+    text-decoration: none; padding: 28px; display: flex; flex-direction: column;
+    gap: calc(var(--spacing) * 3); border-inline-end: 1px solid var(--color-stone-100);
+    transition: background var(--duration-micro);
+  }
+  .lvc:last-child { border-inline-end: 0; }
+  .lvc:hover { background: var(--color-forest-wash); }
+  .lv-strip { border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-surface); }
+  .fact-box { background: var(--color-ink); color: var(--color-canvas); border-radius: var(--radius-2xl); padding: 28px; }
+  .fact-box > dl > div { padding: 14px 0; border-top: 1px solid rgb(from var(--color-canvas) r g b / .14); }
+  .fact-box dt { color: var(--color-on-dark-clay); }
+  .fact-box dd { margin: 4px 0 0; font-weight: 600; }
+  .scope-line { display: flex; gap: 14px; padding: 18px 20px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 }
 
 @media (max-width: 1180px) {
   .hero-txt, .hero-media { grid-column: 1 / -1; }
+  .sa-txt, .sa-media { grid-column: 1 / -1; }
+  .sa-media { min-height: 420px; }
   .hero-media { grid-template-rows: 280px 280px; }
   .hm-card { inset-inline-start: 16px; bottom: 16px; }
   .scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -301,6 +329,9 @@
 
 @media (max-width: 760px) {
   .hero { padding-block: calc(var(--spacing) * 6) 0; }
+  .sa-hero { gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  .sa-media { min-height: 300px; }
+  .lvc { border-inline-end: 0; border-bottom: 1px solid var(--color-stone-100); }
   .hero-media { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 340px 150px; gap: 10px; }
   .hm-main { grid-column: 1 / -1; grid-row: 1; }
   .hm-side { grid-column: 1; grid-row: 2; }

@@ -3,8 +3,11 @@
 
     Language and direction come from the active locale and nothing else: the
     routes are registered once per locale, so a URL serves exactly one
-    language. hreflang alternates are passed in by the page and are emitted
-    only when the record really exists in both languages.
+    language.
+
+    Everything in the <head> that search engines read comes from one `SeoData`
+    built by the seo module — title, description, canonical, robots, hreflang
+    and JSON-LD. The layout no longer decides any of it.
 --}}
 @php
     use Finishing\Core\Support\Locales;
@@ -17,25 +20,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? __('brand') }}</title>
-
-    @isset($description)
-        <meta name="description" content="{{ $description }}">
-    @endisset
-
-    @isset($robots)
-        <meta name="robots" content="{{ $robots }}">
-    @endisset
-
-    <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
-
-    {{-- Only a real pair: a page with no translation publishes no alternate. --}}
-    @foreach ($alternates ?? [] as $alternateLocale => $alternateUrl)
-        <link rel="alternate" hreflang="{{ Locales::tag($alternateLocale) }}" href="{{ $alternateUrl }}">
-    @endforeach
-    @if (($alternates ?? []) !== [])
-        <link rel="alternate" hreflang="x-default" href="{{ $alternates[Locales::DEFAULT] ?? url()->current() }}">
-    @endif
+    <x-seo.head :seo="$seo" />
 
     {{--
         400 and 700 of the locale's primary family, which is everything above
@@ -55,13 +40,13 @@
 <body>
     <a class="skip" href="#main">{{ __('skip') }}</a>
 
-    <x-site.header :active="$active ?? null" :alternates="$alternates ?? []" />
+    <x-site.header :active="$active ?? null" :alternates="$seo->alternates" />
 
     <main id="main">
         {{ $slot }}
     </main>
 
-    <x-site.footer :alternates="$alternates ?? []" />
+    <x-site.footer :alternates="$seo->alternates" />
     <x-site.contact-bar />
 </body>
 </html>
