@@ -336,6 +336,315 @@ function initMotion() {
     }
 }
 
+/* ------------------------------------------------------------ projectFilters
+ * The filter bar submits itself when a select changes. Without this the form
+ * still works — the "show results" button inside <noscript> submits it — so
+ * this only removes a click, never adds a capability.
+ */
+function initProjectFilters() {
+    const form = document.querySelector('[data-project-filters]');
+
+    if (!form) {
+        return;
+    }
+
+    form.querySelectorAll('select').forEach((select) => {
+        select.addEventListener('change', () => form.submit());
+    });
+
+    // The mobile sheet is the same form's controls in a different box, so
+    // opening it needs no second source of truth.
+    const open = form.querySelector('[data-filters-open]');
+    const sheet = document.querySelector('[data-filters-sheet]');
+
+    if (open && sheet) {
+        open.addEventListener('click', () => {
+            sheet.hidden = false;
+            open.setAttribute('aria-expanded', 'true');
+        });
+
+        sheet.querySelectorAll('[data-filters-close]').forEach((close) => {
+            close.addEventListener('click', () => {
+                sheet.hidden = true;
+                open.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+}
+
+/* ------------------------------------------------------------- galleryTabs
+ * The case study's stage tabs. Every panel is in the HTML; this only toggles
+ * `hidden`, so a visitor with no JavaScript sees all three stages stacked
+ * rather than none of them.
+ */
+function initGalleryTabs() {
+    const bar = document.querySelector('[data-gallery-tabs]');
+
+    if (!bar) {
+        return;
+    }
+
+    const tabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+
+    // Only now, with JavaScript running, is it true that the other panels
+    // are hidden — so the panels are hidden here rather than in the markup,
+    // and the per-stage headings that labelled them give way to the tabs.
+    document.querySelectorAll('[data-stage-heading]').forEach((heading) => {
+        heading.hidden = true;
+    });
+
+    tabs.forEach((tab, index) => {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+
+        if (panel) {
+            panel.hidden = index !== 0;
+        }
+    });
+
+    const select = (tab) => {
+        tabs.forEach((other) => {
+            const panel = document.getElementById(other.getAttribute('aria-controls'));
+            const isOn = other === tab;
+
+            other.setAttribute('aria-selected', String(isOn));
+            other.classList.toggle('is-on', isOn);
+
+            if (panel) {
+                panel.hidden = !isOn;
+            }
+        });
+    };
+
+    tabs.forEach((tab) => {
+        if (tab.disabled) {
+            return;
+        }
+
+        tab.addEventListener('click', () => select(tab));
+
+        // Arrow keys move between tabs, as the pattern expects.
+        tab.addEventListener('keydown', (event) => {
+            const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+
+            if (step === 0) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const usable = tabs.filter((one) => !one.disabled);
+            const next = usable[(usable.indexOf(tab) + step + usable.length) % usable.length];
+
+            next.focus();
+            select(next);
+        });
+    });
+}
+
+/* -------------------------------------------------------------- beforeAfter
+ * A range input stretched over the two images: the browser gives keyboard
+ * support, touch and drag for free, and the only thing to compute is where
+ * to clip the "before" layer.
+ */
+function initBeforeAfter() {
+    document.querySelectorAll('[data-before-after]').forEach((box) => {
+        const input = box.querySelector('[data-ba-input]');
+        const clip = box.querySelector('[data-ba-clip]');
+        const line = box.querySelector('[data-ba-line]');
+
+        if (!input || !clip || !line) {
+            return;
+        }
+
+        const isRtl = document.documentElement.dir === 'rtl';
+
+        const move = () => {
+            const value = Number(input.value);
+
+            // In RTL the "before" layer starts at the other edge, so the clip
+            // is mirrored — otherwise dragging right would reveal backwards.
+            clip.style.clipPath = isRtl
+                ? `inset(0 0 0 ${100 - value}%)`
+                : `inset(0 ${100 - value}% 0 0)`;
+
+            line.style.insetInlineStart = `${value}%`;
+        };
+
+        input.addEventListener('input', move);
+        move();
+    });
+}
+
+/* ------------------------------------------------------------------ lightbox
+ * Opens a stage's photographs full screen. Built from the gallery already in
+ * the page, so there is no second copy of the image list to keep in step.
+ */
+function initLightbox() {
+    const buttons = Array.from(document.querySelectorAll('[data-lightbox]'));
+
+    if (buttons.length === 0) {
+        return;
+    }
+
+    let box = null;
+    let current = [];
+    let index = 0;
+    let opener = null;
+
+    const render = () => {
+        const figure = current[index];
+
+        box.querySelector('[data-lbx-slot]').innerHTML = figure
+            ? figure.querySelector('.ph').outerHTML
+            : '';
+
+        box.querySelector('[data-lbx-count]').textContent = `${index + 1} / ${current.length}`;
+    };
+
+    const close = () => {
+        box.remove();
+        box = null;
+        document.body.style.overflow = '';
+
+        if (opener) {
+            opener.focus();
+        }
+    };
+
+    const step = (by) => {
+        index = (index + by + current.length) % current.length;
+        render();
+    };
+
+    const open = (button) => {
+        opener = button;
+        current = buttons.filter((one) => one.dataset.lightbox === button.dataset.lightbox);
+        index = current.indexOf(button);
+
+        box = document.createElement('div');
+        box.className = 'lbx';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = `
+            <div class="lbx-top">
+                <span class="t-small" data-lbx-count></span>
+                <button type="button" class="lbx-btn" data-lbx-close aria-label="${box.dataset.close || 'Close'}">✕</button>
+            </div>
+            <div class="lbx-main">
+                <button type="button" class="lbx-btn lbx-side" data-lbx-prev aria-label="‹">‹</button>
+                <div data-lbx-slot></div>
+                <button type="button" class="lbx-btn lbx-side" data-lbx-next aria-label="›">›</button>
+            </div>`;
+
+        document.body.appendChild(box);
+        document.body.style.overflow = 'hidden';
+        render();
+
+        box.querySelector('[data-lbx-close]').addEventListener('click', close);
+        box.querySelector('[data-lbx-prev]').addEventListener('click', () => step(-1));
+        box.querySelector('[data-lbx-next]').addEventListener('click', () => step(1));
+        box.querySelector('[data-lbx-close]').focus();
+
+        box.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') close();
+            if (event.key === 'ArrowRight') step(1);
+            if (event.key === 'ArrowLeft') step(-1);
+        });
+    };
+
+    buttons.forEach((button) => button.addEventListener('click', () => open(button)));
+}
+
+/* ----------------------------------------------------------------- articleToc
+ * Highlights the heading the reader is in, and draws the progress bar. Both
+ * are decoration over a table of contents that is already complete HTML, and
+ * both are skipped entirely under prefers-reduced-motion.
+ */
+function initArticleToc() {
+    const links = Array.from(document.querySelectorAll('[data-toc] a'));
+    const progress = document.querySelector('[data-reading-progress]');
+    const article = document.querySelector('.art');
+
+    const toggle = document.querySelector('[data-mtoc-toggle]');
+
+    if (toggle) {
+        const list = document.getElementById(toggle.getAttribute('aria-controls'));
+
+        toggle.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') === 'true';
+
+            toggle.setAttribute('aria-expanded', String(!open));
+
+            if (list) {
+                list.hidden = open;
+            }
+        });
+    }
+
+    if (links.length === 0 || reducedMotion.matches) {
+        return;
+    }
+
+    const targets = links
+        .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+        .filter(Boolean);
+
+    if (targets.length > 0 && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                links.forEach((link) => {
+                    link.classList.toggle(
+                        'is-on',
+                        decodeURIComponent(link.hash.slice(1)) === entry.target.id,
+                    );
+                });
+            });
+        }, { rootMargin: '-110px 0px -70% 0px' });
+
+        targets.forEach((target) => observer.observe(target));
+    }
+
+    if (progress && article) {
+        const update = () => {
+            const top = article.offsetTop;
+            const height = article.offsetHeight - window.innerHeight;
+            const seen = height <= 0 ? 1 : (window.scrollY - top) / height;
+
+            progress.style.width = `${Math.min(100, Math.max(0, seen * 100))}%`;
+        };
+
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
+}
+
+/* ------------------------------------------------------------------ copyLink
+ * "Copy link" on an article. The button says so itself for a moment; there is
+ * no toast, because one more floating box is one more thing to dismiss.
+ */
+function initCopyLink() {
+    document.querySelectorAll('[data-copy-link]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(button.dataset.copyLink);
+            } catch {
+                return;
+            }
+
+            const original = button.innerHTML;
+
+            button.textContent = button.dataset.copied || '';
+            window.setTimeout(() => {
+                button.innerHTML = original;
+            }, 1600);
+        });
+    });
+}
+
 initTracking();
 initHeader();
 initDropdowns();
@@ -343,4 +652,10 @@ initDrawer();
 initSubNav();
 initAreaSearch();
 initLevelPicker();
+initProjectFilters();
+initGalleryTabs();
+initBeforeAfter();
+initLightbox();
+initArticleToc();
+initCopyLink();
 initMotion();

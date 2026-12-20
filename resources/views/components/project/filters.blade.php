@@ -84,4 +84,43 @@
             </div>
         @endif
     </div>
+
+    {{-- The same four filters as a sheet. Radio inputs rather than selects,
+         because a sheet has the room and a tap beats a native picker. Hidden
+         until the script opens it: with no JavaScript the desktop bar is what
+         shows, at every width. --}}
+    <div class="bsheet" data-filters-sheet hidden role="dialog" aria-modal="true" aria-label="{{ __('projects.filters') }}">
+        <div class="bs-h">
+            <p class="t-h4">{{ __('projects.filters') }}</p>
+            <button type="button" class="cbtn" data-filters-close aria-label="{{ __('closeMenu') }}">
+                <x-ui.icon name="x" />
+            </button>
+        </div>
+
+        <div class="bs-b">
+            @foreach ($groups as $group)
+                @continue ($index->optionsFor($group['key']) === [])
+                <fieldset style="border: 0; padding: 0; margin: 0">
+                    <legend class="eyebrow" style="margin-bottom: 10px">{{ $group['label'] }}</legend>
+                    <div class="optg">
+                        <label @class(['pill', 'is-on' => $group['value'] === null])>
+                            <input type="radio" class="sr" name="{{ $group['key'] }}" value="" @checked($group['value'] === null)>
+                            {{ __('projects.any') }}
+                        </label>
+                        @foreach ($index->optionsFor($group['key']) as $value => $label)
+                            <label @class(['pill', 'is-on' => $group['value'] === $value])>
+                                <input type="radio" class="sr" name="{{ $group['key'] }}" value="{{ $value }}" @checked($group['value'] === $value)>
+                                {{ $label }}
+                            </label>
+                        @endforeach
+                    </div>
+                </fieldset>
+            @endforeach
+        </div>
+
+        <div class="bs-f">
+            <a class="btn btn-quiet" href="{{ lroute('projects.index') }}">{{ __('projects.clear') }}</a>
+            <button type="submit" class="btn btn-primary">{{ __('projects.apply') }}</button>
+        </div>
+    </div>
 </form>

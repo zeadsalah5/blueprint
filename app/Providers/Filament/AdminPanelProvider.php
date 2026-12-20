@@ -54,10 +54,13 @@ class AdminPanelProvider extends PanelProvider
             // app/ (ADR 31). A module with no Filament folder is skipped.
             ->discoverResources(in: base_path('app-modules/catalog/src/Filament/Resources'), for: 'Finishing\Catalog\Filament\Resources')
             ->discoverPages(in: base_path('app-modules/core/src/Filament/Pages'), for: 'Finishing\Core\Filament\Pages')
+            ->discoverResources(in: base_path('app-modules/content/src/Filament/Resources'), for: 'Finishing\Content\Filament\Resources')
+            ->discoverResources(in: base_path('app-modules/portfolio/src/Filament/Resources'), for: 'Finishing\Portfolio\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/seo/src/Filament/Resources'), for: 'Finishing\Seo\Filament\Resources')
             ->discoverPages(in: base_path('app-modules/seo/src/Filament/Pages'), for: 'Finishing\Seo\Filament\Pages')
             ->navigationGroups([
                 'الكتالوج',
+                'المحتوى',
                 'الخامات',
                 'تحسين محركات البحث',
                 'الإعدادات',

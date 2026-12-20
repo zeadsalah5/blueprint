@@ -95,12 +95,16 @@
             </div>
 
             @foreach (ProjectStage::cases() as $stage)
+                {{-- Not hidden in the markup: with no JavaScript the three
+                     stages stack, each under its own heading, rather than two
+                     of them being unreachable. The script hides the inactive
+                     panels once it can also reveal them again. --}}
+                <h3 class="t-h4" data-stage-heading style="margin-block: 28px 14px">{{ __($stage->labelKey()) }}</h3>
                 <div
                     class="gal"
                     role="tabpanel"
                     id="panel-{{ $stage->value }}"
                     aria-labelledby="tab-{{ $stage->value }}"
-                    @unless ($loop->first) hidden @endunless
                 >
                     @forelse ($page->stage($stage) as $photo)
                         <figure class="gfig">
