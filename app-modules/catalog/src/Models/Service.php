@@ -8,6 +8,7 @@ use Finishing\Catalog\Database\Factories\ServiceFactory;
 use Finishing\Catalog\Enums\PriceUnit;
 use Finishing\Catalog\Enums\ServiceCardVariant;
 use Finishing\Core\Casts\MoneyCast;
+use Finishing\Core\Concerns\HasFaqs;
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
 use Finishing\Core\Contracts\HasPublicImages;
@@ -65,6 +66,7 @@ class Service extends Model implements HasPublicImages, HasSeoMeta
     /** @use HasFactory<ServiceFactory> */
     use HasFactory;
 
+    use HasFaqs;
     use HasImageConversions;
     use HasTranslations;
     use HasUlid;

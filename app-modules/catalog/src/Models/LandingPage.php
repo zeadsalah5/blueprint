@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Finishing\Catalog\Models;
 
+use Finishing\Core\Concerns\HasFaqs;
 use Finishing\Core\Concerns\HasUlid;
-use Finishing\Core\Data\FaqData;
 use Finishing\Core\Data\IconItemData;
 use Finishing\Core\Data\StepData;
 use Finishing\Core\Enums\PublishStatus;
@@ -34,7 +34,7 @@ use Spatie\Translatable\HasTranslations;
  * cannot drift out of step with either, and renaming one is already covered
  * by the redirect that rename writes.
  *
- * `intro` is translatable prose; `facts`, `steps` and `faqs` are ordered
+ * `intro` is translatable prose; `facts` and `steps` are ordered
  * lists of translated items in one JSON column each (ADR 35, ADR 37).
  *
  * @property int $id
@@ -43,7 +43,6 @@ use Spatie\Translatable\HasTranslations;
  * @property int $area_id
  * @property array<int, array<string, string>>|null $facts
  * @property array<int, array<string, string>>|null $steps
- * @property array<int, array<string, string>>|null $faqs
  * @property PublishStatus $status
  * @property Carbon|null $published_at
  * @property int|null $similarity_percent
@@ -55,6 +54,7 @@ use Spatie\Translatable\HasTranslations;
  */
 class LandingPage extends Model implements HasSeoMeta
 {
+    use HasFaqs;
     use HasTranslations;
     use HasUlid;
     use InteractsWithSeo;
@@ -69,7 +69,7 @@ class LandingPage extends Model implements HasSeoMeta
 
     /** @var list<string> */
     protected $fillable = [
-        'service_id', 'area_id', 'intro', 'facts', 'steps', 'faqs',
+        'service_id', 'area_id', 'intro', 'facts', 'steps',
         'status', 'published_at', 'similarity_percent', 'checked_at',
     ];
 
@@ -85,7 +85,6 @@ class LandingPage extends Model implements HasSeoMeta
             'intro' => 'array',
             'facts' => 'array',
             'steps' => 'array',
-            'faqs' => 'array',
             'status' => PublishStatus::class,
             'published_at' => 'datetime',
             'checked_at' => 'datetime',
@@ -178,14 +177,6 @@ class LandingPage extends Model implements HasSeoMeta
     public function localSteps(?string $locale = null): array
     {
         return LocalisedList::steps($this->steps ?? [], $locale ?? app()->getLocale());
-    }
-
-    /**
-     * @return list<FaqData>
-     */
-    public function localFaqs(?string $locale = null): array
-    {
-        return LocalisedList::faqs($this->faqs ?? [], $locale ?? app()->getLocale());
     }
 
     public function seoRouteName(): string

@@ -6,10 +6,10 @@ namespace Finishing\Catalog\Models;
 
 use Finishing\Catalog\Database\Factories\AreaFactory;
 use Finishing\Catalog\Enums\AreaLevel;
+use Finishing\Core\Concerns\HasFaqs;
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
 use Finishing\Core\Contracts\HasPublicImages;
-use Finishing\Core\Data\FaqData;
 use Finishing\Core\Data\IconItemData;
 use Finishing\Core\Support\Locales;
 use Finishing\Core\Support\LocalisedList;
@@ -48,7 +48,6 @@ use Spatie\Translatable\HasTranslations;
  * @property string|null $latitude
  * @property string|null $longitude
  * @property array<int, array<string, string>>|null $notes
- * @property array<int, array<string, string>>|null $faqs
  * @property bool $is_active
  * @property int $sort
  * @property Carbon|null $created_at
@@ -67,6 +66,7 @@ class Area extends Model implements HasPublicImages, HasSeoMeta
     /** @use HasFactory<AreaFactory> */
     use HasFactory;
 
+    use HasFaqs;
     use HasImageConversions;
     use HasTranslations;
     use HasUlid;
@@ -78,7 +78,7 @@ class Area extends Model implements HasPublicImages, HasSeoMeta
 
     /** @var list<string> */
     protected $fillable = [
-        'parent_id', 'name', 'intro', 'notes', 'faqs', 'slug', 'level',
+        'parent_id', 'name', 'intro', 'notes', 'slug', 'level',
         'latitude', 'longitude', 'is_active', 'sort',
     ];
 
@@ -94,7 +94,6 @@ class Area extends Model implements HasPublicImages, HasSeoMeta
             'name' => 'array',
             'intro' => 'array',
             'notes' => 'array',
-            'faqs' => 'array',
             'level' => AreaLevel::class,
             'is_active' => 'boolean',
             'sort' => 'integer',
@@ -227,17 +226,6 @@ class Area extends Model implements HasPublicImages, HasSeoMeta
     public function localNotes(?string $locale = null): array
     {
         return LocalisedList::iconItems($this->notes ?? [], $locale ?? app()->getLocale());
-    }
-
-    /**
-     * The area's own questions. The seo module turns these into FAQPage
-     * JSON-LD from phase 04.
-     *
-     * @return list<FaqData>
-     */
-    public function localFaqs(?string $locale = null): array
-    {
-        return LocalisedList::faqs($this->faqs ?? [], $locale ?? app()->getLocale());
     }
 
     /**

@@ -38,7 +38,6 @@ final class ServiceBodyBlocks
                 self::stages(),
                 self::materials(),
                 self::levels(),
-                self::faqs(),
             ])
             ->collapsible()
             ->blockNumbers(false)
@@ -167,33 +166,6 @@ final class ServiceBodyBlocks
                     ->label('المستويات المتاحة')
                     ->options(fn (): array => CatalogOptions::labelled(FinishingLevel::class, 'key'))
                     ->columns(2),
-            ]);
-    }
-
-    /** "أسئلة شائعة" — the FAQ block the seo module turns into FAQPage JSON-LD. */
-    private static function faqs(): Block
-    {
-        return Block::make('faqs')
-            ->label('أسئلة شائعة')
-            ->icon('heroicon-o-question-mark-circle')
-            ->schema([
-                Repeater::make('items')
-                    ->label('الأسئلة')
-                    ->schema([
-                        LocaleTabs::make(fn (string $locale): array => [
-                            TextInput::make("question.{$locale}")
-                                ->label('السؤال')
-                                ->required(LocaleTabs::isRequired($locale))
-                                ->maxLength(200),
-                            RichEditor::make("answer.{$locale}")
-                                ->label('الإجابة')
-                                ->toolbarButtons(['bold', 'italic', 'bulletList', 'link'])
-                                ->required(LocaleTabs::isRequired($locale)),
-                        ], 'faq-locales'),
-                    ])
-                    ->addActionLabel('إضافة سؤال')
-                    ->reorderable()
-                    ->collapsed(),
             ]);
     }
 }

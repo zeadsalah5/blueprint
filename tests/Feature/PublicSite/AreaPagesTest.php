@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
+use Finishing\Core\Models\Faq;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -108,13 +109,17 @@ it('renders the local notes and FAQ only when the editor wrote them', function (
         'text_ar' => 'يحددها الكمبوند.',
         'text_en' => 'Set by the compound.',
     ]];
-    $maadi->faqs = [[
-        'question_ar' => 'هل تعملون هنا؟',
-        'question_en' => 'Do you work here?',
-        'answer_ar' => 'نعم.',
-        'answer_en' => 'Yes.',
-    ]];
     $maadi->save();
+
+    // Questions are shared rows now, attached to the area rather than stored
+    // on it, so the same one can also answer for a service or an article.
+    $maadi->faqs()->attach(
+        Faq::query()->create([
+            'question' => ['ar' => 'هل تعملون هنا؟', 'en' => 'Do you work here?'],
+            'answer' => ['ar' => 'نعم.', 'en' => 'Yes.'],
+        ])->id,
+        ['sort' => 0],
+    );
 
     $this->get('/areas/maadi')
         ->assertOk()

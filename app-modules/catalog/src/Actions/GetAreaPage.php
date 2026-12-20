@@ -45,7 +45,7 @@ final class GetAreaPage implements Action
             introParagraphs: $this->paragraphs((string) $area->getTranslation('intro', $locale)),
             notes: $area->localNotes($locale),
             services: $services,
-            faqs: $area->localFaqs($locale),
+            faqs: $area->faqList($locale),
             nearby: $this->nearby($area, $region, $locale),
             glance: $this->glance($area, $regionName, $activeCount, $locale),
             ancestors: $this->ancestors($area, $locale),

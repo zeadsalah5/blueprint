@@ -30,6 +30,7 @@ use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\LandingPage;
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Support\Icons;
 use Finishing\Seo\Filament\Support\SeoFields;
@@ -145,24 +146,6 @@ class LandingPageResource extends Resource
                             ->collapsed()
                             ->itemLabel(fn (array $state): ?string => $state['title_ar'] ?? null),
 
-                        Repeater::make('faqs')
-                            ->label('أسئلة شائعة عن المنطقة')
-                            ->schema([
-                                LocaleTabs::make(fn (string $locale): array => [
-                                    TextInput::make("question_{$locale}")
-                                        ->label('السؤال')
-                                        ->required(LocaleTabs::isRequired($locale))
-                                        ->maxLength(200),
-                                    Textarea::make("answer_{$locale}")
-                                        ->label('الإجابة')
-                                        ->rows(4)
-                                        ->required(LocaleTabs::isRequired($locale)),
-                                ], 'landing-faq-locales'),
-                            ])
-                            ->addActionLabel('إضافة سؤال')
-                            ->reorderable()
-                            ->collapsed()
-                            ->itemLabel(fn (array $state): ?string => $state['question_ar'] ?? null),
                     ]),
 
                 SeoFields::section()->collapsed(),
@@ -247,6 +230,16 @@ class LandingPageResource extends Resource
     /**
      * @return array<string, PageRegistration>
      */
+    /**
+     * @return list<class-string>
+     */
+    public static function getRelations(): array
+    {
+        return [
+            FaqsRelationManager::class,
+        ];
+    }
+
     public static function getPages(): array
     {
         return [

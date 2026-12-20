@@ -18,6 +18,7 @@ use Finishing\Catalog\Models\MaterialCategory;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Models\Faq;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -125,13 +126,20 @@ it('reads a service page out of its Builder blocks', function (): void {
                 ['title' => ['ar' => 'مرحلة', 'en' => 'Stage'], 'duration_days' => 4],
                 ['title' => ['ar' => 'مرحلة ثانية', 'en' => 'Second'], 'duration_days' => null],
             ]]],
-            ['type' => 'faqs', 'data' => ['items' => [
-                ['question' => ['ar' => 'س؟', 'en' => 'Q?'], 'answer' => ['ar' => '<p>ج</p>', 'en' => '<p>A</p>']],
-            ]]],
         ],
     ]);
 
-    $page = app(GetServicePage::class)->handle($service, 'ar');
+    // FAQs are no longer a Builder block: they are shared rows attached to
+    // the service, so the same question can also sit on an area or article.
+    $service->faqs()->attach(
+        Faq::query()->create([
+            'question' => ['ar' => 'س؟', 'en' => 'Q?'],
+            'answer' => ['ar' => 'ج', 'en' => 'A'],
+        ])->id,
+        ['sort' => 0],
+    );
+
+    $page = app(GetServicePage::class)->handle($service->refresh(), 'ar');
 
     expect($page->overviewHeading)->toBe('عنوان')
         ->and($page->overviewParagraphs)->toBe(['أولى', 'ثانية'])

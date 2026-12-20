@@ -17,7 +17,6 @@ use Finishing\Catalog\Models\FinishingLevel;
 use Finishing\Catalog\Models\Material;
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Actions\Action;
-use Finishing\Core\Data\FaqData;
 use Finishing\Core\Data\IconItemData;
 use Finishing\Core\Support\Icons;
 use Finishing\Core\Support\LocalisedList;
@@ -66,7 +65,7 @@ final class GetServicePage implements Action
             materialTiers: $materialRows === [] ? [] : $this->tierLabels($locale),
             materialRows: $materialRows,
             levels: $levels,
-            faqs: $this->faqs($blocks, $locale),
+            faqs: $service->faqList($locale),
             regions: $this->serviceRegions($service, $locale),
             related: $this->related($service, $locale),
             facts: $this->facts($service, $stages, $levels, $locale),
@@ -224,31 +223,6 @@ final class GetServicePage implements Action
         }
 
         return $out;
-    }
-
-    /**
-     * @param  list<array<string, mixed>>  $blocks
-     * @return list<FaqData>
-     */
-    private function faqs(array $blocks, string $locale): array
-    {
-        $rows = [];
-
-        foreach ($this->items($this->firstBlock($blocks, 'faqs')) as $item) {
-            $question = is_array($item['question'] ?? null) ? LocalisedList::translated($item['question'], $locale) : null;
-            $answer = is_array($item['answer'] ?? null) ? LocalisedList::translated($item['answer'], $locale) : null;
-
-            if ($question === null || $answer === null) {
-                continue;
-            }
-
-            $rows[] = new FaqData(
-                question: $question,
-                answer: trim(html_entity_decode(strip_tags($answer), ENT_QUOTES | ENT_HTML5, 'UTF-8')),
-            );
-        }
-
-        return $rows;
     }
 
     /**

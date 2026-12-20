@@ -61,7 +61,8 @@ class LandingPageController extends Controller
         $landing->setRelation('area', $areaModel);
 
         $page = $servicePage->handle($serviceModel, $locale);
-        $faqs = $landing->localFaqs($locale) !== [] ? $landing->localFaqs($locale) : $page->faqs;
+        $localFaqs = $landing->faqList($locale);
+        $faqs = $localFaqs !== [] ? $localFaqs : $page->faqs;
 
         $crumbs = [
             ['label' => __('services.hE'), 'url' => lroute('services.index')],

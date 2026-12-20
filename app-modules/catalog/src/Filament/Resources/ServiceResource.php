@@ -32,6 +32,7 @@ use Finishing\Catalog\Filament\Support\ServiceBodyBlocks;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\ValueObjects\Money;
 use Finishing\Seo\Filament\Support\SeoFields;
@@ -259,6 +260,7 @@ class ServiceResource extends Resource
     {
         return [
             RelationManagers\AreasRelationManager::class,
+            FaqsRelationManager::class,
         ];
     }
 

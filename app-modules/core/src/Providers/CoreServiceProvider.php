@@ -5,18 +5,35 @@ declare(strict_types=1);
 namespace Finishing\Core\Providers;
 
 use Finishing\Core\Contracts\LocalProjectCount;
+use Finishing\Core\Contracts\SearchEngine;
+use Finishing\Core\Search\DatabaseSearch;
+use Finishing\Core\Search\Engines\SearchDocumentEngine;
 use Finishing\Core\Support\NoLocalProjects;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Scout\EngineManager;
 
 class CoreServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // The projects live in `portfolio`, which arrives in phase 05. Until
-        // it binds a real counter this one answers 0, which is what keeps
-        // every service x area landing page a draft (see HasLocalProject).
+        // The projects live in `portfolio`, which binds the real counter in
+        // its own provider. This one answers 0, so a host without that module
+        // keeps every service x area landing page a draft rather than
+        // silently passing the check (see HasLocalProject).
         $this->app->bind(LocalProjectCount::class, NoLocalProjects::class);
+
+        // The read side of the search page. ADR 24: behind a contract, so a
+        // move to Meilisearch on a VPS is a driver and a config line.
+        $this->app->singleton(SearchEngine::class, DatabaseSearch::class);
     }
 
-    public function boot(): void {}
+    public function boot(): void
+    {
+        // Scout's own database engine would match a translatable JSON column
+        // across both languages; this one keeps a plain row per locale.
+        resolve(EngineManager::class)->extend(
+            'search_documents',
+            static fn (): SearchDocumentEngine => new SearchDocumentEngine,
+        );
+    }
 }

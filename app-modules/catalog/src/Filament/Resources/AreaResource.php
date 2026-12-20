@@ -29,6 +29,7 @@ use Finishing\Catalog\Actions\PublishArea;
 use Finishing\Catalog\Enums\AreaLevel;
 use Finishing\Catalog\Filament\Support\CatalogOptions;
 use Finishing\Catalog\Models\Area;
+use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Support\Icons;
 use Finishing\Seo\Filament\Support\SeoFields;
@@ -145,24 +146,6 @@ class AreaResource extends Resource
                             ->itemLabel(fn (array $state): ?string => $state['title_ar'] ?? null)
                             ->helperText('اشتراطات الكمبوند، مواعيد الدخول، أي شيء يخص هذه المنطقة تحديدًا.'),
 
-                        Repeater::make('faqs')
-                            ->label('أسئلة شائعة عن المنطقة')
-                            ->schema([
-                                LocaleTabs::make(fn (string $locale): array => [
-                                    TextInput::make("question_{$locale}")
-                                        ->label('السؤال')
-                                        ->required(LocaleTabs::isRequired($locale))
-                                        ->maxLength(200),
-                                    Textarea::make("answer_{$locale}")
-                                        ->label('الإجابة')
-                                        ->rows(4)
-                                        ->required(LocaleTabs::isRequired($locale)),
-                                ], 'area-faq-locales'),
-                            ])
-                            ->addActionLabel('إضافة سؤال')
-                            ->reorderable()
-                            ->collapsed()
-                            ->itemLabel(fn (array $state): ?string => $state['question_ar'] ?? null),
                     ]),
 
                 Section::make('الموقع والصورة')
@@ -286,6 +269,16 @@ class AreaResource extends Resource
     /**
      * @return array<string, PageRegistration>
      */
+    /**
+     * @return list<class-string>
+     */
+    public static function getRelations(): array
+    {
+        return [
+            FaqsRelationManager::class,
+        ];
+    }
+
     public static function getPages(): array
     {
         return [
