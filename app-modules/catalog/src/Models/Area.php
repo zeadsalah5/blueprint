@@ -10,7 +10,9 @@ use Finishing\Core\Concerns\HasFaqs;
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
 use Finishing\Core\Contracts\HasPublicImages;
+use Finishing\Core\Contracts\SearchableRecord;
 use Finishing\Core\Data\IconItemData;
+use Finishing\Core\Search\SearchType;
 use Finishing\Core\Support\Locales;
 use Finishing\Core\Support\LocalisedList;
 use Finishing\Seo\Concerns\InteractsWithSeo;
@@ -24,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Laravel\Scout\Searchable;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Translatable\HasTranslations;
@@ -61,7 +64,7 @@ use Spatie\Translatable\HasTranslations;
  * @property-read AreaService|null $pivot the area_service row, when this model
  *   was loaded through Service::areas(); null on every other query
  */
-class Area extends Model implements HasPublicImages, HasSeoMeta
+class Area extends Model implements HasPublicImages, HasSeoMeta, SearchableRecord
 {
     /** @use HasFactory<AreaFactory> */
     use HasFactory;
@@ -72,6 +75,7 @@ class Area extends Model implements HasPublicImages, HasSeoMeta
     use HasUlid;
     use InteractsWithSeo;
     use LogsActivity;
+    use Searchable;
     use SoftDeletes;
 
     public const string MEDIA_COVER = 'cover';
@@ -311,5 +315,33 @@ class Area extends Model implements HasPublicImages, HasSeoMeta
             ->logOnly(['name', 'slug', 'parent_id', 'level', 'is_active', 'sort'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
+    }
+
+    public function searchType(): SearchType
+    {
+        return SearchType::Area;
+    }
+
+    public function searchBody(string $locale): string
+    {
+        $parts = [
+            (string) $this->getTranslation('intro', $locale, false),
+            (string) $this->parent?->getTranslation('name', $locale, false),
+        ];
+
+        foreach ($this->faqList($locale) as $faq) {
+            $parts[] = $faq->question;
+            $parts[] = $faq->answer;
+        }
+
+        return trim(preg_replace('/\s+/u', ' ', implode(' ', array_filter($parts))) ?? '');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [];
     }
 }

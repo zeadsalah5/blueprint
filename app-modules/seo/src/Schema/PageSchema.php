@@ -147,6 +147,208 @@ final class PageSchema
     }
 
     /**
+     * A case study: `CreativeWork` with its gallery, per blueprint section 5.
+     *
+     * No `aggregateRating` and no invented `datePublished`. A rating here
+     * would be the company rating its own work, which is exactly the fake
+     * review the brand rules forbid; a client's own words go through
+     * `review()` below, and only with their recorded consent.
+     *
+     * @param  list<array{url: string, caption: string|null}>  $images
+     * @return array<string, mixed>
+     */
+    public static function creativeWork(
+        string $name,
+        string $url,
+        ?string $description = null,
+        ?string $areaName = null,
+        array $images = [],
+        ?\DateTimeInterface $published = null,
+    ): array {
+        $work = Schema::creativeWork()->name($name)->url($url);
+
+        if ($description !== null && $description !== '') {
+            $work->description($description);
+        }
+
+        if ($areaName !== null && $areaName !== '') {
+            $work->contentLocation(Schema::place()->name($areaName));
+        }
+
+        if ($published instanceof \DateTimeInterface) {
+            $work->datePublished($published);
+        }
+
+        if ($images !== []) {
+            $work->image(array_map(
+                static function (array $image) {
+                    $object = Schema::imageObject()->contentUrl($image['url'])->url($image['url']);
+
+                    if (($image['caption'] ?? null) !== null && $image['caption'] !== '') {
+                        $object->caption($image['caption']);
+                    }
+
+                    return $object;
+                },
+                $images,
+            ));
+        }
+
+        return $work->toArray();
+    }
+
+    /**
+     * The gallery as its own graph, so the stage photos are addressable
+     * rather than only an array inside the case study.
+     *
+     * @param  list<array{url: string, caption: string|null}>  $images
+     * @return array<string, mixed>
+     */
+    public static function imageGallery(string $name, string $url, array $images): array
+    {
+        if ($images === []) {
+            return [];
+        }
+
+        $objects = [];
+
+        foreach ($images as $image) {
+            $object = Schema::imageObject()->contentUrl($image['url'])->url($image['url']);
+
+            if (($image['caption'] ?? null) !== null && $image['caption'] !== '') {
+                $object->caption($image['caption']);
+            }
+
+            $objects[] = $object;
+        }
+
+        return Schema::imageGallery()
+            ->name($name)
+            ->url($url)
+            ->image($objects)
+            ->toArray();
+    }
+
+    /**
+     * An article. `Person` is nested rather than emitted separately, because
+     * the author only means anything as this article's author — and an
+     * article with no named author emits none at all rather than the
+     * company's name wearing a person's label.
+     *
+     * @return array<string, mixed>
+     */
+    public static function blogPosting(
+        string $headline,
+        string $url,
+        ?string $description = null,
+        ?\DateTimeInterface $published = null,
+        ?\DateTimeInterface $modified = null,
+        ?string $authorName = null,
+        ?string $authorUrl = null,
+        ?string $publisherName = null,
+        ?string $image = null,
+    ): array {
+        $post = Schema::blogPosting()
+            ->headline($headline)
+            ->url($url)
+            ->mainEntityOfPage($url);
+
+        if ($description !== null && $description !== '') {
+            $post->description($description);
+        }
+
+        if ($published instanceof \DateTimeInterface) {
+            $post->datePublished($published);
+        }
+
+        if ($modified instanceof \DateTimeInterface) {
+            $post->dateModified($modified);
+        }
+
+        if ($authorName !== null && $authorName !== '') {
+            $person = Schema::person()->name($authorName);
+
+            if ($authorUrl !== null && $authorUrl !== '') {
+                $person->url($authorUrl);
+            }
+
+            $post->author($person);
+        }
+
+        if ($publisherName !== null && $publisherName !== '') {
+            $post->publisher(Schema::organization()->name($publisherName));
+        }
+
+        if ($image !== null && $image !== '') {
+            $post->image($image);
+        }
+
+        return $post->toArray();
+    }
+
+    /**
+     * A client's own words about one project.
+     *
+     * Only ever called with a testimonial the model says is publishable:
+     * approved, consented and attached to real work. The rating is omitted
+     * when the client did not give one, rather than defaulted to five.
+     *
+     * @return array<string, mixed>
+     */
+    public static function review(
+        string $body,
+        string $authorName,
+        string $itemName,
+        ?int $rating = null,
+    ): array {
+        $review = Schema::review()
+            ->reviewBody($body)
+            ->author(Schema::person()->name($authorName))
+            ->itemReviewed(Schema::creativeWork()->name($itemName));
+
+        if ($rating !== null) {
+            $review->reviewRating(
+                Schema::rating()->ratingValue($rating)->bestRating(5)->worstRating(1),
+            );
+        }
+
+        return $review->toArray();
+    }
+
+    /**
+     * A listing page that is a collection of records rather than one record:
+     * the blog, a category, the projects index.
+     *
+     * @return array<string, mixed>
+     */
+    public static function collectionPage(string $name, string $url, ?string $description = null): array
+    {
+        $page = Schema::collectionPage()->name($name)->url($url);
+
+        if ($description !== null && $description !== '') {
+            $page->description($description);
+        }
+
+        return $page->toArray();
+    }
+
+    /**
+     * The blog itself, on `/blog`.
+     *
+     * @return array<string, mixed>
+     */
+    public static function blog(string $name, string $url, ?string $description = null): array
+    {
+        $blog = Schema::blog()->name($name)->url($url);
+
+        if ($description !== null && $description !== '') {
+            $blog->description($description);
+        }
+
+        return $blog->toArray();
+    }
+
+    /**
      * The services index and the areas index: a list of links, in order.
      *
      * @param  list<array{name: string, url: string}>  $items

@@ -12,7 +12,9 @@ use Finishing\Core\Concerns\HasFaqs;
 use Finishing\Core\Concerns\HasImageConversions;
 use Finishing\Core\Concerns\HasUlid;
 use Finishing\Core\Contracts\HasPublicImages;
+use Finishing\Core\Contracts\SearchableRecord;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Search\SearchType;
 use Finishing\Core\Support\Locales;
 use Finishing\Core\ValueObjects\Money;
 use Finishing\Seo\Concerns\InteractsWithSeo;
@@ -25,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Laravel\Scout\Searchable;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Translatable\HasTranslations;
@@ -61,7 +64,7 @@ use Spatie\Translatable\HasTranslations;
  * @property-read AreaService|null $pivot the area_service row, when this model
  *   was loaded through Area::services(); null on every other query
  */
-class Service extends Model implements HasPublicImages, HasSeoMeta
+class Service extends Model implements HasPublicImages, HasSeoMeta, SearchableRecord
 {
     /** @use HasFactory<ServiceFactory> */
     use HasFactory;
@@ -72,6 +75,7 @@ class Service extends Model implements HasPublicImages, HasSeoMeta
     use HasUlid;
     use InteractsWithSeo;
     use LogsActivity;
+    use Searchable;
     use SoftDeletes;
 
     /** Hero image at the top of the service page. */
@@ -242,5 +246,33 @@ class Service extends Model implements HasPublicImages, HasSeoMeta
             ])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
+    }
+
+    public function searchType(): SearchType
+    {
+        return SearchType::Service;
+    }
+
+    public function searchBody(string $locale): string
+    {
+        $parts = [
+            (string) $this->getTranslation('summary', $locale, false),
+            (string) $this->category?->getTranslation('name', $locale, false),
+        ];
+
+        foreach ($this->faqList($locale) as $faq) {
+            $parts[] = $faq->question;
+            $parts[] = $faq->answer;
+        }
+
+        return trim(preg_replace('/\s+/u', ' ', implode(' ', array_filter($parts))) ?? '');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [];
     }
 }

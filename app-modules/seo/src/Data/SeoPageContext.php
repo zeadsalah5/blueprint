@@ -71,6 +71,8 @@ final class SeoPageContext
         array $crumbs = [],
         array $graphs = [],
         bool $withBusiness = false,
+        bool $indexable = true,
+        ?string $canonical = null,
     ): self {
         return new self(
             title: $title,
@@ -78,6 +80,8 @@ final class SeoPageContext
             alternates: $alternates,
             crumbs: $crumbs,
             graphs: $graphs,
+            canonical: $canonical,
+            indexable: $indexable,
             withBusiness: $withBusiness,
         );
     }

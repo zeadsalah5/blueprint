@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\PublicSite\AreaController;
+use App\Http\Controllers\PublicSite\BlogController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\LandingPageController;
+use App\Http\Controllers\PublicSite\ProjectController;
+use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
 use App\Http\Middleware\SetLocale;
 use Finishing\Core\Support\Locales;
@@ -40,6 +43,18 @@ $public = static function (): void {
 
     Route::get('/areas', [AreaController::class, 'index'])->name('areas.index');
     Route::get('/areas/{slug}', [AreaController::class, 'show'])->name('areas.show');
+
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+
+    Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+
+    // Before the article route, so /blog/category/guides is a category and
+    // never an article whose slug happens to start with "category".
+    Route::get('/blog/category/{slug}', [BlogController::class, 'category'])->name('blog.category');
+    Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
+    Route::get('/search', SearchController::class)->name('search');
 };
 
 foreach (Locales::SUPPORTED as $locale) {

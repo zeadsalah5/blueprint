@@ -12,6 +12,8 @@ use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Support\Shingles;
 use Finishing\Core\Contracts\LocalProjectCount;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Support\NoLocalProjects;
+use Finishing\Portfolio\Models\ShowcaseProject;
 use Finishing\Seo\Models\InternalLink;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -19,7 +21,14 @@ use function Pest\Laravel\get;
 
 uses(RefreshDatabase::class);
 
-/** A counter standing in for the portfolio module that arrives in phase 05. */
+/**
+ * A counter standing in for real documented work.
+ *
+ * The portfolio module binds the real one, so these tests override it to say
+ * "there are N projects here" without creating N case studies. The
+ * module-missing case has its own test below, which rebinds core's null
+ * implementation.
+ */
 function projectsAvailable(int $count): void
 {
     app()->bind(LocalProjectCount::class, fn (): LocalProjectCount => new class($count) implements LocalProjectCount
@@ -96,7 +105,32 @@ it('refuses to publish while the projects module does not exist', function (): v
     expect($page->refresh()->status)->toBe(PublishStatus::Draft);
 });
 
+it('counts real documented projects now that the portfolio module exists', function (): void {
+    $page = landing(localProse('كلمة'));
+
+    // Nothing documented in Maadi yet: the check fails, and it is a real
+    // failure rather than a missing module.
+    $project = collect(app(AssessLandingPage::class)->handle($page))->firstWhere('key', 'local_project');
+
+    expect($project?->passed)->toBeFalse()
+        ->and($project?->unavailable)->toBeFalse();
+
+    ShowcaseProject::factory()->published()->create([
+        'area_id' => $page->area_id,
+        'service_id' => $page->service_id,
+    ]);
+
+    $project = collect(app(AssessLandingPage::class)->handle($page))->firstWhere('key', 'local_project');
+
+    expect($project?->passed)->toBeTrue();
+});
+
 it('says the projects module is missing rather than calling the page thin', function (): void {
+    // What a deployment without the portfolio module sees. The distinction
+    // matters in the admin: "write more" is wrong advice when the problem is
+    // that there is nowhere to record the work.
+    app()->bind(LocalProjectCount::class, NoLocalProjects::class);
+
     $results = app(AssessLandingPage::class)->handle(landing(localProse('كلمة')));
 
     $project = collect($results)->firstWhere('key', 'local_project');
