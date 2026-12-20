@@ -21,7 +21,7 @@ enum CalloutKind: string
             self::Info => 'info',
             self::Tip => 'zap',
             self::Warning => 'alert',
-            self::Note => 'note',
+            self::Note => 'pen',
         };
     }
 

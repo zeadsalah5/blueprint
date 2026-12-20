@@ -61,7 +61,7 @@ final class GetProjectsIndex
         $page = $query->paginate(self::PER_PAGE, ['*'], 'page', $filters->page)->withQueryString();
 
         return new ProjectsIndexData(
-            projects: $page->through(static fn (ShowcaseProject $project): ProjectCardData => ProjectCardData::from($project, $locale)),
+            projects: $page->through(static fn (ShowcaseProject $project): ProjectCardData => ProjectCardData::forProject($project, $locale)),
             featured: $this->featured($filters, $locale),
             options: $this->options($locale),
             total: $page->total(),
@@ -85,7 +85,7 @@ final class GetProjectsIndex
             ->latest('published_at')
             ->first();
 
-        return $project === null ? null : ProjectCardData::from($project, $locale);
+        return $project === null ? null : ProjectCardData::forProject($project, $locale);
     }
 
     /**

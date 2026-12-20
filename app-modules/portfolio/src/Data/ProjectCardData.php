@@ -31,7 +31,12 @@ class ProjectCardData extends Data
         public string $placeholder,
     ) {}
 
-    public static function from(ShowcaseProject $project, string $locale): self
+    /**
+     * Not `from()`: spatie/laravel-data reserves that as a variadic factory
+     * on every Data class, and overriding it with a typed signature is a
+     * fatal error (same reason ImageData has `missing()`, ADR 34).
+     */
+    public static function forProject(ShowcaseProject $project, string $locale): self
     {
         return new self(
             title: (string) $project->getTranslation('title', $locale),

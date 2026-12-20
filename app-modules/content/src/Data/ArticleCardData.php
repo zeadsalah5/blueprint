@@ -28,7 +28,11 @@ class ArticleCardData extends Data
         public string $placeholder,
     ) {}
 
-    public static function from(Post $post, string $locale): self
+    /**
+     * Not `from()`: spatie/laravel-data reserves that name (see
+     * ProjectCardData).
+     */
+    public static function forPost(Post $post, string $locale): self
     {
         $excerpt = trim((string) $post->getTranslation('excerpt', $locale, false));
 

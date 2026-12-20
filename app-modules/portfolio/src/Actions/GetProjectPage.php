@@ -198,15 +198,27 @@ final class GetProjectPage
         }
 
         return $found
-            ->map(static fn (ShowcaseProject $one): ProjectCardData => ProjectCardData::from($one, $locale))
+            ->map(static fn (ShowcaseProject $one): ProjectCardData => ProjectCardData::forProject($one, $locale))
             ->values()
             ->all();
     }
 
+    /**
+     * One translated field, or null.
+     *
+     * `getTranslation(..., useFallback: false)` answers null when the editor
+     * left that language blank — which is the whole point of asking without a
+     * fallback, so the caller can drop the section rather than print the
+     * other language's text.
+     */
     private function text(object $model, string $key, string $locale): ?string
     {
-        /** @var string $value */
         $value = $model->getTranslation($key, $locale, false);
+
+        if (! is_string($value)) {
+            return null;
+        }
+
         $value = trim($value);
 
         return $value === '' ? null : $value;

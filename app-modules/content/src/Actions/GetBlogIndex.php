@@ -49,7 +49,7 @@ final class GetBlogIndex
         $posts = $query->paginate(self::PER_PAGE, ['*'], 'page', $page)->withQueryString();
 
         return new BlogIndexData(
-            posts: $posts->through(static fn (Post $post): ArticleCardData => ArticleCardData::from($post, $locale)),
+            posts: $posts->through(static fn (Post $post): ArticleCardData => ArticleCardData::forPost($post, $locale)),
             featured: $this->featured($locale, $category, $search),
             categories: $this->categories($locale),
             popular: $this->popular($locale, $category),
@@ -69,7 +69,7 @@ final class GetBlogIndex
             ->latest('published_at')
             ->first();
 
-        return $post === null ? null : ArticleCardData::from($post, $locale);
+        return $post === null ? null : ArticleCardData::forPost($post, $locale);
     }
 
     /**
@@ -134,7 +134,7 @@ final class GetBlogIndex
         }
 
         return $query->get()
-            ->map(static fn (Post $post): ArticleCardData => ArticleCardData::from($post, $locale))
+            ->map(static fn (Post $post): ArticleCardData => ArticleCardData::forPost($post, $locale))
             ->values()
             ->all();
     }
