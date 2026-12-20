@@ -10,6 +10,7 @@ use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetAreaPage;
 use Finishing\Catalog\Actions\GetAreasIndex;
 use Finishing\Catalog\Models\Area;
+use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
 use Finishing\Seo\Schema\PageSchema;
@@ -56,7 +57,7 @@ class AreaController extends Controller
         ]);
     }
 
-    public function show(string $slug, GetAreaPage $action, SiteChrome $chrome, BuildSeoData $seo): View
+    public function show(string $slug, GetAreaPage $action, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work): View
     {
         $locale = app()->getLocale();
 
@@ -113,6 +114,9 @@ class AreaController extends Controller
             'page' => $page,
             'propertyTypes' => $homepage->propertyTypes($locale),
             'processSteps' => $homepage->processSteps($locale),
+            // Work documented in this area, including its districts: a
+            // city page is not empty because the job was filed one level down.
+            'projects' => $work->inArea($area->id, $locale),
             'faqs' => $page->faqs !== [] ? $page->faqs : $homepage->faqs($locale),
         ]);
     }

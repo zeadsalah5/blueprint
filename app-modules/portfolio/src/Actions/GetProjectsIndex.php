@@ -12,7 +12,7 @@ use Finishing\Portfolio\Data\ProjectFilters;
 use Finishing\Portfolio\Data\ProjectsIndexData;
 use Finishing\Portfolio\Enums\PropertyType;
 use Finishing\Portfolio\Models\ShowcaseProject;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Reads the projects listing, filtered.

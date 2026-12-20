@@ -2,11 +2,12 @@
     The homepage.
 
     Section order, spacing and copy follow docs/design/pages-desktop-ar/Home.html.
-    Two of the board's twelve sections are absent: featured projects and
-    testimonials, whose models arrive in phase 05. That is the "empty optional
-    sections are not rendered" rule, not a gap — a heading over three
-    placeholder cards would be exactly the invented proof the brand rules
-    forbid.
+    All twelve sections are here from phase 05, but the two that show real
+    work — the projects band and the testimonials — still render nothing
+    until there is something real in them. That is the "empty optional
+    sections are not rendered" rule and the brand rule at once: a heading
+    over three placeholder cards would be exactly the invented proof
+    CLAUDE.md forbids.
 --}}
 <x-layouts.public :seo="$seo" active="home">
 
@@ -49,6 +50,28 @@
         :quote="$aboutQuote"
         :steps="$aboutSteps"
     />
+
+    @if ($projects !== [])
+        <section class="sec" id="projects">
+            <div class="wrap">
+                <div class="between" style="margin-bottom: 48px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.projEyebrow')"
+                        :title="__('home.projTitle')"
+                    />
+                    <a class="btn btn-secondary" href="{{ lroute('projects.index') }}">
+                        {{ __('viewAll') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+                    </a>
+                </div>
+
+                <div class="pg-grid">
+                    @foreach ($projects as $project)
+                        <x-project.card :project="$project" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     @if ($strengths !== [])
         <section class="sec bg-dark" id="why">
@@ -146,6 +169,23 @@
                         <span class="t-bold">{{ __('home.areaAsk') }}</span>
                         <x-site.contact-buttons variant="quiet" size="sm" />
                     </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($testimonials !== [])
+        <section class="sec bg-white" id="testimonials">
+            <div class="wrap">
+                <x-ui.section-heading
+                    :eyebrow="__('home.testEyebrow')"
+                    :title="__('home.testTitle')"
+                />
+
+                <div class="g g3" style="gap: 24px; margin-top: 48px">
+                    @foreach ($testimonials as $quote)
+                        <x-testimonial.card :quote="$quote" />
+                    @endforeach
                 </div>
             </div>
         </section>

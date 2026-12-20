@@ -86,7 +86,7 @@ class ProjectController extends Controller
 
         $crumbs = [
             ['label' => __('projects.hE'), 'url' => lroute('projects.index')],
-            ['label' => $page->categoryName, 'url' => lroute('services.show', $project->service->slug)],
+            ['label' => $page->categoryName, 'url' => $page->categoryUrl],
             ['label' => $page->title, 'current' => true],
         ];
 

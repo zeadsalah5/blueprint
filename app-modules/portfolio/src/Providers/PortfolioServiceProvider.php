@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Finishing\Portfolio\Providers;
 
 use Finishing\Core\Contracts\LocalProjectCount;
+use Finishing\Portfolio\Seo\ProjectLinkSource;
 use Finishing\Portfolio\Seo\ProjectSource;
 use Finishing\Portfolio\Support\DocumentedProjects;
+use Finishing\Seo\Support\LinkSources;
 use Finishing\Seo\Support\SeoSources;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,5 +26,7 @@ class PortfolioServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->make(SeoSources::class)->register(new ProjectSource);
+
+        $this->app->make(LinkSources::class)->register(new ProjectLinkSource);
     }
 }

@@ -191,6 +191,28 @@
         </section>
     @endif
 
+    @if ($projects !== [])
+        <section class="sec-m bg-white" id="projects">
+            <div class="wrap">
+                <div class="between" style="margin-bottom: 40px">
+                    <x-ui.section-heading
+                        :eyebrow="__('home.projEyebrow')"
+                        :title="__('home.projTitle')"
+                    />
+                    <a class="btn btn-secondary" href="{{ lroute('projects.index') }}">
+                        {{ __('viewAll') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+                    </a>
+                </div>
+
+                <div class="pg-grid">
+                    @foreach ($projects as $project)
+                        <x-project.card :project="$project" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <section class="sec-m bg-sand" id="quote">
         <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
             <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px">

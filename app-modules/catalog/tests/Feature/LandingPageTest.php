@@ -3,17 +3,18 @@
 declare(strict_types=1);
 
 use Finishing\Catalog\Actions\AssessLandingPage;
-use Finishing\Catalog\Actions\GenerateInternalLinks;
 use Finishing\Catalog\Actions\PublishLandingPage;
 use Finishing\Catalog\Exceptions\LandingPageNotReady;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\LandingPage;
 use Finishing\Catalog\Models\Service;
+use Finishing\Catalog\Seo\CatalogLinkSource;
 use Finishing\Catalog\Support\Shingles;
 use Finishing\Core\Contracts\LocalProjectCount;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Support\NoLocalProjects;
 use Finishing\Portfolio\Models\ShowcaseProject;
+use Finishing\Seo\Actions\RebuildInternalLinks;
 use Finishing\Seo\Models\InternalLink;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -249,11 +250,11 @@ it('links a service to its areas and to its landing pages', function (): void {
 
     app(PublishLandingPage::class)->handle($page);
 
-    app(GenerateInternalLinks::class)->handle();
+    app(RebuildInternalLinks::class)->handle();
 
-    expect(InternalLink::query()->where('context', GenerateInternalLinks::SERVICE_TO_AREA)->count())->toBe(1)
-        ->and(InternalLink::query()->where('context', GenerateInternalLinks::AREA_TO_SERVICE)->count())->toBe(1)
-        ->and(InternalLink::query()->where('context', GenerateInternalLinks::SERVICE_TO_LANDING)->count())->toBe(1);
+    expect(InternalLink::query()->where('context', CatalogLinkSource::SERVICE_TO_AREA)->count())->toBe(1)
+        ->and(InternalLink::query()->where('context', CatalogLinkSource::AREA_TO_SERVICE)->count())->toBe(1)
+        ->and(InternalLink::query()->where('context', CatalogLinkSource::SERVICE_TO_LANDING)->count())->toBe(1);
 });
 
 it('replaces generated links but keeps a hand-written one', function (): void {
@@ -268,7 +269,7 @@ it('replaces generated links but keeps a hand-written one', function (): void {
         'is_generated' => false,
     ]);
 
-    app(GenerateInternalLinks::class)->handle();
+    app(RebuildInternalLinks::class)->handle();
 
     expect(InternalLink::query()->where('is_generated', false)->count())->toBe(1);
 });

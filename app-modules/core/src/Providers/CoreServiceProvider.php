@@ -33,7 +33,7 @@ class CoreServiceProvider extends ServiceProvider
         // across both languages; this one keeps a plain row per locale.
         resolve(EngineManager::class)->extend(
             'search_documents',
-            static fn (): SearchDocumentEngine => new SearchDocumentEngine,
+            fn (): SearchDocumentEngine => new SearchDocumentEngine,
         );
     }
 }

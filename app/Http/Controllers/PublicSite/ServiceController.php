@@ -9,6 +9,7 @@ use App\Support\Alternates;
 use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetServicePage;
 use Finishing\Catalog\Models\Service;
+use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
 use Finishing\Seo\Schema\PageSchema;
@@ -58,7 +59,7 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function show(string $slug, GetServicePage $action, SiteChrome $chrome, BuildSeoData $seo): View
+    public function show(string $slug, GetServicePage $action, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work): View
     {
         $locale = app()->getLocale();
 
@@ -118,6 +119,10 @@ class ServiceController extends Controller
             ],
             'page' => $page,
             'propertyTypes' => $chrome->homepage()->propertyTypes($locale),
+            // Work this service has actually done, wherever it was done.
+            // Empty until a case study is published, and the band is simply
+            // absent until then.
+            'projects' => $work->ofService($service->id, $locale),
         ]);
     }
 

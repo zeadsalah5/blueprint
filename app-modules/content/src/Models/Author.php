@@ -126,10 +126,6 @@ class Author extends Model implements HasPublicImages
         $out = [];
 
         foreach ($this->credentials ?? [] as $row) {
-            if (! is_array($row)) {
-                continue;
-            }
-
             foreach ([$locale, 'ar'] as $try) {
                 $value = $row["text_{$try}"] ?? null;
 

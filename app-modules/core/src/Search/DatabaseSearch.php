@@ -80,15 +80,19 @@ final class DatabaseSearch implements SearchEngine
             return [];
         }
 
-        return SearchDocument::query()
+        /** @var list<string> $titles */
+        $titles = SearchDocument::query()
             ->where('locale', $locale)
             ->where('title', 'like', $this->like($term))
             ->orderBy('title')
             ->limit($limit)
             ->pluck('title')
+            ->map(static fn (mixed $title): string => (string) $title)
             ->unique()
             ->values()
             ->all();
+
+        return $titles;
     }
 
     /**

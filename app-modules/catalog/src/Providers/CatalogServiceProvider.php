@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace Finishing\Catalog\Providers;
 
 use Finishing\Catalog\Actions\AssessLandingPage;
-use Finishing\Catalog\Listeners\RefreshInternalLinks;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Observers\LandingSlugRedirects;
 use Finishing\Catalog\Seo\AreaSource;
+use Finishing\Catalog\Seo\CatalogLinkSource;
 use Finishing\Catalog\Seo\LandingSource;
 use Finishing\Catalog\Seo\ServiceSource;
-use Finishing\Core\Events\ContentPublished;
 use Finishing\Seo\Observers\SlugRedirects;
+use Finishing\Seo\Support\LinkSources;
 use Finishing\Seo\Support\SeoSources;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
 class CatalogServiceProvider extends ServiceProvider
@@ -46,6 +45,6 @@ class CatalogServiceProvider extends ServiceProvider
         $sources->register(new AreaSource);
         $sources->register(new LandingSource);
 
-        Event::listen(ContentPublished::class, RefreshInternalLinks::class);
+        $this->app->make(LinkSources::class)->register(new CatalogLinkSource);
     }
 }

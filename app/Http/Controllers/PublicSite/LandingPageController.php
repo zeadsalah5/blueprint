@@ -11,6 +11,7 @@ use Finishing\Catalog\Actions\GetServicePage;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\LandingPage;
 use Finishing\Catalog\Models\Service;
+use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
 use Finishing\Seo\Schema\PageSchema;
@@ -37,6 +38,7 @@ class LandingPageController extends Controller
         GetServicePage $servicePage,
         SiteChrome $chrome,
         BuildSeoData $seo,
+        GetFeaturedWork $work,
     ): View {
         $locale = app()->getLocale();
 
@@ -107,6 +109,10 @@ class LandingPageController extends Controller
             'intro' => $landing->introParagraphs($locale),
             'facts' => $landing->localFacts($locale),
             'steps' => $landing->localSteps($locale),
+            // The local proof this page may not publish without. The
+            // publish gate counts the same projects, so a published landing
+            // page always has at least one to show here.
+            'projects' => $work->inArea($landing->area_id, $locale, $landing->service_id),
             'faqs' => $faqs,
             'nearby' => $this->nearby($areaModel, $serviceModel, $locale),
             'propertyTypes' => $chrome->homepage()->propertyTypes($locale),

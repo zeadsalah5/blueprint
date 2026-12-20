@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Translatable\HasTranslations;
@@ -31,6 +32,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string|null $icon
  * @property bool $is_active
  * @property int $sort
+ * @property Carbon|null $updated_at
  * @property-read string $name
  * @property-write array<string, string>|string $name
  * @property-read string $description

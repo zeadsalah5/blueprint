@@ -6,6 +6,8 @@ namespace Finishing\Seo\Providers;
 
 use Finishing\Core\Events\ContentPublished;
 use Finishing\Seo\Listeners\ClearSeoCaches;
+use Finishing\Seo\Listeners\RefreshInternalLinks;
+use Finishing\Seo\Support\LinkSources;
 use Finishing\Seo\Support\SeoSources;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
@@ -27,6 +29,7 @@ class SeoServiceProvider extends ServiceProvider
         // to it from its provider, so this module builds a sitemap of the
         // site without naming another module's models.
         $this->app->singleton(SeoSources::class);
+        $this->app->singleton(LinkSources::class);
     }
 
     public function boot(): void
@@ -35,5 +38,6 @@ class SeoServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__.'/../../routes/seo-routes.php');
 
         Event::listen(ContentPublished::class, ClearSeoCaches::class);
+        Event::listen(ContentPublished::class, RefreshInternalLinks::class);
     }
 }

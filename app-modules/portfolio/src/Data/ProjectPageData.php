@@ -27,6 +27,7 @@ final class ProjectPageData
         public readonly string $title,
         public readonly ?string $summary,
         public readonly string $categoryName,
+        public readonly string $categoryUrl,
         public readonly string $areaName,
         public readonly string $typeName,
         public readonly array $facts,

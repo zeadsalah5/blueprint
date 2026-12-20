@@ -115,7 +115,7 @@ class BlogController extends Controller
 
         $crumbs = [
             ['label' => __('blog.hE'), 'url' => lroute('blog.index')],
-            ['label' => $article->categoryName, 'url' => lroute('blog.category', $post->category->slug)],
+            ['label' => $article->categoryName, 'url' => $article->categoryUrl],
             ['label' => $article->title, 'current' => true],
         ];
 

@@ -8,7 +8,7 @@ use Finishing\Content\Data\ArticleCardData;
 use Finishing\Content\Data\BlogIndexData;
 use Finishing\Content\Models\Post;
 use Finishing\Content\Models\PostCategory;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * The blog home and the category pages, which are the same page with one
@@ -133,9 +133,12 @@ final class GetBlogIndex
             $query->where('post_category_id', $category->id);
         }
 
-        return $query->get()
+        /** @var list<ArticleCardData> $cards */
+        $cards = $query->get()
             ->map(static fn (Post $post): ArticleCardData => ArticleCardData::forPost($post, $locale))
             ->values()
             ->all();
+
+        return $cards;
     }
 }

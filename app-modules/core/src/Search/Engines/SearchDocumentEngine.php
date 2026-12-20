@@ -71,6 +71,7 @@ final class SearchDocumentEngine extends Engine
     }
 
     /**
+     * @param  Builder<Model>  $builder
      * @return Collection<int, SearchDocument>
      */
     public function search(Builder $builder): Collection
@@ -79,6 +80,7 @@ final class SearchDocumentEngine extends Engine
     }
 
     /**
+     * @param  Builder<Model>  $builder
      * @return Collection<int, SearchDocument>
      */
     public function paginate(Builder $builder, $perPage, $page): Collection
@@ -98,6 +100,7 @@ final class SearchDocumentEngine extends Engine
     }
 
     /**
+     * @param  Builder<Model>  $builder
      * @param  Collection<int, SearchDocument>  $results
      * @return EloquentCollection<int, Model>
      */
@@ -111,15 +114,22 @@ final class SearchDocumentEngine extends Engine
 
         $order = array_flip($ids);
 
+        // `whereKey`, not Scout's `getScoutModelsByIds`: that method lives on
+        // the Searchable trait, which cannot be named in a type, and this
+        // engine indexes by the primary key anyway — `writeDocument` stores
+        // `getKey()`, so the two always agree.
         /** @var EloquentCollection<int, Model> $found */
-        $found = $model->getScoutModelsByIds($builder, $ids);
+        $found = $model->newQuery()->whereKey($ids)->get();
 
+        // The index's ranking is the order of `$ids`; the database returns
+        // the rows in its own, so it is restored here.
         return $found
-            ->sortBy(static fn (Model $one): int => $order[$one->getScoutKey()] ?? PHP_INT_MAX)
+            ->sortBy(static fn (Model $one): int => $order[$one->getKey()] ?? PHP_INT_MAX)
             ->values();
     }
 
     /**
+     * @param  Builder<Model>  $builder
      * @param  Collection<int, SearchDocument>  $results
      * @return LazyCollection<int, Model>
      */
@@ -161,6 +171,7 @@ final class SearchDocumentEngine extends Engine
     /**
      * Rows matching the query, best title match first.
      *
+     * @param  Builder<Model>  $builder
      * @return \Illuminate\Database\Eloquent\Builder<SearchDocument>
      */
     private function query(Builder $builder): \Illuminate\Database\Eloquent\Builder

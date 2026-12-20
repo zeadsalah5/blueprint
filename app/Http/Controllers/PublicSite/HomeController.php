@@ -9,6 +9,7 @@ use App\Support\Alternates;
 use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetHomeCatalog;
 use Finishing\Core\Data\StatData;
+use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
 use Finishing\Seo\Schema\PageSchema;
@@ -21,7 +22,7 @@ use Illuminate\Contracts\View\View;
  */
 class HomeController extends Controller
 {
-    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo): View
+    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work): View
     {
         $locale = app()->getLocale();
         $homepage = $chrome->homepage();
@@ -59,6 +60,11 @@ class HomeController extends Controller
             'strengths' => $homepage->strengths($locale),
             'processSteps' => $homepage->processSteps($locale),
             'faqs' => $faqs,
+            // The two bands the board has and phase 03 could not draw. Both
+            // render nothing while they are empty, which is the rule, not a
+            // gap: placeholder cards under "مشاريعنا" would be invented proof.
+            'projects' => $work->projects($locale),
+            'testimonials' => $work->testimonials($locale),
         ]);
     }
 }

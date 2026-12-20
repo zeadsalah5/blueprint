@@ -11,7 +11,6 @@ use Finishing\Portfolio\Data\ProjectPageData;
 use Finishing\Portfolio\Enums\ProjectStage;
 use Finishing\Portfolio\Models\ShowcaseImage;
 use Finishing\Portfolio\Models\ShowcaseProject;
-use Finishing\Portfolio\Models\Testimonial;
 
 /**
  * Reads one case study into the shape the template draws.
@@ -29,6 +28,7 @@ final class GetProjectPage
             title: (string) $project->getTranslation('title', $locale),
             summary: $this->text($project, 'summary', $locale),
             categoryName: (string) $project->service?->getTranslation('name', $locale),
+            categoryUrl: $project->service === null ? '' : lroute('services.show', $project->service->slug, $locale),
             areaName: (string) $project->area?->getTranslation('name', $locale),
             typeName: $project->property_type->publicLabel($locale),
             facts: $this->facts($project, $locale),
@@ -116,7 +116,7 @@ final class GetProjectPage
         $out = [];
 
         foreach ($project->testimonials as $quote) {
-            if (! $quote instanceof Testimonial || ! $quote->isPublishable()) {
+            if (! $quote->isPublishable()) {
                 continue;
             }
 
@@ -197,10 +197,13 @@ final class GetProjectPage
             $found = $found->concat($query->get());
         }
 
-        return $found
+        /** @var list<ProjectCardData> $cards */
+        $cards = $found
             ->map(static fn (ShowcaseProject $one): ProjectCardData => ProjectCardData::forProject($one, $locale))
             ->values()
             ->all();
+
+        return $cards;
     }
 
     /**
@@ -211,7 +214,7 @@ final class GetProjectPage
      * fallback, so the caller can drop the section rather than print the
      * other language's text.
      */
-    private function text(object $model, string $key, string $locale): ?string
+    private function text(ShowcaseProject|ShowcaseImage $model, string $key, string $locale): ?string
     {
         $value = $model->getTranslation($key, $locale, false);
 

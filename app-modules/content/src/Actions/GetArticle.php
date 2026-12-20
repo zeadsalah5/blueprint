@@ -112,10 +112,13 @@ final class GetArticle
             $found = $found->concat($more);
         }
 
-        return $found
+        /** @var list<ArticleCardData> $cards */
+        $cards = $found
             ->map(static fn (Post $one): ArticleCardData => ArticleCardData::forPost($one, $locale))
             ->values()
             ->all();
+
+        return $cards;
     }
 
     /**
@@ -126,7 +129,7 @@ final class GetArticle
      * fallback, so the caller can drop the section rather than print the
      * other language's text.
      */
-    private function text(object $model, string $key, string $locale): ?string
+    private function text(Post|Author $model, string $key, string $locale): ?string
     {
         $value = $model->getTranslation($key, $locale, false);
 

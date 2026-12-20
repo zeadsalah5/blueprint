@@ -58,6 +58,7 @@ use Spatie\Translatable\HasTranslations;
  * @property Carbon|null $published_at
  * @property bool $is_featured
  * @property array<int, array<string, mixed>>|null $body
+ * @property Carbon|null $updated_at
  * @property-read string $title
  * @property-write array<string, string>|string $title
  * @property-read string $summary
