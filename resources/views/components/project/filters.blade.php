@@ -9,6 +9,13 @@
 
     Each select submits on change for a visitor with JS; the "show results"
     button is what submits it without.
+
+    The mobile sheet is a form of its own, not more controls in this one. A
+    hidden control is still submitted, so one form holding both would send
+    every filter twice — and PHP keeps the last, which is the sheet's empty
+    "any" radio. A desktop visitor's chosen filter would be wiped on the way
+    out. Two forms, each complete on its own, is what keeps that from
+    happening.
 --}}
 @props(['index', 'filters'])
 
@@ -84,11 +91,13 @@
             </div>
         @endif
     </div>
+</form>
 
-    {{-- The same four filters as a sheet. Radio inputs rather than selects,
-         because a sheet has the room and a tap beats a native picker. Hidden
-         until the script opens it: with no JavaScript the desktop bar is what
-         shows, at every width. --}}
+{{-- The same four filters as a sheet, in a form of its own (see the note at
+     the top). Radio inputs rather than selects, because a sheet has the room
+     and a tap beats a native picker. Hidden until the script opens it: with
+     no JavaScript the desktop bar is what shows, at every width. --}}
+<form method="get" action="{{ lroute('projects.index') }}">
     <div class="bsheet" data-filters-sheet hidden role="dialog" aria-modal="true" aria-label="{{ __('projects.filters') }}">
         <div class="bs-h">
             <p class="t-h4">{{ __('projects.filters') }}</p>

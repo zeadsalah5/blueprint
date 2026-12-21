@@ -80,6 +80,10 @@ class LandingPageController extends Controller
                     ['service' => $serviceModel->slug, 'area' => $areaModel->slug],
                     $landing->getTranslations('intro'),
                 ),
+                // Published on the Arabic intro, but this locale may have no
+                // prose of its own — and a landing page with no local content
+                // is exactly the doorway page the rules forbid indexing.
+                indexable: $landing->isSeoIndexable() && $landing->introText($locale) !== '',
                 crumbs: array_merge(
                     [['name' => (string) __('crumbHome'), 'url' => lroute('home')]],
                     array_map(

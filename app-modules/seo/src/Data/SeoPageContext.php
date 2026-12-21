@@ -49,13 +49,19 @@ final class SeoPageContext
         array $alternates = [],
         array $crumbs = [],
         array $graphs = [],
+        ?bool $indexable = null,
     ): self {
         return new self(
             record: $record,
             alternates: $alternates,
             crumbs: $crumbs,
             graphs: $graphs,
-            indexable: $record->isSeoIndexable(),
+            // The record's own answer, unless the caller knows this locale
+            // has nothing to show. A service x area page published on its
+            // Arabic intro still serves an English URL with no prose in it,
+            // and that URL is an unpublished combo as far as the SEO rules
+            // are concerned — it must not say "index".
+            indexable: $indexable ?? $record->isSeoIndexable(),
         );
     }
 

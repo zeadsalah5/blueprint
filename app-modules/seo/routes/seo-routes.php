@@ -25,5 +25,7 @@ Route::get('robots.txt', [SeoFilesController::class, 'robots'])->name('seo.robot
 Route::get('llms.txt', [SeoFilesController::class, 'llms'])->name('seo.llms');
 Route::get('sitemap.xml', [SeoFilesController::class, 'sitemapIndex'])->name('seo.sitemap');
 Route::get('sitemap-{type}.xml', [SeoFilesController::class, 'sitemap'])
-    ->where('type', '[a-z]+')
+    // Hyphens included: a source's type may be compound, as `blog-categories`
+    // is, and the index advertises that exact file name.
+    ->where('type', '[a-z-]+')
     ->name('seo.sitemap.type');

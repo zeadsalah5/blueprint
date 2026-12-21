@@ -65,7 +65,7 @@ it('filters the listing from the query string and marks a filtered page noindex'
     $all = get('/projects')->assertOk();
     expect($all->getContent())->toContain('robots" content="index');
 
-    $filtered = get('/projects?type=villa')->assertOk()->getContent();
+    $filtered = get('/projects?type=villa')->assertOk()->content();
 
     expect($filtered)
         // A filtered listing is one of the noindex cases the SEO rules name,
@@ -122,7 +122,7 @@ it('never renders a testimonial without both approval and consent', function ():
     expect($unapproved->isPublishable())->toBeFalse()
         ->and($noConsent->isPublishable())->toBeFalse();
 
-    $page = get('/projects/with-quotes')->assertOk()->getContent();
+    $page = get('/projects/with-quotes')->assertOk()->content();
 
     expect($page)->not->toContain('رأي غير معتمد');
     expect($page)->not->toContain('رأي بلا موافقة');
@@ -137,7 +137,7 @@ it('never renders a testimonial without both approval and consent', function ():
     expect($good->isPublishable())->toBeTrue()
         ->and($good->consent_recorded_at)->not->toBeNull();
 
-    expect(get('/projects/with-quotes')->assertOk()->getContent())
+    expect(get('/projects/with-quotes')->assertOk()->content())
         ->toContain('رأي معتمد وموافَق عليه')
         ->toContain('"@type":"Review"');
 });
@@ -160,7 +160,7 @@ it('shows a stage with no photographs as empty rather than hiding it', function 
         'projects_showcase_id' => $project->id,
     ]);
 
-    $page = get('/projects/half-documented')->assertOk()->getContent();
+    $page = get('/projects/half-documented')->assertOk()->content();
 
     // All three tabs are drawn; the undocumented ones say so. Hiding them
     // would make a half-documented project look complete.
@@ -168,4 +168,26 @@ it('shows a stage with no photographs as empty rather than hiding it', function 
         ->toContain(__('project.stage.before'))
         ->toContain(__('project.stage.during'))
         ->toContain(__('project.soon'));
+});
+
+it('keeps the mobile filter sheet out of the filter bar\'s form', function (): void {
+    projectInMaadi(['slug' => 'filterable', 'property_type' => PropertyType::Apartment]);
+
+    $page = get('/projects')->assertOk()->content();
+
+    $bar = strpos($page, 'data-project-filters');
+    $sheet = strpos($page, 'data-filters-sheet');
+
+    expect($bar)->not->toBeFalse()
+        ->and($sheet)->not->toBeFalse();
+
+    // The sheet holds a radio named `type` and the bar holds a select named
+    // `type`. In one form a hidden control is still submitted, so every
+    // filter would go out twice and PHP would keep the last — the sheet's
+    // empty "any" — wiping whatever the visitor picked on the desktop bar.
+    // So the bar's form must close before the sheet begins.
+    $closes = strpos($page, '</form>', (int) $bar);
+
+    expect($closes)->not->toBeFalse()
+        ->and($closes)->toBeLessThan((int) $sheet);
 });

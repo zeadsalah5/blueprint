@@ -15,6 +15,13 @@
         </include>
     </source>
     <php>
+        <!--
+            Image conversions load a full-size bitmap into memory, which the
+            PHP default of 128M cannot hold. Set here rather than on the
+            command line because `artisan test` spawns PHPUnit as a child
+            process, which does not inherit a `-d` flag — but does read this.
+        -->
+        <ini name="memory_limit" value="1G"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

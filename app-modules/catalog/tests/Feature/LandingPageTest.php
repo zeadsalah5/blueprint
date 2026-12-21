@@ -219,7 +219,7 @@ it('renders exactly one H1 on the landing page', function (): void {
     projectsAvailable(1);
     app(PublishLandingPage::class)->handle(landing(localProse('محلي')));
 
-    $html = (string) get('/services/apartment-finishing/maadi')->assertOk()->getContent();
+    $html = (string) get('/services/apartment-finishing/maadi')->assertOk()->content();
 
     expect(substr_count($html, '<h1'))->toBe(1);
 });
@@ -272,4 +272,44 @@ it('replaces generated links but keeps a hand-written one', function (): void {
     app(RebuildInternalLinks::class)->handle();
 
     expect(InternalLink::query()->where('is_generated', false)->count())->toBe(1);
+});
+
+it('does not let a locale with no intro of its own say index', function (): void {
+    projectsAvailable(1);
+
+    $page = landing(localProse('كلمة'));
+
+    app(PublishLandingPage::class)->handle($page);
+
+    expect($page->refresh()->isSeoIndexable())->toBeTrue();
+
+    // The slugs `landing()` creates.
+    $service = 'apartment-finishing';
+    $area = 'maadi';
+
+    // Arabic carries the prose the page was published on.
+    expect(get("/services/{$service}/{$area}")->assertOk()->content())
+        ->toContain('robots" content="index');
+
+    // English has none of it. The URL still serves, but a landing page with
+    // no local content in this language is the doorway page the SEO rules
+    // forbid indexing — it is an unpublished combo for this locale.
+    expect(get("/en/services/{$service}/{$area}")->assertOk()->content())
+        ->toContain('robots" content="noindex');
+});
+
+it('indexes both locales when the editor wrote both intros', function (): void {
+    projectsAvailable(1);
+
+    $page = landing(localProse('كلمة'));
+    $page->setTranslation('intro', 'en', localProse('word'))->save();
+
+    app(PublishLandingPage::class)->handle($page);
+
+    $service = 'apartment-finishing';
+    $area = 'maadi';
+
+    foreach (["/services/{$service}/{$area}", "/en/services/{$service}/{$area}"] as $url) {
+        expect(get($url)->assertOk()->content())->toContain('robots" content="index');
+    }
 });
