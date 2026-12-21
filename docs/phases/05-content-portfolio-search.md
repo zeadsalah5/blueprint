@@ -99,6 +99,25 @@ now takes an optional `indexable`, and the landing controller passes
 the locales that have an intro; this closes the same hole for a crawler that
 arrives by any other route.
 
+### A portability bug only CI could catch
+`DatabaseSearch::search()` built its per-type counts from the same query
+builder as the hit list, so the `group by type` inherited
+`order by case when title like ? ... , title`. **MariaDB 10.4 allows that;
+MySQL 8.0 rejects it** with `1055 ... incompatible with sql_mode=only_full_group_by`.
+Production is MySQL, so site search would have thrown on every query while
+259 local tests stayed green — ADR 25's scenario exactly. The filter and the
+ranking are now separate methods (`matching()` and `ranked()`), and only the
+one that returns rows is ordered.
+
+Worth recording for later phases: `ONLY_FULL_GROUP_BY` is **already** in the
+local session's `sql_mode` (Laravel's `strict => true` sets it, and the local
+server is MariaDB 10.4.28), and MariaDB still permitted the statement. This
+is an engine behaviour difference that no local configuration closes, so the
+MySQL 8.0 service in CI is the only guard against this class. The one other
+`groupBy` in the codebase, `GetActiveRegions::activeServiceCounts()`, was
+checked and is safe: it selects the grouped column and an aggregate, and
+orders by nothing.
+
 ### What was verified, and how
 - All six pages at 1440 and 390, in both locales (24 combinations):
   `document.documentElement.scrollWidth - window.innerWidth` is 0 at 390 and

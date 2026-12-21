@@ -29,7 +29,7 @@ final class DatabaseSearch implements SearchEngine
             return SearchResults::empty();
         }
 
-        $counts = $this->base($term, $locale)
+        $counts = $this->matching($term, $locale)
             ->toBase()
             ->selectRaw('type, count(*) as aggregate')
             ->groupBy('type')
@@ -50,7 +50,7 @@ final class DatabaseSearch implements SearchEngine
                 continue;
             }
 
-            foreach ($this->base($term, $locale)->where('type', $type)->limit($perType)->get() as $row) {
+            foreach ($this->ranked($term, $locale)->where('type', $type)->limit($perType)->get() as $row) {
                 $hits[] = new SearchHit(
                     type: $row->type,
                     title: $row->title,
@@ -96,9 +96,18 @@ final class DatabaseSearch implements SearchEngine
     }
 
     /**
+     * The rows that match, in no particular order.
+     *
+     * Deliberately unordered: the counts query groups these by type, and
+     * MySQL's `only_full_group_by` rejects an ORDER BY on a column that is
+     * neither grouped nor aggregated. MariaDB allows it, so an ordering here
+     * would pass every local test and fail in production — the exact class of
+     * difference ADR 25 exists to keep out. Ordering belongs to `ranked()`,
+     * which is the query that returns rows rather than counts.
+     *
      * @return Builder<SearchDocument>
      */
-    private function base(string $term, string $locale): Builder
+    private function matching(string $term, string $locale): Builder
     {
         $like = $this->like($term);
 
@@ -108,8 +117,19 @@ final class DatabaseSearch implements SearchEngine
                 $inner->where('title', 'like', $like)
                     ->orWhere('excerpt', 'like', $like)
                     ->orWhere('body', 'like', $like);
-            })
-            ->orderByRaw('case when title like ? then 0 else 1 end', [$like])
+            });
+    }
+
+    /**
+     * The matching rows, best title match first.
+     *
+     * @return Builder<SearchDocument>
+     */
+    private function ranked(string $term, string $locale): Builder
+    {
+        // A word in the title beats the same word buried in the body.
+        return $this->matching($term, $locale)
+            ->orderByRaw('case when title like ? then 0 else 1 end', [$this->like($term)])
             ->orderBy('title');
     }
 
