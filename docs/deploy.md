@@ -1,0 +1,183 @@
+# Deploying to Hostinger shared hosting
+
+The preview that the client watches while the work continues.
+
+**Live preview:** <https://bubbly-lightgray-mallard-33.hostingersite.com>
+
+This is a Hostinger temporary domain on purpose. The branded
+`demo.khadamaty-ac.com` was not possible: that domain's DNS zone sits in a
+different Hostinger account, and the Premium plan here allows three websites
+with all three already in use. Nothing about this preview touches
+`khadamaty-ac.com`.
+
+## The account
+
+| | |
+| --- | --- |
+| Hosting account | `u522376395` (order `1009928558`, Premium Web Hosting) |
+| Server | `fr-int-web1317` / `srv1590.hstgr.io`, IP `92.113.28.171` |
+| Site folder | `~/domains/bubbly-lightgray-mallard-33.hostingersite.com/public_html` |
+| PHP | **8.4**, set per website. The other sites on this account stay on 8.3 |
+| Database | `u522376395_blueprint`, user `u522376395_bpdemo`, MariaDB 12.3.4 |
+| Database host from the app | `127.0.0.1:3306` |
+
+PHP on this plan is **per website**: switching this site to 8.4 left
+`cool-fix.com` and `emda-craft.com` on 8.3, which was checked rather than
+assumed.
+
+## Constraints that shape the procedure
+
+`proc_open` is disabled, exactly as `CLAUDE.md` says. Two consequences:
+
+- **Hostinger's own Git deploy cannot finish.** It clones fine, then runs
+  `composer update --lock`, which needs `proc_open` and dies. Clone with it if
+  you like, but run Composer yourself.
+- **`composer` must be run under PHP 8.4 explicitly.** The account's default
+  CLI `php` is 8.3, while the *website* is 8.4. `composer.json` says
+  `php: ^8.3`, but `composer.lock` pins `symfony/console v8.2.0`, which needs
+  PHP >= 8.4.1 — so `composer install` on 8.3 fails outright. Use
+  `/opt/alt/php84/usr/bin/php`.
+
+There is no `npm` step on the server by design: `node_modules` would be tens of
+thousands of inodes against a shared quota. Vite assets are built locally and
+only `public/build` is uploaded.
+
+## First deploy, as it was done
+
+```sh
+# 1. Clone (Hostinger's Git deploy does this; its composer step then fails)
+#    into an empty public_html.
+
+# 2. Dependencies, under PHP 8.4, with no scripts (there is no .env yet)
+COMPOSER_MEMORY_LIMIT=-1 /opt/alt/php84/usr/bin/php /usr/local/bin/composer \
+  install --no-dev --prefer-dist --no-scripts --optimize-autoloader --no-interaction
+
+# 3. .env written by hand (see below), then:
+P=/opt/alt/php84/usr/bin/php
+$P artisan key:generate --force
+$P artisan package:discover
+$P artisan migrate --force
+$P artisan db:seed --force
+$P artisan filament:assets
+$P artisan storage:link
+$P artisan config:cache && $P artisan route:cache && $P artisan view:cache
+```
+
+Then the search index, which is not built by migrations:
+
+```sh
+for M in 'Finishing\Catalog\Models\Service' 'Finishing\Catalog\Models\Area' \
+         'Finishing\Content\Models\Post' 'Finishing\Portfolio\Models\ShowcaseProject'; do
+  $P artisan scout:import "$M"
+done
+```
+
+## Assets
+
+Built locally, never on the server:
+
+```powershell
+npm run build
+tar -czf build.tar.gz -C public build
+```
+
+Upload `build.tar.gz` to the home folder, then on the server:
+
+```sh
+tar -xzf ~/build.tar.gz -C public && rm -f ~/build.tar.gz
+```
+
+## .env
+
+Written by hand on the server and **not** in the repository. Drivers follow
+`CLAUDE.md`: `database` for cache, session and queue; no Redis.
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://bubbly-lightgray-mallard-33.hostingersite.com
+APP_LOCALE=ar
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_DATABASE=u522376395_blueprint
+DB_USERNAME=u522376395_bpdemo
+DB_PASSWORD=<on the server only>
+SESSION_DRIVER=database
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+SCOUT_DRIVER=search_documents
+MAIL_MAILER=log
+```
+
+`MAIL_MAILER=log` on purpose: a preview must not send real mail to anyone.
+
+## Keeping crawlers out
+
+The preview is a second copy of the same Arabic content, so it must never
+compete with the real site. The root `.htaccess` sends, on every response:
+
+```
+Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+```
+
+This is **not** done with `robots.txt: Disallow: /`, and that is deliberate. A
+disallowed URL is never fetched, so the crawler never reads the `noindex` and
+can still list the URL from a link elsewhere. Letting it fetch and read
+`noindex` is what actually keeps the page out of the index.
+
+The same `.htaccess` rewrites everything into `public/`, so the application
+itself is not reachable, and forces HTTPS behind Hostinger's proxy.
+
+## The queue
+
+Cron `44v5LMZIAW`, every minute, per `CLAUDE.md`:
+
+```
+* * * * * /opt/alt/php84/usr/bin/php /home/u522376395/domains/bubbly-lightgray-mallard-33.hostingersite.com/public_html/artisan queue:work --stop-when-empty
+```
+
+## Redeploying after new work lands
+
+```sh
+P=/opt/alt/php84/usr/bin/php
+cd ~/domains/bubbly-lightgray-mallard-33.hostingersite.com/public_html
+git pull
+COMPOSER_MEMORY_LIMIT=-1 $P /usr/local/bin/composer install --no-dev --prefer-dist \
+  --no-scripts --optimize-autoloader --no-interaction
+$P artisan migrate --force
+$P artisan config:cache && $P artisan route:cache && $P artisan view:cache
+```
+
+Rebuild and re-upload `public/build` whenever CSS or JS changed. `git pull`
+leaves `.env` and `public/build` alone — both are ignored by the repository.
+
+## What still needs a human
+
+- **Company settings are empty.** The site shows "اسم الشركة" and the sticky
+  Call / WhatsApp bar does not render, because the name, phone and WhatsApp
+  number are blank in `/admin`. That is the correct behaviour — the brand rules
+  forbid inventing a phone number — not a bug. Fill them in at `/admin`.
+- **The catalogue was published to make the preview useful.** The seeders
+  create 15 services, 5 categories and 25 areas as drafts, because publishing
+  is an admin action (ADR 33). For the preview they were published through
+  `PublishService` and `PublishArea`; the categories have no Action and were
+  published by status.
+- **There is no portfolio or blog content.** No projects, articles or
+  testimonials were created: inventing them would be the fabricated content the
+  brand rules forbid. Those pages render their empty states until an editor adds
+  real work.
+- **Phases 06–08 are not built.** The client is looking at an incomplete site.
+
+## The app that was here before
+
+`bubbly-lightgray-mallard-33` previously served an unrelated Laravel 12
+workspace application. It was archived whole before anything was deleted:
+
+```
+~/site-backups/bubbly-lightgray-mallard-33-20261221.tar.gz
+```
+
+11 MB, 15,273 files, `gzip -t` verified, including its SQLite database and its
+`.env`. It sits outside `~/domains/`, so no website operation touches it. It is
+**not** a copy held anywhere else: download it from hPanel's File Manager if it
+should survive the account.
