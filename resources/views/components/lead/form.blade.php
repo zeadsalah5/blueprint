@@ -3,7 +3,7 @@
 
     It does not submit yet. The lead pipeline — validation, storage, the
     `generate_lead` event after the row is committed, the thank-you page behind
-    a signed token — is phase 04, and a form that posted to nothing would lose
+    a signed token — is phase 06, and a form that posted to nothing would lose
     a real customer's details. So the fields are rendered, the markup and
     validation attributes are final, and the button carries its tracked CTA
     event while pointing at the full form.

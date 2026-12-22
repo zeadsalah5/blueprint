@@ -1,7 +1,14 @@
 {{--
     The closing call to action: the pitch on the left, a short quote form on
-    the right. The form posts nowhere yet — phase 04 builds the lead pipeline —
-    so it is rendered only when a destination exists.
+    the right.
+
+    The form posts nowhere yet: phase 06 builds the lead pipeline. It is
+    rendered unconditionally all the same, because the markup and the
+    validation attributes are final and phase 06 only has to wire them up
+    (see x-lead.form). Note what that means while this page is public — a
+    visitor can type a real phone number into it and lose it. That trade-off
+    is recorded in docs/project-audit.md §5.1 and is phase 06's to close; it
+    is not gated here, whatever an earlier version of this comment claimed.
 --}}
 @props([
     'eyebrow' => null,
