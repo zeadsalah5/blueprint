@@ -184,6 +184,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | Date | Commit | Backup taken first |
 | --- | --- | --- |
 | 2026-12-24 | `1b6c33d` (phase 06) | `~/site-backups/blueprint-before-phase-06-20261224/` |
+| 2026-12-24 | `0254dcc` (price screens fix) | `~/site-backups/blueprint-before-0254dcc-20261224/` |
 
 ## The app that was here before
 
