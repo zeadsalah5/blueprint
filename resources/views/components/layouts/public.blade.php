@@ -35,6 +35,10 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    {{-- Last in <head>: it must not delay the stylesheet or the fonts, and
+         the dataLayer only has to exist before GTM reads it. --}}
+    <x-site.measurement />
+
     @stack('head')
 </head>
 <body>

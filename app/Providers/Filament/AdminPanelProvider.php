@@ -15,6 +15,8 @@ use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Finishing\Core\Support\BrandPalette;
+use Finishing\Crm\Filament\Widgets\LeadBreakdownWidget;
+use Finishing\Crm\Filament\Widgets\LeadFunnelWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -72,6 +74,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
+                LeadFunnelWidget::class,
+                LeadBreakdownWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
