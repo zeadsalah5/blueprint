@@ -25,7 +25,11 @@ beforeEach(function (): void {
     }
 });
 
-/** The private query behind the breakdown, as rows. */
+/**
+ * The private query behind the breakdown, as `dimension|label|total` strings.
+ *
+ * @return list<string>
+ */
 function breakdownRows(): array
 {
     $widget = new LeadBreakdownWidget;
@@ -37,7 +41,11 @@ function breakdownRows(): array
         ->all();
 }
 
-/** The funnel's stats, as `label => value`. */
+/**
+ * The funnel's stats.
+ *
+ * @return array<string, string>
+ */
 function funnelStats(): array
 {
     $widget = new LeadFunnelWidget;

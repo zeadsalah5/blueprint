@@ -137,7 +137,10 @@ jobs:
             # Same reason as the Tests step: annotations are public on a public
             # repository while job logs need a token, so folding the tail into
             # one line is what makes the cause readable from the API.
-            summary=$(tail -c 2500 /tmp/phpstan.log | tr -s '[:space:]' ' ')
+            # Generous, because PHPStan's table is wide and the first errors
+            # scroll off a short tail — which is exactly what happened the
+            # first time this annotation was read.
+            summary=$(tail -c 8000 /tmp/phpstan.log | tr -s '[:space:]' ' ')
             echo "::error title=Static analysis::${summary}"
           fi
           exit $code

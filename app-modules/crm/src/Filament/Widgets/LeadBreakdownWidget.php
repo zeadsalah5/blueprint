@@ -13,6 +13,7 @@ use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -50,9 +51,22 @@ class LeadBreakdownWidget extends TableWidget
         ]);
     }
 
-    public function getTableRecordKey(mixed $record): string
+    /**
+     * The rows are grouped aggregates, not leads, so there is no primary key
+     * to identify one by: the dimension and its value together are what make a
+     * row unique.
+     *
+     * Filament may hand this a Model or a plain array depending on how the row
+     * was hydrated, which is why both are handled rather than assumed.
+     *
+     * @param  Model|array<string, mixed>  $record
+     */
+    public function getTableRecordKey(Model|array $record): string
     {
-        return (string) ($record->getAttribute('dimension').':'.$record->getAttribute('label'));
+        $dimension = $record instanceof Model ? $record->getAttribute('dimension') : ($record['dimension'] ?? '');
+        $label = $record instanceof Model ? $record->getAttribute('label') : ($record['label'] ?? '');
+
+        return (string) $dimension.':'.(string) $label;
     }
 
     public function table(Table $table): Table
@@ -65,7 +79,7 @@ class LeadBreakdownWidget extends TableWidget
                 TextColumn::make('label')
                     ->label('القيمة')
                     // Source values are stored keys; a person reads the label.
-                    ->formatStateUsing(static fn (string $state, mixed $record): string => $record->getAttribute('dimension') === 'المصدر'
+                    ->formatStateUsing(static fn (string $state, Model $record): string => $record->getAttribute('dimension') === 'المصدر'
                         ? (LeadSource::tryFrom($state)?->label() ?? $state)
                         : $state),
                 TextColumn::make('total')->label('الطلبات')->alignEnd()->sortable(),
