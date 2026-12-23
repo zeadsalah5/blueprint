@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Portfolio\Models;
 
+use Finishing\Catalog\Enums\PropertyType;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\FinishingLevel;
 use Finishing\Catalog\Models\Service;
@@ -15,7 +16,6 @@ use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Search\SearchType;
 use Finishing\Portfolio\Database\Factories\ShowcaseProjectFactory;
 use Finishing\Portfolio\Enums\ProjectStage;
-use Finishing\Portfolio\Enums\PropertyType;
 use Finishing\Seo\Concerns\InteractsWithSeo;
 use Finishing\Seo\Contracts\HasSeoMeta;
 use Illuminate\Database\Eloquent\Builder;

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Finishing\Core\Providers;
 
+use Finishing\Core\Contracts\FileScanner;
 use Finishing\Core\Contracts\LocalProjectCount;
 use Finishing\Core\Contracts\SearchEngine;
 use Finishing\Core\Search\DatabaseSearch;
 use Finishing\Core\Search\Engines\SearchDocumentEngine;
+use Finishing\Core\Support\NoFileScanning;
 use Finishing\Core\Support\NoLocalProjects;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Scout\EngineManager;
@@ -25,6 +27,11 @@ class CoreServiceProvider extends ServiceProvider
         // The read side of the search page. ADR 24: behind a contract, so a
         // move to Meilisearch on a VPS is a driver and a config line.
         $this->app->singleton(SearchEngine::class, DatabaseSearch::class);
+
+        // Uploaded files cannot be scanned on this host: a scanner is a
+        // subprocess and `proc_open` is disabled (ADR 19). This driver says
+        // so plainly rather than reporting "clean" for a file nobody read.
+        $this->app->bind(FileScanner::class, NoFileScanning::class);
     }
 
     public function boot(): void

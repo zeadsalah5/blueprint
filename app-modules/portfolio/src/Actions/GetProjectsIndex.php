@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Finishing\Portfolio\Actions;
 
+use Finishing\Catalog\Enums\PropertyType;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\FinishingLevel;
 use Finishing\Catalog\Models\Service;
 use Finishing\Portfolio\Data\ProjectCardData;
 use Finishing\Portfolio\Data\ProjectFilters;
 use Finishing\Portfolio\Data\ProjectsIndexData;
-use Finishing\Portfolio\Enums\PropertyType;
 use Finishing\Portfolio\Models\ShowcaseProject;
 use Illuminate\Pagination\LengthAwarePaginator;
 

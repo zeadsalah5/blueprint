@@ -34,6 +34,7 @@ return [
         // schema migrations. Add a line per module that gains settings.
         base_path('app-modules/core/database/settings'),
         base_path('app-modules/seo/database/settings'),
+        base_path('app-modules/crm/database/settings'),
     ],
 
     /*

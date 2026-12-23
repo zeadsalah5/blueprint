@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
+use Finishing\Catalog\Enums\PropertyType;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Portfolio\Actions\GetProjectsIndex;
 use Finishing\Portfolio\Data\ProjectFilters;
 use Finishing\Portfolio\Enums\ProjectStage;
-use Finishing\Portfolio\Enums\PropertyType;
 use Finishing\Portfolio\Models\ShowcaseImage;
 use Finishing\Portfolio\Models\ShowcaseProject;
 use Finishing\Portfolio\Models\Testimonial;

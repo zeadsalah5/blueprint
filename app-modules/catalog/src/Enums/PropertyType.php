@@ -2,15 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Finishing\Portfolio\Enums;
+namespace Finishing\Catalog\Enums;
 
 /**
- * What kind of unit the work was done in — the projects board's first filter
- * and the case study's first fact.
+ * What kind of unit the work is done in — the projects board's first filter,
+ * the case study's first fact, and the quote wizard's first question.
  *
  * The five come from the design boards' own filter list. They are a fixed
  * enum rather than a lookup table because the public site filters on them
  * and a free-text column would make "شقة" and "شقه" two different filters.
+ *
+ * It lives in `catalog` rather than in `portfolio`, where it started, because
+ * a second module now asks the same question: a lead names the kind of unit
+ * before anything has been built in it. `catalog` is the vocabulary every
+ * other module may import (ADR 51), and `crm` → `portfolio` is not an arrow
+ * this architecture has. See ADR 57.
  */
 enum PropertyType: string
 {

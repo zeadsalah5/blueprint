@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Finishing\Portfolio\Database\Factories;
 
+use Finishing\Catalog\Enums\PropertyType;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Enums\PublishStatus;
-use Finishing\Portfolio\Enums\PropertyType;
 use Finishing\Portfolio\Models\ShowcaseProject;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
