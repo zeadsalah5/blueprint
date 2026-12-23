@@ -9,6 +9,7 @@ use App\Http\Controllers\PublicSite\LandingPageController;
 use App\Http\Controllers\PublicSite\ProjectController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
+use App\Http\Controllers\PublicSite\ThankYouController;
 use App\Http\Middleware\SetLocale;
 use Finishing\Core\Support\Locales;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +56,13 @@ $public = static function (): void {
     Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
     Route::get('/search', SearchController::class)->name('search');
+
+    // Reached only from a signed redirect after a lead commits, so the
+    // reference cannot be found by guessing a URL. `signed` rejects a
+    // tampered or expired link before the controller runs.
+    Route::get('/thank-you', ThankYouController::class)
+        ->middleware('signed')
+        ->name('thank-you');
 };
 
 foreach (Locales::SUPPORTED as $locale) {
