@@ -1079,6 +1079,28 @@
   }
   .cov-ok { color: var(--color-success); font-weight: 600; }
 
+  /* The upload step. The file input covers the whole box, so clicking, tabbing
+     and dropping all reach a real control. */
+  .drop {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 36px 20px; text-align: center; transition: background-color .2s, border-color .2s;
+    border: 1.5px dashed var(--color-stone-400); border-radius: var(--radius-xl); background: var(--color-canvas);
+  }
+  .drop.over { border-color: var(--color-brand); background: var(--color-forest-50); }
+  .drop:focus-within { outline: 2px solid var(--color-clay); outline-offset: 2px; }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .fitem {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface);
+  }
+  .fitem .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fthumb {
+    display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--radius-md);
+    background: var(--color-sand); color: var(--color-brand); font-size: 10px; font-weight: 700;
+  }
+  .upbar { block-size: 4px; overflow: hidden; border-radius: 2px; background: var(--color-stone-100); }
+  .upbar > span { display: block; block-size: 100%; background: var(--color-brand); }
+
   .rev { display: grid; gap: 18px; margin: 0; }
   .rev dt { margin: 0; }
   .rev dd { margin: calc(var(--spacing) * 1.5) 0 0; }

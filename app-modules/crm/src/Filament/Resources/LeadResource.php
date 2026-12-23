@@ -11,6 +11,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
@@ -23,8 +24,11 @@ use Filament\Tables\Table;
 use Finishing\Crm\Actions\ChangeLeadStatus;
 use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Enums\LeadStatus;
+use Finishing\Crm\Filament\RelationManagers\AttachmentsRelationManager;
 use Finishing\Crm\Filament\RelationManagers\NotesRelationManager;
+use Finishing\Crm\Filament\RelationManagers\TimelineRelationManager;
 use Finishing\Crm\Models\Lead;
+use Finishing\Crm\Settings\QuoteFormSettings;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -118,6 +122,24 @@ class LeadResource extends Resource
                     Textarea::make('details')->label('التفاصيل')->disabled()->rows(4)->columnSpanFull(),
                 ]),
 
+            Section::make('المشروع')
+                ->columns(3)
+                ->schema([
+                    TextEntry::make('service.name')->label('الخدمة')->placeholder('—'),
+                    TextEntry::make('area_label')->label('المنطقة')->placeholder('—')
+                        ->state(static fn (?Lead $record): ?string => $record?->area->name ?? $record?->area_note),
+                    TextEntry::make('property_label')->label('نوع الوحدة')->placeholder('—')
+                        ->state(static fn (?Lead $record): ?string => $record?->property_type?->label() ?? $record?->property_type_note),
+                    TextEntry::make('size_sqm')->label('المساحة')->suffix(' م²')->placeholder('—'),
+                    TextEntry::make('finishingLevel.name')->label('مستوى التشطيب')->placeholder('—'),
+                    TextEntry::make('budget_label')->label('ميزانية العميل')->placeholder('—')
+                        ->state(static fn (?Lead $record): ?string => $record === null ? null : self::budget($record)),
+                    TextEntry::make('start_label')->label('موعد البدء')->placeholder('—')
+                        ->state(static fn (?Lead $record): ?string => $record?->start_window === null
+                            ? null
+                            : (app(QuoteFormSettings::class)->start_windows[$record->start_window] ?? $record->start_window)),
+                ]),
+
             Section::make('المتابعة')
                 ->columns(2)
                 ->schema([
@@ -159,6 +181,17 @@ class LeadResource extends Resource
                     TextInput::make('landing_url')->label('صفحة الوصول')->disabled()->columnSpanFull(),
                 ]),
         ]);
+    }
+
+    private static function budget(Lead $lead): ?string
+    {
+        if ($lead->budget_min === null) {
+            return null;
+        }
+
+        return $lead->budget_max === null
+            ? 'أكثر من '.$lead->budget_min->format()
+            : $lead->budget_min->format().' – '.$lead->budget_max->format();
     }
 
     public static function table(Table $table): Table
@@ -250,7 +283,11 @@ class LeadResource extends Resource
      */
     public static function getRelations(): array
     {
-        return [NotesRelationManager::class];
+        return [
+            NotesRelationManager::class,
+            AttachmentsRelationManager::class,
+            TimelineRelationManager::class,
+        ];
     }
 
     /**

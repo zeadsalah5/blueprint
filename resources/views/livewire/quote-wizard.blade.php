@@ -150,7 +150,7 @@
 
             {{-- 5. Attachments ------------------------------------------ --}}
             @case (Finishing\Crm\Enums\QuoteStep::Files)
-                <x-ui.note>{{ __('quote.uploadsOff') }}</x-ui.note>
+                <x-lead.file-drop :files="$files" :types="$uploadTypes" :limit-kb="$uploadLimitKb" />
                 @break
 
             {{-- 6. Who -------------------------------------------------- --}}
@@ -213,7 +213,7 @@
         <div>
             @unless ($current->isFirst())
                 <button type="button" class="btn btn-quiet" wire:click="back">
-                    <x-ui.icon name="arrowR" size="sm" />{{ __('quote.prev') }}
+                    <x-ui.icon name="arrowL" size="sm" />{{ __('quote.prev') }}
                 </button>
             @endunless
         </div>
@@ -226,7 +226,7 @@
                 </button>
             @else
                 <button type="button" class="btn btn-primary" wire:click="next">
-                    {{ __('quote.next') }} <x-ui.icon name="arrowL" size="sm" />
+                    {{ __('quote.next') }} <x-ui.icon name="arrowR" size="sm" />
                 </button>
             @endif
         </div>

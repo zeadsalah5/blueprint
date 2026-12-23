@@ -16,3 +16,6 @@ Artisan::command('inspire', function () {
 Schedule::command('crm:send-visit-reminders')
     ->dailyAt('07:00')
     ->timezone('Africa/Cairo');
+
+// Files from quote forms nobody sent.
+Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/Cairo');

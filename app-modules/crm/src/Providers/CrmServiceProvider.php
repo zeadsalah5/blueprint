@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Crm\Providers;
 
+use Finishing\Crm\Console\PruneDraftFiles;
 use Finishing\Crm\Console\SendVisitReminders;
 use Finishing\Crm\Livewire\QuoteWizard;
 use Finishing\Crm\Models\EngineerSlot;
@@ -23,7 +24,7 @@ class CrmServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
-            $this->commands([SendVisitReminders::class]);
+            $this->commands([SendVisitReminders::class, PruneDraftFiles::class]);
         }
 
         // Registered by hand because the component lives in a module and

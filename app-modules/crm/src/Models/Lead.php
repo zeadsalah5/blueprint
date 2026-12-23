@@ -24,6 +24,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
  * One enquiry.
@@ -78,12 +80,16 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-class Lead extends Model
+class Lead extends Model implements HasMedia
 {
+    /** What the customer sent with the request. */
+    public const string ATTACHMENTS = 'attachments';
+
     /** @use HasFactory<LeadFactory> */
     use HasFactory;
 
     use HasUlid;
+    use InteractsWithMedia;
     use LogsActivity;
     use SoftDeletes;
 
@@ -125,13 +131,22 @@ class Lead extends Model
      * The contact details are logged by name but never by value: an activity
      * log is read by more people than the lead itself, and a phone number
      * does not need to be in both.
+     *
+     * The status is not here because `ChangeLeadStatus` logs every move itself,
+     * with the reason; listing it too put each move on the timeline twice.
      */
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['status', 'assigned_to', 'lost_reason', 'service_id', 'area_id'])
+            ->logOnly(['assigned_to', 'service_id', 'area_id'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
+    }
+
+    /** Private: these are a customer's own photographs and plans. */
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection(self::ATTACHMENTS)->useDisk('local');
     }
 
     /**

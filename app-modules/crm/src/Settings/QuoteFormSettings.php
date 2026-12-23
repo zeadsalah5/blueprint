@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Crm\Settings;
 
+use Finishing\Crm\Support\DraftFiles;
 use Spatie\LaravelSettings\Settings;
 
 /**
@@ -58,6 +59,13 @@ class QuoteFormSettings extends Settings
      */
     public array $start_windows;
 
+    /**
+     * The same keys, labelled for /en.
+     *
+     * @var array<string, string>
+     */
+    public array $start_windows_en;
+
     /** Whether the email field is required as well as the phone. */
     public bool $require_email;
 
@@ -70,6 +78,24 @@ class QuoteFormSettings extends Settings
      * changes.
      */
     public string $consent_policy_version;
+
+    /**
+     * The start-time options in one language.
+     *
+     * @return array<string, string>
+     */
+    public function startWindows(string $locale): array
+    {
+        return $locale === 'en'
+            ? array_merge($this->start_windows, array_intersect_key($this->start_windows_en, $this->start_windows))
+            : $this->start_windows;
+    }
+
+    /** The largest file accepted: ours or the host's limit, whichever is lower. */
+    public function uploadLimitKb(): int
+    {
+        return min($this->upload_max_kb, DraftFiles::serverLimitKb());
+    }
 
     public static function group(): string
     {

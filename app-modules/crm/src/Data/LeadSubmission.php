@@ -46,6 +46,8 @@ class LeadSubmission extends Data
         public ?string $details = null,
         /** True only when the visitor actually ticked the box. */
         public bool $consented = false,
+        /** @var array<int, LeadFileDraft> */
+        public array $files = [],
     ) {}
 
     /**

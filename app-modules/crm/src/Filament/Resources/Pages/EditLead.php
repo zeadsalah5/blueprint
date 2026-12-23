@@ -22,6 +22,21 @@ class EditLead extends EditRecord
     protected static string $resource = LeadResource::class;
 
     /**
+     * The budget is a Money object, which Livewire cannot carry between
+     * requests, so every lead that had one was a 500 here. It is shown as text
+     * and never edited, so the form does not need it.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        unset($data['budget_min'], $data['budget_max']);
+
+        return $data;
+    }
+
+    /**
      * @return array<int, Action>
      */
     protected function getHeaderActions(): array

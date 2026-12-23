@@ -9,17 +9,24 @@ use Finishing\Catalog\Enums\PropertyType;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\FinishingLevel;
 use Finishing\Catalog\Models\Service;
+use Finishing\Crm\Actions\StoreDraftFile;
 use Finishing\Crm\Actions\SubmitLead;
 use Finishing\Crm\Data\LeadAttribution;
+use Finishing\Crm\Data\LeadFileDraft;
 use Finishing\Crm\Data\LeadSubmission;
 use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Enums\QuoteStep;
+use Finishing\Crm\Exceptions\RejectedUpload;
 use Finishing\Crm\Rules\EgyptianMobile;
 use Finishing\Crm\Settings\QuoteFormSettings;
+use Finishing\Crm\Support\DraftFiles;
 use Finishing\Crm\Support\ThankYouLink;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Renderless;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 /**
  * The seven-step quote wizard.
@@ -42,8 +49,19 @@ use Livewire\Component;
  */
 class QuoteWizard extends Component
 {
+    use WithFileUploads {
+        _startUpload as private startLivewireUpload;
+    }
+
     /** Where the answers live between requests. */
     public const string SESSION_KEY = 'crm.quote_wizard';
+
+    /**
+     * The files sent so far. In the session and never in a public property:
+     * the browser can write to those, and this list decides which file on the
+     * server is attached or deleted.
+     */
+    public const string FILES_KEY = 'crm.quote_files';
 
     public int $step = 1;
 
@@ -81,6 +99,10 @@ class QuoteWizard extends Component
     public string $startWindow = '';
 
     public string $notes = '';
+
+    // ---- step 5: files -----------------------------------------------------
+    /** One file in flight. Emptied as soon as it has been checked. */
+    public ?TemporaryUploadedFile $upload = null;
 
     // ---- step 6: who -------------------------------------------------------
     public string $name = '';
@@ -120,6 +142,103 @@ class QuoteWizard extends Component
     public function updated(): void
     {
         $this->remember();
+    }
+
+    /**
+     * The upload endpoint opens only while uploads are switched on. Without
+     * this anyone could keep sending files to a site that shows no upload step.
+     *
+     * @param  array<int, array<string, mixed>>  $fileInfo
+     */
+    #[Renderless]
+    public function _startUpload(string $name, array $fileInfo, bool $isMultiple): void
+    {
+        abort_unless($this->uploadsEnabled() && $name === 'upload' && ! $isMultiple, 403);
+
+        $this->startLivewireUpload($name, $fileInfo, $isMultiple);
+    }
+
+    /** One file has arrived: check it, park it, or say why not. */
+    public function updatedUpload(StoreDraftFile $store): void
+    {
+        $file = $this->upload;
+        $this->upload = null;
+
+        if ($file === null || ! $this->uploadsEnabled()) {
+            return;
+        }
+
+        $drafts = $this->files();
+
+        try {
+            if (count($drafts) >= DraftFiles::MAX_FILES) {
+                $this->refuse($file, (string) __('quote.file.tooMany', ['max' => DraftFiles::MAX_FILES]));
+
+                return;
+            }
+
+            if ($file->getSize() > $this->settings()->uploadLimitKb() * 1024) {
+                $this->refuse($file, (string) __('quote.file.tooBig', ['max' => DraftFiles::megabytes($this->settings()->uploadLimitKb())]));
+
+                return;
+            }
+
+            $drafts[] = $store->handle($file->getRealPath(), $file->getClientOriginalName());
+            $this->rememberFiles($drafts);
+        } catch (RejectedUpload $e) {
+            $this->refuse($file, (string) __('quote.file.'.$e->reason));
+        } finally {
+            $file->delete();
+        }
+    }
+
+    /**
+     * Called once before a batch. Files arrive one request at a time, so
+     * clearing on each arrival would let the next good file wipe the message
+     * about a refused one.
+     */
+    public function clearUploadErrors(): void
+    {
+        $this->resetErrorBag('upload');
+    }
+
+    private function refuse(TemporaryUploadedFile $file, string $why): void
+    {
+        $this->addError('upload', $file->getClientOriginalName().': '.$why);
+    }
+
+    public function removeFile(string $id): void
+    {
+        $keep = [];
+
+        foreach ($this->files() as $draft) {
+            $draft->id === $id ? DraftFiles::delete($draft) : $keep[] = $draft;
+        }
+
+        $this->rememberFiles($keep);
+        $this->resetErrorBag('upload');
+    }
+
+    /**
+     * @return list<LeadFileDraft>
+     */
+    public function files(): array
+    {
+        /** @var array<int, array<string, mixed>> $saved */
+        $saved = (array) session(self::FILES_KEY, []);
+
+        return array_values(array_map(LeadFileDraft::from(...), $saved));
+    }
+
+    /**
+     * @param  list<LeadFileDraft>  $drafts
+     */
+    private function rememberFiles(array $drafts): void
+    {
+        session()->put(self::FILES_KEY, array_map(
+            static fn (LeadFileDraft $draft): array => $draft->toArray(),
+            $drafts,
+        ));
     }
 
     public function next(): void
@@ -165,7 +284,7 @@ class QuoteWizard extends Component
             consentIp: request()->ip(),
         );
 
-        session()->forget(self::SESSION_KEY);
+        session()->forget([self::SESSION_KEY, self::FILES_KEY]);
 
         return $this->redirect(ThankYouLink::for($lead), navigate: false);
     }
@@ -184,8 +303,10 @@ class QuoteWizard extends Component
             'coverage' => $this->coverageFor($this->areaSlug),
             'levels' => $this->levelOptions(),
             'budgets' => $this->budgetOptions(),
-            'startWindows' => $this->settings()->start_windows,
-            'uploadsEnabled' => $this->uploadsEnabled(),
+            'startWindows' => $this->settings()->startWindows(app()->getLocale()),
+            'files' => $this->uploadsEnabled() ? $this->files() : [],
+            'uploadTypes' => DraftFiles::normaliseTypes($this->settings()->upload_extensions),
+            'uploadLimitKb' => $this->settings()->uploadLimitKb(),
         ]);
     }
 
@@ -242,11 +363,18 @@ class QuoteWizard extends Component
         }
 
         if ($this->startWindow !== '') {
-            $rows[(string) __('quote.start')] = $this->settings()->start_windows[$this->startWindow] ?? '';
+            $rows[(string) __('quote.start')] = $this->settings()->startWindows(app()->getLocale())[$this->startWindow] ?? '';
         }
 
         if (trim($this->notes) !== '') {
             $rows[(string) __('quote.notes')] = trim($this->notes);
+        }
+
+        if ($this->uploadsEnabled() && $this->files() !== []) {
+            $rows[(string) __('quote.step.Files')] = implode('، ', array_map(
+                static fn (LeadFileDraft $draft): string => $draft->name,
+                $this->files(),
+            ));
         }
 
         if (trim($this->name) !== '') {
@@ -611,6 +739,7 @@ class QuoteWizard extends Component
             startWindow: $this->startWindow === '' ? null : $this->startWindow,
             details: $this->detailsText(),
             consented: $this->consent,
+            files: $this->uploadsEnabled() ? $this->files() : [],
         );
     }
 

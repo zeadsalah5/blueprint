@@ -29,17 +29,7 @@
 
 ## Notes
 
-**This phase is not closed.** The items under "Not built yet" are in its task list.
-
-### Not built yet
-- **File uploads (task 3).** The `FileScanner` contract and the `Files` step
-  exist, but nothing accepts, scans or attaches a file. Uploads are off by
-  default and must stay off until this is built.
-- **Settings screens (tasks 2 and 8).** `QuoteFormSettings` and
-  `AnalyticsSettings` are stored and read, but no admin page edits them, so the
-  GTM container id cannot be entered from the panel.
-- **Activity timeline (tasks 6 and 7).** Every move is in the activity log and
-  notes are shown on the lead, but the log itself is not displayed there.
+Every task is built. One acceptance criterion is still open, below.
 
 ### Not verified
 - **`generate_lead` in GA4 DebugView.** Tests show the event is pushed once,
@@ -49,11 +39,20 @@
 ### Decided differently
 - **Status tabs, not a kanban board** (see `ListLeads`).
 
+### Before switching uploads on
+- They ship **off**. The switch is in Settings > Quote form.
+- **No virus scan** on this host (ADR 60). The screen says so, and each file is
+  marked unscanned on the lead.
+- **Check `upload_max_filesize` on the server.** The form uses the lower of that
+  and our own limit. PHP's default is 2 MB, which refuses most phone photos.
+- The board says 10 MB per file; ours defaults to 5 MB and can be raised to 10.
+
 ### Before site visits go live
 - **Mail.** `MAIL_MAILER=log` in `.env.example`: with that driver a confirmation
   is written to the log and reaches nobody, while the panel still reports it
   sent. Set a real mailer first.
-- **Cron.** Reminders need `schedule:run` in cron, beside the queue worker.
+- **Cron.** Reminders and the cleanup of unsent files need `schedule:run` in
+  cron, beside the queue worker.
 - **Cancelling does not notify the customer.** The panel tells staff to call.
 - **A lead without an email** gets no confirmation until phase 13 adds a
   WhatsApp driver; the panel warns the person booking.

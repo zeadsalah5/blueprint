@@ -12,7 +12,7 @@ namespace Finishing\Crm\Enums;
  * and nothing else, which is what lets a visitor answer in peace instead of
  * being told about questions they have not reached.
  *
- * `Files` is skippable: uploads ship switched off, because this host cannot
+ * `Files` is optional: uploads ship switched off, because this host cannot
  * scan a file (see `FileScanner`). When they are off the step is not rendered
  * and not counted, so the progress bar never shows a step nobody can reach.
  */

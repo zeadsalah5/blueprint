@@ -45,6 +45,7 @@ final class SubmitLead implements Action
     public function __construct(
         private readonly AssignLead $assign,
         private readonly QuoteFormSettings $settings,
+        private readonly AttachDraftFiles $attach,
     ) {}
 
     public function handle(
@@ -97,6 +98,10 @@ final class SubmitLead implements Action
 
             return [$lead, $event];
         });
+
+        // After the commit: copying files cannot be rolled back, and a failure
+        // here must not lose the lead.
+        $this->attach->handle($lead, $submission->files);
 
         Event::dispatch($event);
 
