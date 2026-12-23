@@ -51,6 +51,8 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property int|null $area_id
  * @property string|null $area_note
  * @property PropertyType|null $property_type
+ * @property string|null $property_type_note
+ * @property string|null $preferred_contact
  * @property int|null $size_sqm
  * @property int|null $finishing_level_id
  * @property Money|null $budget_min
@@ -87,8 +89,8 @@ class Lead extends Model
     /** @var list<string> */
     protected $fillable = [
         'reference', 'status', 'source', 'customer_id', 'assigned_to',
-        'name', 'phone', 'whatsapp', 'email',
-        'service_id', 'area_id', 'area_note', 'property_type', 'size_sqm',
+        'name', 'phone', 'whatsapp', 'email', 'preferred_contact',
+        'service_id', 'area_id', 'area_note', 'property_type', 'property_type_note', 'size_sqm',
         'finishing_level_id', 'budget_min', 'budget_max', 'start_window', 'details',
         'landing_url', 'referrer_url', 'utm_source', 'utm_medium', 'utm_campaign',
         'utm_term', 'utm_content', 'gclid', 'locale',

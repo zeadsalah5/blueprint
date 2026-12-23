@@ -34,6 +34,9 @@ class LeadSubmission extends Data
         public ?int $areaId = null,
         public ?string $areaNote = null,
         public ?PropertyType $propertyType = null,
+        /** Their own words when none of the property tiles fit. */
+        public ?string $propertyTypeNote = null,
+        public ?string $preferredContact = null,
         public ?int $sizeSqm = null,
         public ?int $finishingLevelId = null,
         /** Piasters, the visitor's own figure. */
@@ -89,6 +92,10 @@ class LeadSubmission extends Data
             'area_id' => $this->areaId,
             'area_note' => $this->areaNote === null || trim($this->areaNote) === '' ? null : trim($this->areaNote),
             'property_type' => $this->propertyType,
+            'property_type_note' => $this->propertyTypeNote === null || trim($this->propertyTypeNote) === ''
+                ? null
+                : trim($this->propertyTypeNote),
+            'preferred_contact' => $this->preferredContact,
             'size_sqm' => $this->sizeSqm,
             'finishing_level_id' => $this->finishingLevelId,
             'budget_min' => $this->budgetMin,

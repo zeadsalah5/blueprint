@@ -57,8 +57,14 @@ class LeadAttribution extends Data
     {
         $referrer = self::clean($request->headers->get('referer'));
 
+        // A request with no session is not an error here: a console command, a
+        // queued job and a component under test all have none, and
+        // attribution is a best effort rather than a requirement. Throwing
+        // would make the lead impossible to create at all.
+        $session = $request->hasSession() ? $request->session() : null;
+
         /** @var array<string, mixed> $parked */
-        $parked = (array) $request->session()->get(self::SESSION_KEY, []);
+        $parked = (array) ($session?->get(self::SESSION_KEY, []) ?? []);
 
         // The campaign belongs to the visit, not to whichever request happens
         // to submit the form — a POST to /leads carries no query string at
@@ -66,7 +72,7 @@ class LeadAttribution extends Data
         // and from the parked visit when it does not, or the lead would land
         // with the campaign only in its landing URL and nowhere countable.
         /** @var array<string, mixed> $lastParked */
-        $lastParked = (array) $request->session()->get(self::LAST_TOUCH_KEY, []);
+        $lastParked = (array) ($session?->get(self::LAST_TOUCH_KEY, []) ?? []);
 
         $utm = static fn (string $key): ?string => self::clean($request->query($key))
             ?? self::clean($lastParked[$key] ?? null)

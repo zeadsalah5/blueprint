@@ -8,6 +8,7 @@ use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\LandingPageController;
 use App\Http\Controllers\PublicSite\LeadController;
 use App\Http\Controllers\PublicSite\ProjectController;
+use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
 use App\Http\Controllers\PublicSite\ThankYouController;
@@ -57,6 +58,11 @@ $public = static function (): void {
     Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
     Route::get('/search', SearchController::class)->name('search');
+
+    // The quote wizard. A page of its own rather than a modal: it is the
+    // most linked-to conversion surface on the site and needs a URL that can
+    // be shared, bookmarked and measured.
+    Route::get('/quote', QuoteController::class)->name('quote');
 
     // The short forms post here. Throttled per IP: a quote form is the one
     // endpoint on the site worth hammering, and the honeypot only catches

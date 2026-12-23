@@ -1025,3 +1025,71 @@
   .mtoc { display: block; }
   .side-sticky { position: static; }
 }
+
+  /* ===================== Quote wizard ===================== */
+  /* Ported from docs/design/pages-desktop-ar/Quote.html onto the tokens
+     rather than its hex values, as the design rules require. */
+  .wz {
+    background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl); overflow: hidden;
+  }
+  .wz-h { padding: 28px 36px; border-bottom: 1px solid var(--color-border); }
+  .wz-b { padding: 36px; }
+  .wz-f {
+    padding: 20px 36px; border-top: 1px solid var(--color-border);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--color-canvas);
+  }
+
+  .wsteps { display: grid; grid-template-columns: repeat(var(--wz-steps, 7), minmax(0, 1fr)); gap: 6px; }
+  .ws {
+    display: flex; flex-direction: column; gap: calc(var(--spacing) * 2);
+    background: none; border: 0; padding: 0; text-align: start; font: inherit;
+    cursor: pointer; color: var(--color-text-muted);
+  }
+  .ws[disabled] { cursor: default; }
+  .ws .bar { height: 4px; border-radius: 2px; background: var(--color-border); }
+  .ws.done .bar { background: var(--color-success); }
+  .ws.cur .bar { background: var(--color-brand); }
+  .ws > span:last-child {
+    font-size: 12px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ws.cur > span:last-child { color: var(--color-ink); }
+
+  .wq { font-size: 28px; font-weight: 700; line-height: 1.5; margin: 0; color: var(--color-ink); }
+
+  /* A choice tile. The real radio or checkbox stays in the markup and is
+     visually hidden, so the keyboard and screen readers get a native control
+     while the eye gets the board's card. */
+  .otile {
+    display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5);
+    padding: 18px 20px; cursor: pointer;
+    border: 1px solid var(--color-stone-400); border-radius: var(--radius-md);
+    background: var(--color-surface); transition: border-color .15s, box-shadow .15s;
+  }
+  .otile:hover { border-color: var(--color-stone-500); }
+  .otile.is-on { border-color: var(--color-brand); box-shadow: 0 0 0 2px rgb(from var(--color-brand) r g b / .18); }
+  .otile:focus-within { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+  /* The coverage badge. Neutral when the count is zero: see the template. */
+  .cov {
+    display: flex; gap: calc(var(--spacing) * 2); align-items: center; margin: 0;
+    font-size: var(--text-small); color: var(--color-text-muted);
+  }
+  .cov-ok { color: var(--color-success); font-weight: 600; }
+
+  .rev { display: grid; gap: 18px; margin: 0; }
+  .rev dt { margin: 0; }
+  .rev dd { margin: calc(var(--spacing) * 1.5) 0 0; }
+
+  @media (max-width: 760px) {
+    .wz-h, .wz-b, .wz-f { padding-inline: 20px; }
+    .wz-b { padding-block: 24px; }
+    .wq { font-size: 22px; }
+    /* Seven labels do not fit a phone: the bars stay as the progress
+       indicator and only the current step is named, which is the board's
+       mobile composition. */
+    .ws > span:last-child { display: none; }
+    .ws.cur > span:last-child { display: block; }
+  }
