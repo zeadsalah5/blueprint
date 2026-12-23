@@ -34,7 +34,6 @@ use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
 use Finishing\Core\Filament\Support\LocaleTabs;
-use Finishing\Core\ValueObjects\Money;
 use Finishing\Seo\Filament\Support\SeoFields;
 use Illuminate\Support\Str;
 use UnitEnum;
@@ -141,9 +140,6 @@ class ServiceResource extends Resource
                             ->numeric()
                             ->minValue(0)
                             ->helperText('اتركه فارغًا إذا لم يتحدد سعر — لن يُعرض أي رقم')
-                            ->formatStateUsing(static fn (mixed $state): ?string => $state instanceof Money
-                                ? $state->toDecimalString()
-                                : null)
                             ->dehydrateStateUsing(static fn (mixed $state): ?int => ($state === null || $state === '')
                                 ? null
                                 : (int) round(((float) $state) * 100)),

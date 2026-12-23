@@ -127,9 +127,6 @@ class MaterialResource extends Resource
                             ->numeric()
                             ->minValue(0)
                             ->helperText('اتركه فارغًا إذا لم يُتفق على سعر — لن يُعرض أي رقم')
-                            ->formatStateUsing(static fn (mixed $state): ?string => $state instanceof Money
-                                ? $state->toDecimalString()
-                                : null)
                             ->dehydrateStateUsing(static fn (mixed $state): ?int => ($state === null || $state === '')
                                 ? null
                                 : (int) round(((float) $state) * 100)),

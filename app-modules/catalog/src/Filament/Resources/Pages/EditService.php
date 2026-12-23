@@ -12,6 +12,7 @@ use Finishing\Catalog\Actions\UpdateService;
 use Finishing\Catalog\Filament\Resources\ServiceResource;
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\ValueObjects\Money;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
 
@@ -26,6 +27,23 @@ use RuntimeException;
 class EditService extends EditRecord
 {
     protected static string $resource = ServiceResource::class;
+
+    /**
+     * The price arrives as a Money object, which the numeric input cannot cast.
+     * It is handed over in pounds as a decimal string; the field turns it back
+     * into piasters on save.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $price = $data['starting_price'] ?? null;
+
+        $data['starting_price'] = $price instanceof Money ? $price->toDecimalString() : null;
+
+        return $data;
+    }
 
     /**
      * @return array<int, Action>
