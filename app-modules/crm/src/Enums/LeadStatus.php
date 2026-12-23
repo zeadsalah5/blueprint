@@ -81,6 +81,21 @@ enum LeadStatus: string
     }
 
     /**
+     * The open statuses as their stored values.
+     *
+     * Exists so a plain query builder can express "still open" without the
+     * model scope: Filament hands resources a `Builder<Model>`, which cannot
+     * resolve `scopeOpen`, and duplicating the condition at each call site
+     * would be two places to get it wrong.
+     *
+     * @return list<string>
+     */
+    public static function openValues(): array
+    {
+        return array_map(static fn (self $status): string => $status->value, self::open());
+    }
+
+    /**
      * @return array<string, string>
      */
     public static function options(): array

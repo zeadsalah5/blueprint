@@ -43,8 +43,8 @@ class ListLeads extends ListRecords
     {
         $tabs = [
             'open' => Tab::make('المفتوحة')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->open())
-                ->badge(static fn (): int => LeadResource::getEloquentQuery()->open()->count()),
+                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->whereIn('status', LeadStatus::openValues()))
+                ->badge(static fn (): int => LeadResource::getEloquentQuery()->whereIn('status', LeadStatus::openValues())->count()),
         ];
 
         foreach (LeadStatus::cases() as $status) {

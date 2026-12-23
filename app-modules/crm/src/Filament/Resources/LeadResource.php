@@ -28,6 +28,7 @@ use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use UnitEnum;
 
@@ -78,7 +79,13 @@ class LeadResource extends Resource
     /**
      * An agent's list is their own leads and nobody else's.
      *
-     * @return Builder<Lead>
+     * `Builder<Model>`, not `Builder<Lead>`: that is genuinely what Filament's
+     * parent hands back, and claiming otherwise would be a docblock that lies
+     * about its own value. It is also why "still open" is expressed with
+     * `LeadStatus::openValues()` here rather than the model's `open()` scope,
+     * which a `Builder<Model>` cannot resolve.
+     *
+     * @return Builder<Model>
      */
     public static function getEloquentQuery(): Builder
     {
@@ -193,10 +200,10 @@ class LeadResource extends Resource
                 // filter cannot express it.
                 Filter::make('open')
                     ->label('مفتوحة فقط')
-                    ->query(static fn (Builder $query): Builder => $query->open()),
+                    ->query(static fn (Builder $query): Builder => $query->whereIn('status', LeadStatus::openValues())),
             ])
             ->recordActions([
-                static::statusAction(),
+                self::statusAction(),
                 EditAction::make(),
                 DeleteAction::make(),
             ]);

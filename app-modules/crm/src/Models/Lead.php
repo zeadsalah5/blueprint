@@ -189,7 +189,7 @@ class Lead extends Model
      */
     public function scopeOpen(Builder $query): void
     {
-        $query->whereIn('status', array_column(LeadStatus::open(), 'value'));
+        $query->whereIn('status', LeadStatus::openValues());
     }
 
     /**
