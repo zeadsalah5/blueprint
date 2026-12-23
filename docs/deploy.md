@@ -136,7 +136,18 @@ Cron `44v5LMZIAW`, every minute, per `CLAUDE.md`:
 * * * * * /opt/alt/php84/usr/bin/php /home/u522376395/domains/bubbly-lightgray-mallard-33.hostingersite.com/public_html/artisan queue:work --stop-when-empty
 ```
 
+## The scheduler
+
+Cron `bEf7JWmO54`, every minute, added with phase 06. It sends site-visit
+reminders and deletes files from quote forms nobody sent:
+
+```
+* * * * * /opt/alt/php84/usr/bin/php /home/u522376395/domains/bubbly-lightgray-mallard-33.hostingersite.com/public_html/artisan schedule:run
+```
+
 ## Redeploying after new work lands
+
+Back up the database first, into `~/site-backups/` and never under `public_html`.
 
 ```sh
 P=/opt/alt/php84/usr/bin/php
@@ -166,7 +177,13 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
   testimonials were created: inventing them would be the fabricated content the
   brand rules forbid. Those pages render their empty states until an editor adds
   real work.
-- **Phases 06–08 are not built.** The client is looking at an incomplete site.
+- **Phases 07 and 08 are not built.** The client is looking at an incomplete site.
+
+## Deploys
+
+| Date | Commit | Backup taken first |
+| --- | --- | --- |
+| 2026-12-24 | `1b6c33d` (phase 06) | `~/site-backups/blueprint-before-phase-06-20261224/` |
 
 ## The app that was here before
 
