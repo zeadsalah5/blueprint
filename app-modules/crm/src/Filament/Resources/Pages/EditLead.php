@@ -6,8 +6,16 @@ namespace Finishing\Crm\Filament\Resources\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
+use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
+use Finishing\Crm\Actions\BookSiteVisit;
+use Finishing\Crm\Actions\ReleaseSiteVisit;
 use Finishing\Crm\Filament\Resources\LeadResource;
+use Finishing\Crm\Models\EngineerSlot;
+use Finishing\Crm\Models\Lead;
+use Illuminate\Support\Facades\Auth;
+use RuntimeException;
 
 class EditLead extends EditRecord
 {
@@ -18,6 +26,134 @@ class EditLead extends EditRecord
      */
     protected function getHeaderActions(): array
     {
-        return [DeleteAction::make()];
+        return [
+            $this->bookVisitAction(),
+            $this->cancelVisitAction(),
+            DeleteAction::make(),
+        ];
+    }
+
+    /**
+     * Books one of the free windows from the engineers' calendar.
+     *
+     * The options are the engineer's actual free windows, narrowed to the
+     * lead's area, rather than a date field: a coordinator picking a time an
+     * engineer is already booked for is the mistake this screen exists to
+     * stop.
+     */
+    private function bookVisitAction(): Action
+    {
+        return Action::make('bookVisit')
+            ->label('احجز معاينة')
+            ->icon('heroicon-o-calendar-days')
+            ->visible(fn (): bool => $this->currentSlot() === null)
+            ->schema([
+                Select::make('slot')
+                    ->label('الموعد المتاح')
+                    ->options(fn (): array => $this->slotOptions())
+                    ->required()
+                    ->searchable()
+                    ->helperText('المواعيد المتاحة لمنطقة الطلب، بتوقيت القاهرة.'),
+            ])
+            ->action(function (array $data): void {
+                /** @var Lead $lead */
+                $lead = $this->getRecord();
+
+                $slot = EngineerSlot::query()->find($data['slot']);
+
+                if (! $slot instanceof EngineerSlot) {
+                    Notification::make()->danger()->title('الموعد ده مابقاش موجود.')->send();
+
+                    return;
+                }
+
+                try {
+                    $booked = app(BookSiteVisit::class)->handle($lead, $slot);
+                } catch (RuntimeException) {
+                    Notification::make()->danger()->title('الموعد ده اتحجز أو وقته فات — اختار موعد تاني.')->send();
+
+                    return;
+                }
+
+                $when = $booked->starts_at->timezone('Africa/Cairo')->translatedFormat('j F — g:i a');
+
+                // Said plainly when the customer could not be reached, because
+                // the coordinator is the fallback: there is no WhatsApp driver
+                // until phase 13, so a lead with no email is nobody's problem
+                // unless somebody is told.
+                $lead->email === null || $lead->email === ''
+                    ? Notification::make()
+                        ->warning()
+                        ->title("اتحجز {$when}")
+                        ->body('مفيش إيميل للعميل — كلّمه بنفسك لتأكيد الموعد.')
+                        ->persistent()
+                        ->send()
+                    : Notification::make()
+                        ->success()
+                        ->title("اتحجز {$when}")
+                        ->body('اتبعت تأكيد للعميل.')
+                        ->send();
+
+                $this->refreshFormData(['status']);
+            });
+    }
+
+    private function cancelVisitAction(): Action
+    {
+        return Action::make('cancelVisit')
+            ->label('إلغاء المعاينة')
+            ->icon('heroicon-o-x-circle')
+            ->color('danger')
+            ->requiresConfirmation()
+            ->modalDescription('الموعد هيرجع متاح لطلب تاني، والطلب هيرجع لحالة «مؤهل». العميل مش بيتبلّغ تلقائيًا — كلّمه.')
+            ->visible(fn (): bool => $this->currentSlot() !== null
+                && Auth::user()?->can('release', EngineerSlot::class) === true)
+            ->action(function (): void {
+                $slot = $this->currentSlot();
+
+                if ($slot === null) {
+                    return;
+                }
+
+                app(ReleaseSiteVisit::class)->handle($slot);
+
+                Notification::make()->success()->title('اتلغت المعاينة')->send();
+
+                $this->refreshFormData(['status']);
+            });
+    }
+
+    private function currentSlot(): ?EngineerSlot
+    {
+        return EngineerSlot::query()
+            ->where('lead_id', $this->getRecord()->getKey())
+            ->where('starts_at', '>=', now()->startOfDay())
+            ->orderBy('starts_at')
+            ->first();
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function slotOptions(): array
+    {
+        /** @var Lead $lead */
+        $lead = $this->getRecord();
+
+        $query = EngineerSlot::query()->bookable()->with('engineer');
+
+        if ($lead->area_id !== null) {
+            $query->forArea($lead->area_id);
+        }
+
+        return $query
+            ->orderBy('starts_at')
+            ->limit(100)
+            ->get()
+            ->mapWithKeys(static fn (EngineerSlot $slot): array => [
+                $slot->getKey() => $slot->starts_at->timezone('Africa/Cairo')->translatedFormat('l j F — g:i a')
+                    .' · '.($slot->engineer->name ?? '—'),
+            ])
+            ->all();
     }
 }

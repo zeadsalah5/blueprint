@@ -21,11 +21,42 @@
 
 ## Acceptance criteria
 
-- [ ] A wizard submission appears in the CRM with the correct source and UTM data
-- [ ] The lead is assigned to an agent automatically
-- [ ] Refreshing mid-wizard keeps the answers; a server error keeps all data
+- [x] A wizard submission appears in the CRM with the correct source and UTM data
+- [x] The lead is assigned to an agent automatically
+- [x] Refreshing mid-wizard keeps the answers; a server error keeps all data
 - [ ] generate_lead appears in GA4 DebugView only after a successful save
-- [ ] sales_agent cannot see other agents' leads (policy test)
+- [x] sales_agent cannot see other agents' leads (policy test)
+
+## Notes
+
+**This phase is not closed.** The items under "Not built yet" are in its task list.
+
+### Not built yet
+- **File uploads (task 3).** The `FileScanner` contract and the `Files` step
+  exist, but nothing accepts, scans or attaches a file. Uploads are off by
+  default and must stay off until this is built.
+- **Settings screens (tasks 2 and 8).** `QuoteFormSettings` and
+  `AnalyticsSettings` are stored and read, but no admin page edits them, so the
+  GTM container id cannot be entered from the panel.
+- **Activity timeline (tasks 6 and 7).** Every move is in the activity log and
+  notes are shown on the lead, but the log itself is not displayed there.
+
+### Not verified
+- **`generate_lead` in GA4 DebugView.** Tests show the event is pushed once,
+  only after the lead is saved. DebugView needs the company's own GA4 property
+  and container, so the criterion stays unticked.
+
+### Decided differently
+- **Status tabs, not a kanban board** (see `ListLeads`).
+
+### Before site visits go live
+- **Mail.** `MAIL_MAILER=log` in `.env.example`: with that driver a confirmation
+  is written to the log and reaches nobody, while the panel still reports it
+  sent. Set a real mailer first.
+- **Cron.** Reminders need `schedule:run` in cron, beside the queue worker.
+- **Cancelling does not notify the customer.** The panel tells staff to call.
+- **A lead without an email** gets no confirmation until phase 13 adds a
+  WhatsApp driver; the panel warns the person booking.
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.

@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Finishing\Crm\Providers;
 
+use Finishing\Crm\Console\SendVisitReminders;
 use Finishing\Crm\Livewire\QuoteWizard;
+use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
 use Finishing\Crm\Models\LeadNote;
+use Finishing\Crm\Policies\EngineerSlotPolicy;
 use Finishing\Crm\Policies\LeadNotePolicy;
 use Finishing\Crm\Policies\LeadPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -19,6 +22,10 @@ class CrmServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->runningInConsole()) {
+            $this->commands([SendVisitReminders::class]);
+        }
+
         // Registered by hand because the component lives in a module and
         // Livewire only auto-discovers under app/. The view stays in
         // resources/views with the rest of the public site: the class is
@@ -34,5 +41,7 @@ class CrmServiceProvider extends ServiceProvider
         // related model before rendering a relation manager, so without this
         // the notes panel never appeared at all.
         Gate::policy(LeadNote::class, LeadNotePolicy::class);
+
+        Gate::policy(EngineerSlot::class, EngineerSlotPolicy::class);
     }
 }
