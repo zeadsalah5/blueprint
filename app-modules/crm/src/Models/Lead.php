@@ -14,6 +14,7 @@ use Finishing\Core\ValueObjects\Money;
 use Finishing\Crm\Database\Factories\LeadFactory;
 use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Enums\LeadStatus;
+use Finishing\Identity\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -155,6 +156,16 @@ class Lead extends Model
     public function finishingLevel(): BelongsTo
     {
         return $this->belongsTo(FinishingLevel::class);
+    }
+
+    /**
+     * The sales agent this lead belongs to, if anyone covers its area.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function assignedAgent(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 
     /**

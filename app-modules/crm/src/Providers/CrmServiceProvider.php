@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace Finishing\Crm\Providers;
 
 use Finishing\Crm\Livewire\QuoteWizard;
+use Finishing\Crm\Models\Lead;
+use Finishing\Crm\Models\LeadNote;
+use Finishing\Crm\Policies\LeadNotePolicy;
+use Finishing\Crm\Policies\LeadPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
@@ -19,5 +24,15 @@ class CrmServiceProvider extends ServiceProvider
         // resources/views with the rest of the public site: the class is
         // business logic, the template is part of the design system.
         Livewire::component('quote-wizard', QuoteWizard::class);
+
+        // A sales_agent sees only their own leads. Registered here rather
+        // than relying on Laravel's convention, because the model and the
+        // policy live in a module and the convention looks in app/Policies.
+        Gate::policy(Lead::class, LeadPolicy::class);
+
+        // Needed as well as useful: Filament authorises `viewAny` on the
+        // related model before rendering a relation manager, so without this
+        // the notes panel never appeared at all.
+        Gate::policy(LeadNote::class, LeadNotePolicy::class);
     }
 }

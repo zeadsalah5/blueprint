@@ -57,6 +57,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: base_path('app-modules/content/src/Filament/Resources'), for: 'Finishing\Content\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/portfolio/src/Filament/Resources'), for: 'Finishing\Portfolio\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/seo/src/Filament/Resources'), for: 'Finishing\Seo\Filament\Resources')
+            ->discoverResources(in: base_path('app-modules/crm/src/Filament/Resources'), for: 'Finishing\Crm\Filament\Resources')
             ->discoverPages(in: base_path('app-modules/seo/src/Filament/Pages'), for: 'Finishing\Seo\Filament\Pages')
             ->navigationGroups([
                 'الكتالوج',
