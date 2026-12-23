@@ -129,7 +129,26 @@ jobs:
           DB_PASSWORD: root
 
       - name: Static analysis
-        run: composer analyse
+        run: |
+          set +e
+          composer analyse 2>&1 | tee /tmp/phpstan.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            # Same reason as the Tests step: annotations are public on a public
+            # repository while job logs need a token, so folding the tail into
+            # one line is what makes the cause readable from the API.
+            summary=$(tail -c 2500 /tmp/phpstan.log | tr -s '[:space:]' ' ')
+            echo "::error title=Static analysis::${summary}"
+          fi
+          exit $code
 
       - name: Code style
-        run: vendor/bin/pint --test
+        run: |
+          set +e
+          vendor/bin/pint --test 2>&1 | tee /tmp/pint.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            summary=$(tail -c 2000 /tmp/pint.log | tr -s '[:space:]' ' ')
+            echo "::error title=Code style::${summary}"
+          fi
+          exit $code
