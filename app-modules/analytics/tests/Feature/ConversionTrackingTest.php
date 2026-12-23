@@ -30,7 +30,10 @@ beforeEach(function (): void {
     Area::factory()->active()->childOf($cairo)->create(['slug' => 'maadi']);
 });
 
-/** @return array<string, mixed> */
+/**
+ * @param  array<string, mixed>  $overrides
+ * @return array<string, mixed>
+ */
 function leadPost(array $overrides = []): array
 {
     return array_merge([
@@ -76,7 +79,7 @@ it('fires generate_lead on the thank-you page, after the lead is committed', fun
     $response = post('/leads', leadPost());
     $lead = Lead::query()->latest('id')->firstOrFail();
 
-    $page = get($response->headers->get('location'))->assertOk()->content();
+    $page = get((string) $response->headers->get('location'))->assertOk()->content();
 
     // The row exists by the time the event is on the page, which is the whole
     // reason it hangs off the domain event rather than a click.
