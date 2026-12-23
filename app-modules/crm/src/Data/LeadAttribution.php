@@ -21,8 +21,19 @@ use Spatie\LaravelData\Data;
  */
 class LeadAttribution extends Data
 {
-    /** The session key the first touch is parked under. */
+    /** The session key the first touch is parked under, written once. */
     public const string SESSION_KEY = 'crm.first_touch';
+
+    /**
+     * The most recent channel, overwritten whenever a new one appears.
+     *
+     * Kept apart from the first touch because the two have opposite update
+     * rules: the first touch must never change, and the last touch must.
+     * Without this the last touch could only ever be read off the request
+     * that submitted the form — which carries no campaign — so it would
+     * always collapse back to the first touch and tell nobody anything.
+     */
+    public const string LAST_TOUCH_KEY = 'crm.last_touch';
 
     public function __construct(
         public ?string $landingUrl = null,
@@ -44,24 +55,52 @@ class LeadAttribution extends Data
      */
     public static function fromRequest(Request $request): self
     {
-        $utmSource = self::clean($request->query('utm_source'));
         $referrer = self::clean($request->headers->get('referer'));
-
-        $lastTouch = $utmSource ?? self::sourceFromReferrer($referrer);
 
         /** @var array<string, mixed> $parked */
         $parked = (array) $request->session()->get(self::SESSION_KEY, []);
-        $firstTouch = self::clean($parked['source'] ?? null) ?? $lastTouch;
+
+        // The campaign belongs to the visit, not to whichever request happens
+        // to submit the form — a POST to /leads carries no query string at
+        // all. So each parameter is read from this request when it has one
+        // and from the parked visit when it does not, or the lead would land
+        // with the campaign only in its landing URL and nowhere countable.
+        /** @var array<string, mixed> $lastParked */
+        $lastParked = (array) $request->session()->get(self::LAST_TOUCH_KEY, []);
+
+        $utm = static fn (string $key): ?string => self::clean($request->query($key))
+            ?? self::clean($lastParked[$key] ?? null)
+            ?? self::clean($parked[$key] ?? null);
+
+        $utmSource = $utm('utm_source');
+        $parkedSource = self::clean($parked['source'] ?? null);
+
+        // Last non-direct. A visitor who arrived from Google, read for a week
+        // and then submitted from an internal page has no *new* channel, and
+        // null there would read as "we do not know" — when in fact the last
+        // channel we can attribute is still Google. Only a genuinely new
+        // campaign or external referrer displaces it.
+        $lastTouch = self::channelOf($request)
+            ?? self::clean($lastParked['source'] ?? null)
+            ?? $parkedSource;
+
+        $firstTouch = $parkedSource ?? $lastTouch;
+
+        // On a POST the request's own URL is the endpoint the form submitted
+        // to, not a page anybody landed on. Recording `/leads` as the landing
+        // page would be worse than recording nothing, so a non-GET falls back
+        // to the referrer — the page the form was actually on.
+        $ownUrl = $request->isMethod('GET') ? self::clean($request->fullUrl()) : $referrer;
 
         return new self(
-            landingUrl: self::clean($parked['landing_url'] ?? null) ?? self::clean($request->fullUrl()),
+            landingUrl: self::clean($parked['landing_url'] ?? null) ?? $ownUrl,
             referrerUrl: self::clean($parked['referrer'] ?? null) ?? $referrer,
             utmSource: $utmSource,
-            utmMedium: self::clean($request->query('utm_medium')),
-            utmCampaign: self::clean($request->query('utm_campaign')),
-            utmTerm: self::clean($request->query('utm_term')),
-            utmContent: self::clean($request->query('utm_content')),
-            gclid: self::clean($request->query('gclid')),
+            utmMedium: $utm('utm_medium'),
+            utmCampaign: $utm('utm_campaign'),
+            utmTerm: $utm('utm_term'),
+            utmContent: $utm('utm_content'),
+            gclid: $utm('gclid'),
             locale: app()->getLocale(),
             firstTouchSource: $firstTouch,
             lastTouchSource: $lastTouch,
@@ -72,6 +111,10 @@ class LeadAttribution extends Data
      * What to park in the session on a visitor's first page view, so a lead
      * three days later still knows what brought them.
      *
+     * The campaign parameters are parked with it, because the form's own POST
+     * carries no query string and the lead would otherwise have the campaign
+     * in its landing URL but in none of the columns a report groups by.
+     *
      * @return array<string, string|null>
      */
     public function forSession(): array
@@ -80,6 +123,12 @@ class LeadAttribution extends Data
             'source' => $this->firstTouchSource,
             'landing_url' => $this->landingUrl,
             'referrer' => $this->referrerUrl,
+            'utm_source' => $this->utmSource,
+            'utm_medium' => $this->utmMedium,
+            'utm_campaign' => $this->utmCampaign,
+            'utm_term' => $this->utmTerm,
+            'utm_content' => $this->utmContent,
+            'gclid' => $this->gclid,
         ];
     }
 
@@ -102,6 +151,36 @@ class LeadAttribution extends Data
             'locale' => $this->locale,
             'first_touch_source' => $this->firstTouchSource,
             'last_touch_source' => $this->lastTouchSource,
+        ];
+    }
+
+    /**
+     * The channel this one request carries, if any: an explicit campaign, or
+     * an external referrer. Null means the visitor arrived with nothing new
+     * to say about where they came from.
+     */
+    public static function channelOf(Request $request): ?string
+    {
+        return self::clean($request->query('utm_source'))
+            ?? self::sourceFromReferrer(self::clean($request->headers->get('referer')));
+    }
+
+    /**
+     * What to park as the most recent channel. Only the campaign, not the
+     * landing page: the first touch owns where the visit started.
+     *
+     * @return array<string, string|null>
+     */
+    public function forLastTouch(): array
+    {
+        return [
+            'source' => $this->lastTouchSource,
+            'utm_source' => $this->utmSource,
+            'utm_medium' => $this->utmMedium,
+            'utm_campaign' => $this->utmCampaign,
+            'utm_term' => $this->utmTerm,
+            'utm_content' => $this->utmContent,
+            'gclid' => $this->gclid,
         ];
     }
 

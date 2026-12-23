@@ -6,14 +6,24 @@
     keypad, and the pattern is the real Egyptian mobile shape so the browser
     can tell the visitor before the server has to.
 --}}
+{{--
+    `id` is separate from `name` because a page can carry two of these — the
+    short form in the CTA band and another in a footer — and they need
+    distinct ids for their labels while posting the same field name. Tying the
+    two together once meant the phone arrived as `quick-phone` and validation
+    on `phone` never saw it.
+--}}
 @props([
     'name' => 'phone',
+    'id' => null,
     'value' => null,
 ])
 
+@php $fieldId = $id ?? $name; @endphp
+
 <input
     {{ $attributes->class('inp') }}
-    id="{{ $name }}"
+    id="{{ $fieldId }}"
     name="{{ $name }}"
     type="tel"
     inputmode="tel"
@@ -23,5 +33,5 @@
     maxlength="11"
     placeholder="{{ __('phPhone') }}"
     value="{{ $value }}"
-    aria-describedby="{{ $name }}-error"
+    aria-describedby="{{ $fieldId }}-error"
 >

@@ -318,6 +318,23 @@
   .emsg { display: flex; gap: calc(var(--spacing) * 1.5); align-items: center; font-size: 13px; color: var(--color-error); font-weight: 500; }
   .hint { font-size: 13px; color: var(--color-text-muted); }
 
+  /* The consent tick. A real checkbox, sized up to the 20px the board draws
+     and to something a thumb can hit, with the label as its hit area too. */
+  .chk { display: flex; gap: calc(var(--spacing) * 2.5); align-items: flex-start; cursor: pointer; }
+  .chk input[type="checkbox"] {
+    inline-size: 20px; block-size: 20px; margin-block-start: 2px;
+    accent-color: var(--color-brand); flex: none; cursor: pointer;
+  }
+
+  /* The honeypot. Taken out of the layout and off the screen rather than
+     `display: none`, so a naive bot still finds and fills it while no person
+     ever sees or tabs to it. `aria-hidden` and `tabindex="-1"` on the markup
+     keep it away from assistive technology. */
+  .hp {
+    position: absolute; inline-size: 1px; block-size: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
   /* ===================== Sub-navigation ===================== */
   .subnav {
     position: sticky; top: var(--size-header); z-index: 30;

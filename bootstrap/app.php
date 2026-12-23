@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CaptureAttribution;
 use Finishing\Seo\Actions\ResolveNotFound;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,7 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        /*
+         * Park a visitor's first touch on their first page view. Attribution
+         * read off the form's own POST would carry no campaign and no landing
+         * page, so somebody who arrived from an ad a week ago would be
+         * recorded as having come from nowhere.
+         */
+        $middleware->web(append: [
+            CaptureAttribution::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

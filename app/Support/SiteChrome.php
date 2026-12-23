@@ -62,18 +62,50 @@ final class SiteChrome
     }
 
     /**
-     * Every active area name, flat — the quote form's area select.
+     * Every active area name, flat — for anything that only displays them.
      *
      * @return list<string>
      */
     public function areaNames(): array
     {
+        return array_values($this->areaOptions());
+    }
+
+    /**
+     * The area select's options, as `slug => name`.
+     *
+     * Slugs, not ids. A form that posted `area_id=37` would put a sequential
+     * internal key in public markup, which is the thing the ULID rule exists
+     * to avoid, and the id would mean nothing to anyone reading the request.
+     * The controller resolves the slug, which also fails safely: an unknown
+     * slug is a validation error rather than a foreign-key explosion.
+     *
+     * @return array<string, string>
+     */
+    public function areaOptions(): array
+    {
         $out = [];
 
         foreach ($this->regions() as $region) {
             foreach ($region->areas as $area) {
-                $out[] = $area->name;
+                $out[$area->slug] = $area->name;
             }
+        }
+
+        return $out;
+    }
+
+    /**
+     * The service select's options, as `slug => name`.
+     *
+     * @return array<string, string>
+     */
+    public function serviceOptions(): array
+    {
+        $out = [];
+
+        foreach ($this->services()->all() as $service) {
+            $out[$service->slug] = $service->name;
         }
 
         return $out;

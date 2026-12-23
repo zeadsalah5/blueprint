@@ -6,6 +6,7 @@ use App\Http\Controllers\PublicSite\AreaController;
 use App\Http\Controllers\PublicSite\BlogController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\LandingPageController;
+use App\Http\Controllers\PublicSite\LeadController;
 use App\Http\Controllers\PublicSite\ProjectController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
@@ -56,6 +57,14 @@ $public = static function (): void {
     Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
     Route::get('/search', SearchController::class)->name('search');
+
+    // The short forms post here. Throttled per IP: a quote form is the one
+    // endpoint on the site worth hammering, and the honeypot only catches
+    // bots that fill every field. Six a minute is far above what a person
+    // filling a form by hand ever needs.
+    Route::post('/leads', [LeadController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('leads.store');
 
     // Reached only from a signed redirect after a lead commits, so the
     // reference cannot be found by guessing a URL. `signed` rejects a
