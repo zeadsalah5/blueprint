@@ -33,7 +33,7 @@ function breakdownRows(): array
     $method->setAccessible(true);
 
     return $method->invoke($widget)->get()
-        ->map(static fn (mixed $row): string => $row->getAttribute('grouping').'|'.$row->getAttribute('label').'|'.$row->getAttribute('total'))
+        ->map(static fn (mixed $row): string => $row->getAttribute('dimension').'|'.$row->getAttribute('label').'|'.$row->getAttribute('total'))
         ->all();
 }
 

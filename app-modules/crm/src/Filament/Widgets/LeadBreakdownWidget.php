@@ -52,7 +52,7 @@ class LeadBreakdownWidget extends TableWidget
 
     public function getTableRecordKey(mixed $record): string
     {
-        return (string) ($record->getAttribute('grouping').':'.$record->getAttribute('label'));
+        return (string) ($record->getAttribute('dimension').':'.$record->getAttribute('label'));
     }
 
     public function table(Table $table): Table
@@ -61,11 +61,11 @@ class LeadBreakdownWidget extends TableWidget
             ->heading('من أين تأتي الطلبات')
             ->query(fn (): Builder => $this->breakdownQuery())
             ->columns([
-                TextColumn::make('grouping')->label('التصنيف'),
+                TextColumn::make('dimension')->label('التصنيف'),
                 TextColumn::make('label')
                     ->label('القيمة')
                     // Source values are stored keys; a person reads the label.
-                    ->formatStateUsing(static fn (string $state, mixed $record): string => $record->getAttribute('grouping') === 'المصدر'
+                    ->formatStateUsing(static fn (string $state, mixed $record): string => $record->getAttribute('dimension') === 'المصدر'
                         ? (LeadSource::tryFrom($state)?->label() ?? $state)
                         : $state),
                 TextColumn::make('total')->label('الطلبات')->alignEnd()->sortable(),
@@ -86,23 +86,29 @@ class LeadBreakdownWidget extends TableWidget
      */
     private function breakdownQuery(): Builder
     {
+        // `dimension`, not `grouping`: the latter is a reserved word in
+        // MySQL 8 (it belongs to GROUPING(), the ROLLUP function) and not in
+        // MariaDB 10.4, so the alias parsed locally and was a syntax error in
+        // CI. The second MariaDB/MySQL divergence this phase has hit, and the
+        // reason ADR 25 keeps a real MySQL in the pipeline.
+        //
         // Each group carries `min(leads.id)` as its id. Filament orders a
         // table by the model's qualified key as a tiebreaker, so without a
         // column of that name the whole widget died on `leads.id` not
         // existing — and the subquery is aliased `leads` for the same reason,
         // so a qualified reference still resolves.
         $bySource = LeadResource::getEloquentQuery()
-            ->selectRaw("min(leads.id) as id, 'المصدر' as grouping, source as label, count(*) as total")
+            ->selectRaw("min(leads.id) as id, 'المصدر' as dimension, source as label, count(*) as total")
             ->groupBy('source');
 
         $byService = LeadResource::getEloquentQuery()
             ->join('services', 'services.id', '=', 'leads.service_id')
-            ->selectRaw("min(leads.id) as id, 'الخدمة' as grouping, services.slug as label, count(*) as total")
+            ->selectRaw("min(leads.id) as id, 'الخدمة' as dimension, services.slug as label, count(*) as total")
             ->groupBy('services.slug');
 
         $byArea = LeadResource::getEloquentQuery()
             ->join('areas', 'areas.id', '=', 'leads.area_id')
-            ->selectRaw("min(leads.id) as id, 'المنطقة' as grouping, areas.slug as label, count(*) as total")
+            ->selectRaw("min(leads.id) as id, 'المنطقة' as dimension, areas.slug as label, count(*) as total")
             ->groupBy('areas.slug');
 
         // `withoutGlobalScopes` on the **outer** query only: its FROM is the
