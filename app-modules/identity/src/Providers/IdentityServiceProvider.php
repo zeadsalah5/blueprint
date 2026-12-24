@@ -6,8 +6,10 @@ namespace Finishing\Identity\Providers;
 
 use Finishing\Identity\Console\AddStaff;
 use Finishing\Identity\Console\ResetTwoFactor;
+use Finishing\Identity\Contracts\CustomerCodeSender;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
+use Finishing\Identity\Support\EmailCodeSender;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -16,6 +18,8 @@ class IdentityServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../../config/identity.php', 'identity');
+
+        $this->app->bind(CustomerCodeSender::class, EmailCodeSender::class);
     }
 
     public function boot(): void

@@ -74,7 +74,7 @@ final class EgyptianMobile implements ValidationRule
      * Every digit in the string, with Arabic-Indic and Eastern Arabic-Indic
      * numerals folded to ASCII, and all punctuation dropped.
      */
-    private static function digits(string $value): string
+    public static function digits(string $value): string
     {
         $value = strtr(trim($value), [
             '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',

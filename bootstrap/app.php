@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Middleware\CaptureAttribution;
+use App\Http\Middleware\RequireFeature;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\ErrorAlert;
 use Finishing\Seo\Actions\ResolveNotFound;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -29,6 +31,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             CaptureAttribution::class,
         ]);
+
+        // Before sign-in, or a closed panel would still send people to a login page.
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, RequireFeature::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->report(function (Throwable $error): void {
