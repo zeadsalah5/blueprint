@@ -7,10 +7,14 @@ namespace Finishing\Pricing\Providers;
 use Finishing\Core\Support\Locales;
 use Finishing\Crm\Contracts\LeadEstimates;
 use Finishing\Pricing\Actions\GetPriceList;
+use Finishing\Pricing\Livewire\CostAuditor;
 use Finishing\Pricing\Livewire\CostCalculator;
 use Finishing\Pricing\Models\EstimateTemplate;
 use Finishing\Pricing\Models\PriceRule;
+use Finishing\Pricing\Models\QuoteAudit;
 use Finishing\Pricing\Policies\PricingPolicy;
+use Finishing\Pricing\Policies\QuoteAuditPolicy;
+use Finishing\Pricing\Support\AuditorVisibility;
 use Finishing\Pricing\Support\CalculatorOptions;
 use Finishing\Pricing\Support\PricingVisibility;
 use Finishing\Pricing\Support\SavedEstimates;
@@ -29,10 +33,14 @@ class PricingServiceProvider extends ServiceProvider
         Gate::policy(PriceRule::class, PricingPolicy::class);
         Gate::policy(EstimateTemplate::class, PricingPolicy::class);
 
+        Gate::policy(QuoteAudit::class, QuoteAuditPolicy::class);
+
         Livewire::component('cost-calculator', CostCalculator::class);
+        Livewire::component('cost-auditor', CostAuditor::class);
 
         // Hidden until the owner publishes it from the panel.
         Feature::define(PricingVisibility::FEATURE, static fn (): bool => false);
+        Feature::define(AuditorVisibility::FEATURE, static fn (): bool => false);
 
         // Here and not in register(): `crm` binds its empty answer there, and
         // this one has to win whichever module loads first.
@@ -43,6 +51,7 @@ class PricingServiceProvider extends ServiceProvider
 
             $pages->register('prices', static fn (): bool => $public() && app(GetPriceList::class)->handle(Locales::DEFAULT)->sections !== []);
             $pages->register('calculator', static fn (): bool => $public() && app(CalculatorOptions::class)->propertyTypes() !== []);
+            $pages->register('auditor', static fn (): bool => app(AuditorVisibility::class)->isPublic());
         });
     }
 }

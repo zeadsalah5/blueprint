@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\PublicSite\CostAuditorController;
 use Finishing\Catalog\Enums\AreaLevel;
 use Finishing\Catalog\Enums\PriceUnit;
 use Finishing\Catalog\Enums\QualityTier;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Support\Locales;
+use Finishing\Pricing\Enums\AuditLocation;
+use Finishing\Pricing\Enums\AuditTier;
+use Finishing\Pricing\Enums\QuoteRisk;
+use Finishing\Pricing\Enums\UnitState;
 
 /**
  * "No text is hard-coded in Blade; all UI strings are in lang/ar.json and
@@ -113,6 +118,20 @@ it('has wording for every key the code builds at runtime', function (): void {
 
     foreach (CompanySettings::DAY_KEYS as $day) {
         $expected[] = "days.{$day}";
+    }
+
+    foreach (['state' => UnitState::cases(), 'stateD' => UnitState::cases(), 'tier' => AuditTier::cases(), 'risk' => QuoteRisk::cases(), 'riskMsg' => QuoteRisk::cases(), 'place' => AuditLocation::cases()] as $family => $cases) {
+        foreach ($cases as $case) {
+            $expected[] = "auditor.{$family}.{$case->value}";
+        }
+    }
+
+    foreach (['plaster', 'electric', 'flooring', 'painting', 'gypsum', 'bathrooms', 'kitchen', 'doors', 'ac', 'waterproofing', 'hauling', 'extraElectric', 'aluminum', 'design', 'accessories'] as $item) {
+        $expected[] = 'auditor.item.'.$item;
+    }
+
+    foreach (range(1, CostAuditorController::FAQS) as $n) {
+        array_push($expected, "auditor.faq.{$n}.q", "auditor.faq.{$n}.a");
     }
 
     foreach (Locales::SUPPORTED as $locale) {

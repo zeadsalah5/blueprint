@@ -112,6 +112,11 @@
 | 99 | 2026-12-24 | **`crm` asks for estimates through `LeadEstimates`, which `pricing` implements** | `pricing` already depends on `crm` to create the lead. Importing back would close the loop. |
 | 100 | 2026-12-24 | **Pricing pages sit behind one Pennant flag, switched from the panel** | While it is off both URLs return 404, stay out of the menus and the sitemap, and open only for staff who manage prices, marked noindex. It cannot be switched on with nothing to show. |
 | 101 | 2026-12-24 | **`PdfRenderer` moved to `core`; the mPDF driver ships its own TTF fonts** | Phase 12 needs it too, and a module should not import from `app`. mPDF cannot read WOFF2 and needs the full OpenType tables to join Arabic letters, so IBM Plex Sans Arabic (OFL) is in `resources/fonts/pdf`. **mPDF is GPL-2.0-only**: check the terms before handing the code itself to a client. |
+| 102 | 2026-12-24 | **The cost auditor is a second public tool with its own rates** | The owner asked for both. The calculator prices work from `price_rules`; the auditor applies a fixed formula to 34 rates in `AuditorSettings`. The two can disagree about the same flat, so the panel shows the calculator's figure beside each comparable audit. |
+| 103 | 2026-12-24 | **The auditor's rates are the owner's, shipped in `pricing_config.json` and changed in the panel** | They are stored as piasters and basis points, so nothing passes through a float. The file seeds the settings and is the fallback if the stored ones are unusable. The page says "based on our own rates" and not "market averages", which nothing here can prove. |
+| 104 | 2026-12-24 | **Locked hidden items never reach the browser** | A blurred number is still in the page source. The page gets their names only; sales send the amounts in the PDF. |
+| 105 | 2026-12-24 | **An audit code has six random characters, not four digits** | It is part of the public tracking URL. Four digits could be walked through in minutes. |
+| 106 | 2026-12-24 | **`routes/api.php` is stateless** | `sendBeacon` cannot carry a CSRF header. The one endpoint there sets a flag, once, on an audit whose code the caller already has. |
 
 ## Hosting pivot — 2026-12-01
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\PublicSite\AreaController;
 use App\Http\Controllers\PublicSite\BlogController;
+use App\Http\Controllers\PublicSite\CostAuditorController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\LandingPageController;
 use App\Http\Controllers\PublicSite\LeadController;
@@ -68,6 +69,9 @@ $public = static function (): void {
     // Both 404 until pricing is published from the panel (phase 07).
     Route::get('/prices', [PricingController::class, 'prices'])->name('prices');
     Route::get('/cost-calculator', [PricingController::class, 'calculator'])->name('calculator');
+
+    // Published on its own switch, separately from the two above.
+    Route::get('/cost-auditor', CostAuditorController::class)->name('auditor');
 
     // The short forms post here. Throttled per IP: a quote form is the one
     // endpoint on the site worth hammering, and the honeypot only catches

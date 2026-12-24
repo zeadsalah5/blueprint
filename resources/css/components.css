@@ -1111,6 +1111,42 @@
   .psum dd { margin: 0; font-weight: 600; text-align: end; }
   .gate { padding: 24px; border-radius: var(--radius-lg); background: var(--color-canvas); }
 
+  /* ===================== Cost auditor ===================== */
+  .otile:has(input:checked) { border-color: var(--color-brand); box-shadow: 0 0 0 2px rgb(from var(--color-brand) r g b / .18); }
+  .aud-q { font-size: var(--text-h4); padding: 0; }
+  .aud-set { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .aud-set legend { margin-block-end: 14px; }
+  .aud-area { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 20px; align-items: center; }
+  .aud-area input[type="range"] { width: 100%; height: var(--size-touch); accent-color: var(--color-brand); cursor: pointer; }
+  .aud-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; }
+  .aud-res { scroll-margin-top: calc(var(--size-header) + 16px); }
+  .aud-card {
+    display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 24px;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  }
+  .aud-num { margin: 0; font-size: var(--text-h3); font-weight: 700; line-height: 1.5; color: var(--color-brand); }
+  .aud-save { align-self: flex-start; height: auto; padding-block: 8px; font-size: var(--text-small); white-space: normal; margin: 0; }
+  .aud-risk { display: flex; gap: 14px; padding: 20px 24px; border: 1px solid; border-radius: var(--radius-xl); }
+  .aud-risk .ic { flex: none; margin-block-start: 4px; }
+  .aud-risk .t-h4, .aud-risk .t-body { color: var(--color-ink); }
+  .aud-risk.is-high { color: var(--color-error); background: var(--color-error-soft); }
+  .aud-risk.is-fair { color: var(--color-success); background: var(--color-success-soft); }
+  .aud-risk.is-over { color: var(--color-warning-text); background: var(--color-warning-soft); }
+  .aud-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: var(--text-small); }
+  .aud-bar { display: flex; height: 28px; overflow: hidden; border-radius: var(--radius-sm); }
+  .aud-bar .a { inline-size: var(--share); background: var(--color-brand); }
+  .aud-bar .b { flex: 1; background: var(--color-clay); }
+  .aud-key { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .aud-key span::before { content: ""; display: inline-block; inline-size: 12px; block-size: 12px; margin-inline-end: 8px; border-radius: 2px; vertical-align: -1px; }
+  .aud-key .a::before { background: var(--color-brand); }
+  .aud-key .b::before { background: var(--color-clay); }
+  .aud-list { background: var(--color-surface); }
+  .aud-list dd { white-space: nowrap; }
+  .aud-sum { background: var(--color-canvas); font-weight: 700; }
+  .aud-hook { padding: 28px; border: 1px solid var(--color-note-line); border-radius: var(--radius-xl); background: var(--color-note); }
+  .aud-lock { filter: blur(4px); user-select: none; }
+  .aud-cta { height: auto; min-height: var(--size-control); padding-block: 12px; white-space: normal; text-align: center; line-height: 1.6; }
+
   .rev { display: grid; gap: 18px; margin: 0; }
   .rev dt { margin: 0; }
   .rev dd { margin: calc(var(--spacing) * 1.5) 0 0; }
@@ -1119,6 +1155,11 @@
     .wz-h, .wz-b, .wz-f { padding-inline: 20px; }
     .wz-b { padding-block: 24px; }
     .wq { font-size: 22px; }
+    .aud-q { font-size: 18px; }
+    .aud-area { grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; }
+    .aud-counts { grid-template-columns: minmax(0, 1fr); }
+    .aud-card, .aud-hook { padding: 20px 16px; }
+    .aud-num { font-size: 20px; }
     /* Seven labels do not fit a phone: the bars stay as the progress
        indicator and only the current step is named, which is the board's
        mobile composition. */

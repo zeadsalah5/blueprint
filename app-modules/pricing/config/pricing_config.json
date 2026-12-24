@@ -1,0 +1,50 @@
+{
+  "last_updated": "2026-12-24",
+  "currency": "EGP",
+  "range_variance": 0.10,
+  "margins": {
+    "supervision_rate": 0.15,
+    "package_rate": 0.22
+  },
+  "tier_multipliers": {
+    "lux": 0.75,
+    "super_lux": 1.00,
+    "ultra_lux": 1.55
+  },
+  "area_rates_per_sqm": {
+    "plaster_red_brick": 620,
+    "plaster_semi_finished": 100,
+    "demolition_renovation": 500,
+    "elec_rough": 380,
+    "elec_rough_semi_factor": 0.30,
+    "elec_finish": 300,
+    "flooring": 850,
+    "painting": 550,
+    "gypsum": 350
+  },
+  "unit_rates": {
+    "bath_rough": 20000,
+    "bath_rough_semi_factor": 0.30,
+    "bath_finish": 40000,
+    "kitchen_rough": 10000,
+    "kitchen_rough_semi_factor": 0.30,
+    "kitchen_finish": 25000,
+    "door_unit": 9500
+  },
+  "hidden_costs": {
+    "ac_piping_per_unit": 6000,
+    "waterproofing_per_wet_area": 6500,
+    "hauling_per_sqm_with_elevator": 120,
+    "hauling_per_sqm_no_elevator": 200,
+    "extra_elec_points_per_sqm": 110,
+    "aluminum_per_sqm": 280,
+    "design_3d_per_sqm": 250,
+    "compound_permits_fixed": 5000,
+    "accessories_base": 15000,
+    "accessories_per_bath": 9000
+  },
+  "risk_thresholds": {
+    "high_risk_ratio": 0.82,
+    "overpriced_ratio": 1.15
+  }
+}

@@ -11,11 +11,11 @@ use function Pest\Laravel\get;
 uses(RefreshDatabase::class);
 
 /**
- * The preview deployment went out with a hand-written robots.txt on the
- * server that blocked Googlebot, allowed everyone else, and sat next to pages
- * whose own markup still said "index, follow". Nothing in the repository said
- * any of that, so nothing could catch it. These tests make the deployment's
- * indexability one switch that is read in both places.
+ * On the preview site, the robots.txt served is Hostinger's own file for its
+ * temporary domains, and the noindex comes from a header in .htaccess, while
+ * the pages' own markup says "index, follow". None of that is visible from
+ * the repository. These tests make the deployment's indexability one switch
+ * that is read in both places.
  */
 it('serves the normal robots.txt when indexing is allowed', function (): void {
     config()->set('seo.block_indexing', false);

@@ -38,6 +38,44 @@ function initTracking() {
     });
 }
 
+/* ------------------------------------------------------------- cost auditor
+ * Delegated, because Livewire draws the result after this file has run. The
+ * click must never wait for tracking, so the beacon leaves on its own.
+ */
+function initCostAuditor() {
+    window.addEventListener('boq-calculated', (event) => {
+        window.dataLayer.push(event.detail.payload);
+    });
+
+    document.addEventListener('click', (event) => {
+        const link = event.target instanceof Element ? event.target.closest('[data-audit-cta]') : null;
+
+        if (!link) {
+            return;
+        }
+
+        const { auditCode, leadTier, auditCta, track } = link.dataset;
+        const value = Number(link.dataset.value);
+
+        if (!navigator.sendBeacon?.(track)) {
+            fetch(track, { method: 'POST', keepalive: true }).catch(() => {});
+        }
+
+        window.dataLayer.push({
+            event: 'whatsapp_audit_lead',
+            audit_code: auditCode,
+            lead_tier: leadTier,
+            value,
+            currency: 'EGP',
+            cta_type: auditCta,
+        });
+
+        if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Lead', { value, currency: 'EGP', content_name: 'BOQ Auditor', content_category: leadTier });
+        }
+    });
+}
+
 /* ------------------------------------------------------------- sticky header
  * 80px tall, 68 after 24px of scroll. Read inside requestAnimationFrame so a
  * fast scroll cannot queue a layout read per event.
@@ -646,6 +684,7 @@ function initCopyLink() {
 }
 
 initTracking();
+initCostAuditor();
 initHeader();
 initDropdowns();
 initDrawer();

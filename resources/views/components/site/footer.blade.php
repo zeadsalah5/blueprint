@@ -64,6 +64,9 @@
                         <li><a href="{{ lroute('prices') }}">{{ __('nPrices') }}</a></li>
                         <li><a href="{{ lroute('calculator') }}">{{ __('nCalculator') }}</a></li>
                     @endif
+                    @if (app(\Finishing\Pricing\Support\AuditorVisibility::class)->isPublic())
+                        <li><a href="{{ lroute('auditor') }}">{{ __('nAuditor') }}</a></li>
+                    @endif
                 </ul>
 
                 @if ($regions !== [])

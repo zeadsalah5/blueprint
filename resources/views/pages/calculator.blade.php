@@ -30,5 +30,8 @@
                 <a href="{{ lroute('quote') }}" class="btn btn-primary">{{ __('calc.askQuote') }}</a>
             </div>
         @endif
+        @if (app(\Finishing\Pricing\Support\AuditorVisibility::class)->isPublic())
+            <p class="t-small t-muted" style="margin: 24px 0 0">{{ __('auditor.fromCalc') }} <a href="{{ lroute('auditor') }}">{{ __('nAuditor') }}</a></p>
+        @endif
     </section>
 </x-layouts.public>

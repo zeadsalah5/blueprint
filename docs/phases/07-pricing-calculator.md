@@ -46,6 +46,14 @@
 - **A clinic** can now be chosen in the quote wizard too (ADR 95).
 - **mPDF is GPL-2.0-only** (ADR 101).
 
+### Cost auditor (added at the owner's request)
+- `/cost-auditor` is separate from the calculator (ADR 102). Its rates, and
+  the switch that shows it, are in Pricing > Auditor rates.
+- It cannot be published without a WhatsApp number in the company settings.
+- Its buttons promise a free review within 24 hours. Publish it only if the
+  company can keep that.
+- Audits are in Pricing > Auditor estimates, searchable by code, with a PDF.
+
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.
 2. Tick the acceptance criteria above in this file (`- [x]`) and add a short "Notes" section with anything left open.

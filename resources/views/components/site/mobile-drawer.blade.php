@@ -53,6 +53,9 @@
             <a href="{{ lroute('prices') }}">{{ __('nPrices') }} <x-ui.icon name="chevR" size="sm" /></a>
             <a href="{{ lroute('calculator') }}">{{ __('nCalculator') }} <x-ui.icon name="chevR" size="sm" /></a>
         @endif
+        @if (app(\Finishing\Pricing\Support\AuditorVisibility::class)->isPublic())
+            <a href="{{ lroute('auditor') }}">{{ __('nAuditor') }} <x-ui.icon name="chevR" size="sm" /></a>
+        @endif
     </nav>
 
     <div class="dr-foot">
