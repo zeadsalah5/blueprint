@@ -12,6 +12,8 @@ use Finishing\Pricing\Enums\AuditLocation;
 use Finishing\Pricing\Enums\AuditTier;
 use Finishing\Pricing\Enums\QuoteRisk;
 use Finishing\Pricing\Enums\UnitState;
+use Finishing\Sales\Enums\ContractProblem;
+use Finishing\Sales\Enums\QuotationProblem;
 
 /**
  * "No text is hard-coded in Blade; all UI strings are in lang/ar.json and
@@ -109,6 +111,12 @@ it('has wording for every key the code builds at runtime', function (): void {
 
     foreach (PriceUnit::cases() as $case) {
         $expected[] = 'priceUnit.'.$case->value;
+    }
+
+    foreach (['quotation' => QuotationProblem::cases(), 'contract' => ContractProblem::cases()] as $family => $problems) {
+        foreach ($problems as $problem) {
+            $expected[] = "{$family}.problem.{$problem->value}";
+        }
     }
 
     foreach (CompanySettings::STAT_KEYS as $key) {

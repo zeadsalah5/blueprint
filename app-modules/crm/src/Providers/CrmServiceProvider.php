@@ -6,7 +6,9 @@ namespace Finishing\Crm\Providers;
 
 use Finishing\Crm\Console\PruneDraftFiles;
 use Finishing\Crm\Console\SendVisitReminders;
+use Finishing\Crm\Contracts\LeadDeals;
 use Finishing\Crm\Contracts\LeadEstimates;
+use Finishing\Crm\Contracts\LeadQuotations;
 use Finishing\Crm\Livewire\QuoteWizard;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
@@ -15,6 +17,8 @@ use Finishing\Crm\Policies\EngineerSlotPolicy;
 use Finishing\Crm\Policies\LeadNotePolicy;
 use Finishing\Crm\Policies\LeadPolicy;
 use Finishing\Crm\Support\NoEstimates;
+use Finishing\Crm\Support\NoQuotations;
+use Finishing\Crm\Support\PipelineDeals;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
@@ -25,6 +29,12 @@ class CrmServiceProvider extends ServiceProvider
     {
         // `pricing` replaces this when it is installed.
         $this->app->bind(LeadEstimates::class, NoEstimates::class);
+
+        // And `sales` this one.
+        $this->app->bind(LeadQuotations::class, NoQuotations::class);
+
+        // What `sales` may read and move on a lead.
+        $this->app->bind(LeadDeals::class, PipelineDeals::class);
     }
 
     public function boot(): void

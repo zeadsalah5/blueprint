@@ -130,6 +130,21 @@
 | 117 | 2026-12-24 | **Errors are mailed by the application, without their message** | No outside account to open, and it says what broke and where. Not the message, which can carry a customer's phone. Sentry can be added later beside it. Pulse and Nightwatch are left out: both want a process that keeps running. |
 | 118 | 2026-12-24 | **A test crawls the whole site** | From the home page and the sitemaps, following every link. It fails on a dead link, a page without one `h1`, a missing description, a wrong canonical, or a page that is indexed but not listed. The first run found four real faults. |
 
+## Quotations and contracts — 2026-12-24
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 119 | 2026-12-24 | **A deal is won when the contract is signed, not when the quotation is accepted** | The phase file said on acceptance. The owner chose signing: an accepted offer nobody signed is not work the company has. |
+| 120 | 2026-12-24 | **The signing code goes by email, so a quotation cannot be sent without one** | The phase file said phone. There is no SMS account before phase 13, and the owner chose email. The public form still does not ask for it. The code goes only to the address on the contract, shown masked, so holding the link is not enough to sign. |
+| 121 | 2026-12-24 | **A sent version is never edited; the names and prices in it are copies** | Changing the catalogue or the price book must not change an offer somebody already has. Any change is a new version. Sending it replaces a contract that was not signed yet; after signing there are no more versions. |
+| 122 | 2026-12-24 | **Signing, the won lead, the customer and the project are one transaction** | `ContractSigned` is dispatched inside it, and a listener that throws takes the signature back. A signed contract with no project is a job nobody knows about. Emails and the PDF wait for the commit. |
+| 123 | 2026-12-24 | **A signature stores a SHA-256 of everything that was on screen**: text, items, materials, payments and total | It is computed again from the rows at signing, so a contract changed behind the application is refused. It is evidence of consent, not a certified electronic signature; whether that is enough is a lawyer's question. |
+| 124 | 2026-12-24 | **The link to a quotation does not expire; the offer in it does** | The phase file said an expiring URL. A dead link tells the customer nothing. This one says the offer has ended, shows no prices, and opens the next version when it is sent. |
+| 125 | 2026-12-24 | **Payment milestones live in `sales`, as part of the contract** | They are terms the customer signed. Phase 11 collects against them and must not be able to change them. |
+| 126 | 2026-12-24 | **A customer is matched by phone and never merged by email** | Merging two people who share an address would show one the other's contracts. The second is stored without it and the contract says so in the panel. |
+| 127 | 2026-12-24 | **The contract is written in Arabic only**, on the English page as well | One binding text. A translation would be a second contract to keep in step. |
+| 128 | 2026-12-24 | **Event discovery is off; providers name their listeners** | The modules package discovers listeners that providers also register, so each ran twice. Harmless until a listener sent an email. |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is
