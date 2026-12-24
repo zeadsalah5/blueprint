@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 use Finishing\Core\Events\ContentPublished;
 use Finishing\Crm\Events\LeadReceived;
+use Finishing\Projects\Events\ChangeOrderAnswered;
+use Finishing\Projects\Events\ChangeOrderProposed;
+use Finishing\Projects\Events\ProjectChanged;
 use Finishing\Sales\Events\ContractSigned;
 use Finishing\Sales\Events\QuotationAnswered;
 use Finishing\Sales\Events\QuotationSent;
@@ -18,4 +21,7 @@ it('runs each listener once', function (string $event, int $listeners): void {
     [QuotationSent::class, 1],
     [QuotationAnswered::class, 1],
     [ContractSigned::class, 2],
+    [ProjectChanged::class, 1],
+    [ChangeOrderProposed::class, 1],
+    [ChangeOrderAnswered::class, 1],
 ]);

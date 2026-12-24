@@ -17,9 +17,9 @@
 
 ## Acceptance criteria
 
-- [ ] Photos uploaded in /field appear in /portal in real time
-- [ ] Extra work cannot be marked executed without customer approval
-- [ ] Field uploads survive a lost connection and resume
+- [x] Photos uploaded in /field appear in /portal in real time
+- [x] Extra work cannot be marked executed without customer approval
+- [x] Field uploads survive a lost connection and resume
 
 ## Notes
 
@@ -30,15 +30,25 @@
 - **Field app.** `/field/app` is one page with no framework, so it opens and works offline. Everything is written to the phone first and sent in order; photos are shrunk to 1600 px and lose their GPS position. Each item carries an id made on the phone and `field_submissions` holds the receipt, so a repeat is recorded once.
 - **Switches.** `client-portal` and `field-app` are off. Both panels answer 404 until then.
 
-**For part B:**
+**Part B (2026-12-24).** Projects, the portal's pages, change orders and the admin screens:
 
-- Bind `FieldProjects`, and register a `FieldHandler` for each `SubmissionKind`. A kind with no handler is refused with 409. The project list is empty until then.
-- A handler must check that the project is the supervisor's own. The envelope does not know.
-- A database rollback does not remove a file. Name a photo after its submission id, so sending it again overwrites it.
-- The client portal must not open while `CustomerCodeSender::isAvailable()` is false.
-- An iPhone sends only while the app is open. The screen says how many are waiting.
+- **A project** opens planned when a contract is signed. An administrator starts it with a manager, a supervisor and dates, and its phases are copied from a template edited in the panel.
+- **From the site:** check-in (the time, never the place), daily report, phase progress, photos, problems, materials. Problems and materials never reach the customer, nor does their channel.
+- **Photos** are on the private disk in two WebP sizes and served by one route that asks who is looking. A manager can hide one.
+- **Change orders:** proposed, then approved or refused by the customer in the portal, then executed. Approval adds an addendum and a payment to the contract in the same transaction; what was signed does not change. The new payment is not dated.
+- **Switches:** /admin/panels. The portal refuses to open while no real mailer is set.
 
-**To log in `docs/decisions.md` after merging phase 09** (its branch is adding numbers now): codes by email behind `CustomerCodeSender`; the field app outside Livewire; the receipt table; `RealtimeChannel` in `core` with channels closed by default.
+**Checked** in a hidden browser at 390 px: photos sent from /field appeared in an open /portal within ten seconds with no reload; the server was cut after the report and before its three photos, the page closed and reopened, and all three arrived once.
+
+**Open:**
+
+- Not tried on a real phone. An iPhone sends only while the app is open; the screen says how many are waiting.
+- A real sending mailbox, before the portal can open.
+- The owner's answer: are the nine phases right for every kind of unit?
+- Photos take host space for as long as the project exists. How many a day decides when outside storage is needed.
+- A customer whose email belongs to another customer has none on record, so no code can reach them. The project page says so; there is no screen to correct it yet.
+- A new message emails nobody; the manager sees a count in the project list.
+- Invoices join the documents in phase 11.
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.

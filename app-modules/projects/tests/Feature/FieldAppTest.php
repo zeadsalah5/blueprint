@@ -56,6 +56,8 @@ beforeEach(function (): void {
     Feature::for(null)->activate(PanelFeature::FieldApp->value);
     CountingHandler::$seen = [];
     CountingHandler::$breaks = false;
+    // The receiving end alone: the real handlers have tests of their own.
+    app()->instance(FieldHandlers::class, new FieldHandlers);
     app(FieldHandlers::class)->register(SubmissionKind::Report, CountingHandler::class);
 });
 
@@ -99,7 +101,7 @@ it('refuses for good what can never be recorded', function (): void {
     postJson('/field/sync', fieldSubmission(['data' => '{}']))->assertUnprocessable();
     postJson('/field/sync', fieldSubmission(['kind' => 'nonsense']))->assertUnprocessable();
     postJson('/field/sync', fieldSubmission(['id' => 'abc']))->assertUnprocessable();
-    // Nothing records issues yet.
+    // Nothing registered for it.
     postJson('/field/sync', fieldSubmission(['kind' => 'issue']))->assertConflict();
 
     // The session is tied to the first person's password.
