@@ -5,7 +5,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/css/field.css',
+                'resources/js/app.js',
+                'resources/js/field.js',
+                'resources/js/live.js',
+            ],
             refresh: true,
             // No `fonts:` entry on purpose. Both families are self-hosted and
             // subset in public/fonts, declared in resources/css/fonts.css, so
