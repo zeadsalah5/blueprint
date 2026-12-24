@@ -64,6 +64,8 @@ the first copy of each month for 6 months. Uploaded files are stored once each.
   the `AWS_*` values once there is a bucket. Cloudflare R2 works with
   `AWS_ENDPOINT` and `AWS_DEFAULT_REGION=auto`.
 - `backup:list` shows what there is.
+- "Call to undefined function sodium_…" means the `sodium` PHP extension is off for
+  the website. Turn it on in hPanel, PHP Configuration, Extensions.
 
 ## Restore
 
