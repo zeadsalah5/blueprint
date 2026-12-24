@@ -48,6 +48,11 @@
                 @endforeach
             </div>
         @endif
+
+        @if (app(\Finishing\Pricing\Support\PricingVisibility::class)->isPublic())
+            <a href="{{ lroute('prices') }}">{{ __('nPrices') }} <x-ui.icon name="chevR" size="sm" /></a>
+            <a href="{{ lroute('calculator') }}">{{ __('nCalculator') }} <x-ui.icon name="chevR" size="sm" /></a>
+        @endif
     </nav>
 
     <div class="dr-foot">

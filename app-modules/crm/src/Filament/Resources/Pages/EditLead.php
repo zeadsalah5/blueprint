@@ -11,11 +11,13 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Finishing\Crm\Actions\BookSiteVisit;
 use Finishing\Crm\Actions\ReleaseSiteVisit;
+use Finishing\Crm\Contracts\LeadEstimates;
 use Finishing\Crm\Filament\Resources\LeadResource;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
 use Illuminate\Support\Facades\Auth;
 use RuntimeException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class EditLead extends EditRecord
 {
@@ -44,6 +46,7 @@ class EditLead extends EditRecord
         return [
             $this->bookVisitAction(),
             $this->cancelVisitAction(),
+            $this->estimatePdfAction(),
             DeleteAction::make(),
         ];
     }
@@ -110,6 +113,28 @@ class EditLead extends EditRecord
                         ->send();
 
                 $this->refreshFormData(['status']);
+            });
+    }
+
+    private function estimatePdfAction(): Action
+    {
+        $lead = fn (): int => (int) $this->getRecord()->getKey();
+
+        return Action::make('estimatePdf')
+            ->label('تنزيل التقدير PDF')
+            ->icon('heroicon-o-document-arrow-down')
+            ->color('gray')
+            ->visible(static fn (): bool => app(LeadEstimates::class)->forLead($lead()) !== null)
+            ->action(static function () use ($lead): StreamedResponse {
+                $estimates = app(LeadEstimates::class);
+
+                return response()->streamDownload(
+                    static function () use ($estimates, $lead): void {
+                        echo $estimates->pdf($lead());
+                    },
+                    $estimates->forLead($lead())->fileName ?? 'estimate.pdf',
+                    ['Content-Type' => 'application/pdf'],
+                );
             });
     }
 

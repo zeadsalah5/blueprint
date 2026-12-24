@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Contracts;
+namespace Finishing\Core\Contracts;
 
 /**
  * Renders a Blade view to a PDF.
  *
  * ADR 22/24: the shared host disables proc_open, so Browsershot and any other
- * driver that shells out to Chromium cannot run. The mPDF driver (phase 07)
+ * driver that shells out to Chromium cannot run. The mPDF driver, `MpdfRenderer`,
  * implements this interface. Application code must depend on this contract so
  * a move to a VPS only swaps the binding.
  */

@@ -26,6 +26,11 @@ final class ClearSeoCaches
 
     public function handle(ContentPublished $event): void
     {
+        $this->flush();
+    }
+
+    public function flush(): void
+    {
         $keys = [
             SeoFilesController::CACHE_TAG.':index',
             SeoFilesController::CACHE_TAG.':llms',

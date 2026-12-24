@@ -9,6 +9,7 @@ use Finishing\Seo\Listeners\ClearSeoCaches;
 use Finishing\Seo\Listeners\RefreshInternalLinks;
 use Finishing\Seo\Support\LinkSources;
 use Finishing\Seo\Support\SeoSources;
+use Finishing\Seo\Support\StaticPages;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
@@ -32,6 +33,7 @@ class SeoServiceProvider extends ServiceProvider
         // site without naming another module's models.
         $this->app->singleton(SeoSources::class);
         $this->app->singleton(LinkSources::class);
+        $this->app->singleton(StaticPages::class);
     }
 
     public function boot(): void

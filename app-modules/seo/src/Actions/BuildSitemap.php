@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Support\Locales;
 use Finishing\Seo\Support\SeoSources;
+use Finishing\Seo\Support\StaticPages;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -33,6 +34,7 @@ final class BuildSitemap implements Action
 {
     public function __construct(
         private readonly SeoSources $sources,
+        private readonly StaticPages $pages,
     ) {}
 
     /**
@@ -123,14 +125,14 @@ final class BuildSitemap implements Action
     }
 
     /**
-     * The handful of pages that are not records: the homepage and the two
-     * indexes. They exist in both languages by definition.
+     * The handful of pages that are not records: the homepage, the two
+     * indexes, and whatever a module registered. They exist in both languages by definition.
      */
     public function staticPages(): string
     {
         $sitemap = Sitemap::create();
 
-        foreach (['home', 'services.index', 'areas.index'] as $name) {
+        foreach (['home', 'services.index', 'areas.index', ...$this->pages->names()] as $name) {
             foreach (Locales::SUPPORTED as $locale) {
                 $url = Url::create(lroute($name, [], $locale));
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Seo\Schema;
 
+use DateTimeInterface;
 use Finishing\Core\Data\FaqData;
 use Spatie\SchemaOrg\Schema;
 
@@ -163,7 +164,7 @@ final class PageSchema
         ?string $description = null,
         ?string $areaName = null,
         array $images = [],
-        ?\DateTimeInterface $published = null,
+        ?DateTimeInterface $published = null,
     ): array {
         $work = Schema::creativeWork()->name($name)->url($url);
 
@@ -175,7 +176,7 @@ final class PageSchema
             $work->contentLocation(Schema::place()->name($areaName));
         }
 
-        if ($published instanceof \DateTimeInterface) {
+        if ($published instanceof DateTimeInterface) {
             $work->datePublished($published);
         }
 
@@ -241,8 +242,8 @@ final class PageSchema
         string $headline,
         string $url,
         ?string $description = null,
-        ?\DateTimeInterface $published = null,
-        ?\DateTimeInterface $modified = null,
+        ?DateTimeInterface $published = null,
+        ?DateTimeInterface $modified = null,
         ?string $authorName = null,
         ?string $authorUrl = null,
         ?string $publisherName = null,
@@ -257,11 +258,11 @@ final class PageSchema
             $post->description($description);
         }
 
-        if ($published instanceof \DateTimeInterface) {
+        if ($published instanceof DateTimeInterface) {
             $post->datePublished($published);
         }
 
-        if ($modified instanceof \DateTimeInterface) {
+        if ($modified instanceof DateTimeInterface) {
             $post->dateModified($modified);
         }
 
@@ -330,6 +331,63 @@ final class PageSchema
         }
 
         return $page->toArray();
+    }
+
+    /**
+     * The price list as data a search or answer engine can cite.
+     *
+     * A Dataset and not an `Offer`: these are ranges for planning, and the
+     * company quotes only after a visit.
+     *
+     * @param  list<array{name: string, unit: string, min: int|float, max: int|float}>  $measures
+     * @return array<string, mixed>
+     */
+    public static function dataset(
+        string $name,
+        string $url,
+        string $description,
+        string $locale,
+        ?DateTimeInterface $updatedOn,
+        array $measures,
+    ): array {
+        $dataset = Schema::dataset()
+            ->name($name)
+            ->url($url)
+            ->description($description)
+            ->inLanguage($locale)
+            ->isAccessibleForFree(true)
+            ->creator(Schema::organization()->setProperty('@id', lroute('home').'#organization'))
+            ->variableMeasured(array_map(
+                static fn (array $measure) => Schema::propertyValue()
+                    ->name($measure['name'])
+                    ->unitText($measure['unit'])
+                    ->minValue($measure['min'])
+                    ->maxValue($measure['max']),
+                $measures,
+            ));
+
+        if ($updatedOn !== null) {
+            $dataset->dateModified($updatedOn);
+        }
+
+        return $dataset->toArray();
+    }
+
+    /**
+     * A tool that runs in the page, such as the cost calculator.
+     *
+     * @return array<string, mixed>
+     */
+    public static function webApplication(string $name, string $url, string $description): array
+    {
+        return Schema::webApplication()
+            ->name($name)
+            ->url($url)
+            ->description($description)
+            ->applicationCategory('UtilitiesApplication')
+            ->operatingSystem('Any')
+            ->isAccessibleForFree(true)
+            ->toArray();
     }
 
     /**

@@ -64,6 +64,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: base_path('app-modules/seo/src/Filament/Pages'), for: 'Finishing\Seo\Filament\Pages')
             ->discoverPages(in: base_path('app-modules/crm/src/Filament/Pages'), for: 'Finishing\Crm\Filament\Pages')
             ->discoverPages(in: base_path('app-modules/analytics/src/Filament/Pages'), for: 'Finishing\Analytics\Filament\Pages')
+            ->discoverPages(in: base_path('app-modules/pricing/src/Filament/Pages'), for: 'Finishing\Pricing\Filament\Pages')
             ->navigationGroups([
                 'الكتالوج',
                 'المحتوى',

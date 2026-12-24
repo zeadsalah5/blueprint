@@ -60,6 +60,10 @@
                 <ul>
                     <li><a href="{{ lroute('services.index') }}">{{ __('nServices') }}</a></li>
                     <li><a href="{{ lroute('areas.index') }}">{{ __('nAreas') }}</a></li>
+                    @if (app(\Finishing\Pricing\Support\PricingVisibility::class)->isPublic())
+                        <li><a href="{{ lroute('prices') }}">{{ __('nPrices') }}</a></li>
+                        <li><a href="{{ lroute('calculator') }}">{{ __('nCalculator') }}</a></li>
+                    @endif
                 </ul>
 
                 @if ($regions !== [])

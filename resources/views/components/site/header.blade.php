@@ -48,6 +48,10 @@
             @else
                 <a href="{{ lroute('areas.index') }}" @class(['nl', 'is-on' => $active === 'areas'])>{{ __('nAreas') }}</a>
             @endif
+
+            @if (app(\Finishing\Pricing\Support\PricingVisibility::class)->isPublic())
+                <a href="{{ lroute('prices') }}" @class(['nl', 'is-on' => $active === 'prices'])>{{ __('nPrices') }}</a>
+            @endif
         </nav>
 
         <div class="hdr-act">

@@ -6,9 +6,11 @@ namespace Finishing\Core\Providers;
 
 use Finishing\Core\Contracts\FileScanner;
 use Finishing\Core\Contracts\LocalProjectCount;
+use Finishing\Core\Contracts\PdfRenderer;
 use Finishing\Core\Contracts\SearchEngine;
 use Finishing\Core\Search\DatabaseSearch;
 use Finishing\Core\Search\Engines\SearchDocumentEngine;
+use Finishing\Core\Support\MpdfRenderer;
 use Finishing\Core\Support\NoFileScanning;
 use Finishing\Core\Support\NoLocalProjects;
 use Illuminate\Support\ServiceProvider;
@@ -32,6 +34,9 @@ class CoreServiceProvider extends ServiceProvider
         // subprocess and `proc_open` is disabled (ADR 19). This driver says
         // so plainly rather than reporting "clean" for a file nobody read.
         $this->app->bind(FileScanner::class, NoFileScanning::class);
+
+        // ADR 22: pure PHP, because Chromium cannot be started here.
+        $this->app->bind(PdfRenderer::class, MpdfRenderer::class);
     }
 
     public function boot(): void

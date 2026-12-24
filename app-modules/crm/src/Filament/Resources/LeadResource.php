@@ -22,6 +22,8 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Finishing\Crm\Actions\ChangeLeadStatus;
+use Finishing\Crm\Contracts\LeadEstimates;
+use Finishing\Crm\Data\LeadEstimateData;
 use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Enums\LeadStatus;
 use Finishing\Crm\Filament\RelationManagers\AttachmentsRelationManager;
@@ -140,6 +142,18 @@ class LeadResource extends Resource
                             : (app(QuoteFormSettings::class)->start_windows[$record->start_window] ?? $record->start_window)),
                 ]),
 
+            Section::make('تقدير الحاسبة')
+                ->description('الأرقام كما ظهرت للعميل يومها، حتى لو الأسعار تغيّرت بعدها.')
+                ->visible(static fn (?Lead $record): bool => self::estimate($record) !== null)
+                ->schema([
+                    TextEntry::make('estimate_total')->label('التقدير')
+                        ->state(static fn (?Lead $record): ?string => self::estimate($record)?->total),
+                    TextEntry::make('estimate_unit')->label('الوحدة')
+                        ->state(static fn (?Lead $record): ?string => self::estimate($record)?->unit),
+                    TextEntry::make('estimate_lines')->label('البنود')->listWithLineBreaks()
+                        ->state(static fn (?Lead $record): array => self::estimate($record)->lines ?? []),
+                ]),
+
             Section::make('المتابعة')
                 ->columns(2)
                 ->schema([
@@ -181,6 +195,12 @@ class LeadResource extends Resource
                     TextInput::make('landing_url')->label('صفحة الوصول')->disabled()->columnSpanFull(),
                 ]),
         ]);
+    }
+
+    private static function estimate(?Lead $lead): ?LeadEstimateData
+    {
+        // Asked once per field, answered once per request.
+        return $lead === null ? null : once(static fn (): ?LeadEstimateData => app(LeadEstimates::class)->forLead($lead->id));
     }
 
     private static function budget(Lead $lead): ?string

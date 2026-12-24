@@ -6,6 +6,7 @@ namespace Finishing\Crm\Providers;
 
 use Finishing\Crm\Console\PruneDraftFiles;
 use Finishing\Crm\Console\SendVisitReminders;
+use Finishing\Crm\Contracts\LeadEstimates;
 use Finishing\Crm\Livewire\QuoteWizard;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
@@ -13,13 +14,18 @@ use Finishing\Crm\Models\LeadNote;
 use Finishing\Crm\Policies\EngineerSlotPolicy;
 use Finishing\Crm\Policies\LeadNotePolicy;
 use Finishing\Crm\Policies\LeadPolicy;
+use Finishing\Crm\Support\NoEstimates;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
 class CrmServiceProvider extends ServiceProvider
 {
-    public function register(): void {}
+    public function register(): void
+    {
+        // `pricing` replaces this when it is installed.
+        $this->app->bind(LeadEstimates::class, NoEstimates::class);
+    }
 
     public function boot(): void
     {

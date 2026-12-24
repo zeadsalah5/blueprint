@@ -19,10 +19,32 @@
 
 ## Acceptance criteria
 
-- [ ] Changing a price in admin updates the calculator and /prices immediately
-- [ ] Calculator leads show the saved estimate in the CRM
-- [ ] Arabic PDF renders correctly (shaping, RTL, numbers)
-- [ ] Price history is kept when a rule changes
+- [x] Changing a price in admin updates the calculator and /prices immediately
+- [x] Calculator leads show the saved estimate in the CRM
+- [x] Arabic PDF renders correctly (shaping, RTL, numbers)
+- [x] Price history is kept when a rule changes
+
+## Notes
+
+### Before the pages can go public
+- **The company's real prices.** None are seeded and none were invented. Enter
+  them in Pricing > Prices.
+- **Estimate templates.** None are seeded either: how many points a room needs
+  is the company's knowledge. Without one, the calculator says it is not
+  available.
+- **Finishing levels** are inactive until someone writes what each includes
+  (phase 02). An inactive level is left out of both pages.
+- **Design review.** There is no board for these pages. They reuse the quote
+  wizard's and the article table's components.
+- Then switch them on in Pricing > Pricing settings.
+
+### Good to know
+- **Mail.** With `MAIL_MAILER=log` the PDF reaches nobody. It is always on the
+  lead, and the visitor can download it.
+- **Area is optional** on the form. A lead without one is not assigned to an
+  agent automatically.
+- **A clinic** can now be chosen in the quote wizard too (ADR 95).
+- **mPDF is GPL-2.0-only** (ADR 101).
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.
