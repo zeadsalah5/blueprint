@@ -104,6 +104,8 @@
 | 91 | 2026-12-24 | **Files wait on the private disk, tracked in the session, and are attached after the lead commits** | A Livewire public property can be written by the browser, and this list decides which server file is attached or deleted, so it is never one. Attaching after the commit means a full disk cannot lose an enquiry: the failure goes on the lead's timeline and staff ask for the file again. Files from forms never sent are deleted after a day. They are sent one per request, because a batch of phone photos can exceed `post_max_size` and PHP then drops it silently. |
 | 92 | 2026-12-24 | **Lead attachments use medialibrary on the `local` disk with no conversions** | The library already has the table, the file handling and the cleanup. The responsive conversions exist for public pages, and these files are never on one. |
 | 93 | 2026-12-24 | **The lead's own activity log no longer records status** | `ChangeLeadStatus` logs every move with its reason, so logging the column too showed each move twice on the timeline. |
+| 94 | 2026-12-24 | **`price_rules` is append-only** | Changing a price adds a row with its own `effective_from`, and withdrawing one adds a row with no amounts. The history therefore needs no second table and cannot disagree with the price in force. The model refuses updates and deletes, and a start date in the past is refused because someone may have been quoted that day's price. Dates turn over at midnight in Cairo. |
+| 95 | 2026-12-24 | **`clinic` joins `PropertyType`** | Phase 07 prices clinics. It appears in the quote wizard too, and in the projects filter once a clinic project is published. |
 
 ## Hosting pivot — 2026-12-01
 

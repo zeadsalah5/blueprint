@@ -60,6 +60,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: base_path('app-modules/portfolio/src/Filament/Resources'), for: 'Finishing\Portfolio\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/seo/src/Filament/Resources'), for: 'Finishing\Seo\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/crm/src/Filament/Resources'), for: 'Finishing\Crm\Filament\Resources')
+            ->discoverResources(in: base_path('app-modules/pricing/src/Filament/Resources'), for: 'Finishing\Pricing\Filament\Resources')
             ->discoverPages(in: base_path('app-modules/seo/src/Filament/Pages'), for: 'Finishing\Seo\Filament\Pages')
             ->discoverPages(in: base_path('app-modules/crm/src/Filament/Pages'), for: 'Finishing\Crm\Filament\Pages')
             ->discoverPages(in: base_path('app-modules/analytics/src/Filament/Pages'), for: 'Finishing\Analytics\Filament\Pages')
@@ -67,6 +68,7 @@ class AdminPanelProvider extends PanelProvider
                 'الكتالوج',
                 'المحتوى',
                 'الخامات',
+                'التسعير',
                 'تحسين محركات البحث',
                 'الإعدادات',
             ])

@@ -258,6 +258,7 @@
     "project.stage.before": "قبل",
     "project.stage.during": "أثناء التنفيذ",
     "project.type.apartment": "شقة",
+    "project.type.clinic": "عيادة",
     "project.type.duplex": "دوبلكس",
     "project.type.office": "مكتب",
     "project.type.retail": "محل تجاري",

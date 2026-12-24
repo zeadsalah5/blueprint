@@ -8,7 +8,8 @@ namespace Finishing\Catalog\Enums;
  * What kind of unit the work is done in — the projects board's first filter,
  * the case study's first fact, and the quote wizard's first question.
  *
- * The five come from the design boards' own filter list. They are a fixed
+ * The first five come from the design boards' own filter list; `clinic` was
+ * added for the cost calculator (phase 07). They are a fixed
  * enum rather than a lookup table because the public site filters on them
  * and a free-text column would make "شقة" and "شقه" two different filters.
  *
@@ -25,6 +26,7 @@ enum PropertyType: string
     case Duplex = 'duplex';
     case Office = 'office';
     case Retail = 'retail';
+    case Clinic = 'clinic';
 
     public function label(): string
     {
@@ -34,6 +36,7 @@ enum PropertyType: string
             self::Duplex => 'دوبلكس',
             self::Office => 'مكتب',
             self::Retail => 'محل تجاري',
+            self::Clinic => 'عيادة',
         };
     }
 

@@ -258,6 +258,7 @@
     "project.stage.before": "Before",
     "project.stage.during": "During",
     "project.type.apartment": "Apartment",
+    "project.type.clinic": "Clinic",
     "project.type.duplex": "Duplex",
     "project.type.office": "Office",
     "project.type.retail": "Retail unit",
