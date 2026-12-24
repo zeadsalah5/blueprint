@@ -159,6 +159,7 @@ cd ~/domains/bubbly-lightgray-mallard-33.hostingersite.com/public_html
 git pull
 COMPOSER_MEMORY_LIMIT=-1 $P /usr/local/bin/composer install --no-dev --prefer-dist \
   --no-scripts --optimize-autoloader --no-interaction
+$P artisan config:clear   # migrate reads the cached config, and skips new settings without this
 $P artisan migrate --force
 $P artisan config:cache && $P artisan route:cache && $P artisan view:cache
 ```
@@ -195,6 +196,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-24 | `cba3312` (phase 07, pricing still hidden) | `~/site-backups/blueprint-before-phase-07-20261224/` |
 | 2026-12-24 | `8aafbef` (cost auditor, still hidden) | `~/site-backups/blueprint-before-8aafbef-20261224/` |
 | 2026-12-24 | `96d93e3` (phase 08 code; nightly backups on, two-step sign-in not compulsory) | `~/site-backups/blueprint-before-phase-08-20261224/` |
+| 2026-12-24 | `3a152b7` (phase 09, quotations still off) | `~/site-backups/blueprint-before-phase-09-20261224/` |
 
 ## The app that was here before
 
