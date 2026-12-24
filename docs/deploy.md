@@ -177,7 +177,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
   testimonials were created: inventing them would be the fabricated content the
   brand rules forbid. Those pages render their empty states until an editor adds
   real work.
-- **Phases 07 and 08 are not built.** The client is looking at an incomplete site.
+- **Phase 08 is not built.** The client is looking at an incomplete site.
 
 ## Deploys
 
@@ -185,6 +185,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | --- | --- | --- |
 | 2026-12-24 | `1b6c33d` (phase 06) | `~/site-backups/blueprint-before-phase-06-20261224/` |
 | 2026-12-24 | `0254dcc` (price screens fix) | `~/site-backups/blueprint-before-0254dcc-20261224/` |
+| 2026-12-24 | `cba3312` (phase 07, pricing still hidden) | `~/site-backups/blueprint-before-phase-07-20261224/` |
 
 ## The app that was here before
 
