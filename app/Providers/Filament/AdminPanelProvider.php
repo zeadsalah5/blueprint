@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -39,6 +40,13 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->authGuard('web')
             ->login()
+            // Where a member of staff turns on two-step sign-in and keeps the
+            // recovery codes.
+            ->profile()
+            ->multiFactorAuthentication(
+                AppAuthentication::make()->recoverable()->brandName('منصة التشطيبات'),
+                isRequired: (bool) config('security.require_staff_2fa'),
+            )
             ->colors([
                 'primary' => BrandPalette::forest(),
                 'gray' => BrandPalette::stone(),

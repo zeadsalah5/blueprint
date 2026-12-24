@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace Finishing\Identity\Providers;
 
+use Finishing\Identity\Console\AddStaff;
+use Finishing\Identity\Console\ResetTwoFactor;
+use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class IdentityServiceProvider extends ServiceProvider
@@ -15,6 +20,20 @@ class IdentityServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        if ($this->app->runningInConsole()) {
+            $this->commands([AddStaff::class, ResetTwoFactor::class]);
+        }
+
+        // Settings pages have no model to hang a policy on. Named here so
+        // `core` can ask without importing this module, which imports it.
+        Gate::define('manage-company', static fn (User $user): bool => $user->hasAnyStaffRole(
+            StaffRole::SuperAdmin, StaffRole::Admin,
+        ));
+        Gate::define('manage-homepage', static fn (User $user): bool => $user->hasAnyStaffRole(
+            StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::SeoManager, StaffRole::ContentEditor,
+        ));
+        Gate::define('manage-crawlers', static fn (User $user): bool => $user->hasAnyStaffRole(
+            StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::SeoManager,
+        ));
     }
 }

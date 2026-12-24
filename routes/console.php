@@ -19,3 +19,6 @@ Schedule::command('crm:send-visit-reminders')
 
 // Files from quote forms nobody sent.
 Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/Cairo');
+
+// Dead links nobody has asked for in 90 days.
+Schedule::command('seo:prune-not-found')->weekly()->timezone('Africa/Cairo');

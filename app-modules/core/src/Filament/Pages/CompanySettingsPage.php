@@ -17,6 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Settings\CompanySettings;
+use Illuminate\Support\Facades\Gate;
 use UnitEnum;
 
 /**
@@ -40,6 +41,11 @@ class CompanySettingsPage extends SettingsPage
 
     /** Without this the route would be /admin/company-settings-page. */
     protected static ?string $slug = 'company';
+
+    public static function canAccess(): bool
+    {
+        return Gate::allows('manage-company');
+    }
 
     public function getTitle(): string
     {

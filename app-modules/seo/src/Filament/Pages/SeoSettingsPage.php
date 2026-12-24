@@ -12,6 +12,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Finishing\Seo\Settings\SeoSettings;
+use Illuminate\Support\Facades\Gate;
 use UnitEnum;
 
 /**
@@ -34,6 +35,11 @@ class SeoSettingsPage extends SettingsPage
     protected static ?int $navigationSort = 40;
 
     protected static ?string $slug = 'seo-settings';
+
+    public static function canAccess(): bool
+    {
+        return Gate::allows('manage-crawlers');
+    }
 
     public function getTitle(): string
     {

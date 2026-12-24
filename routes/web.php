@@ -59,7 +59,8 @@ $public = static function (): void {
     Route::get('/blog/category/{slug}', [BlogController::class, 'category'])->name('blog.category');
     Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
-    Route::get('/search', SearchController::class)->name('search');
+    // Each search is a full-text query, so it is worth capping.
+    Route::get('/search', SearchController::class)->middleware('throttle:60,1')->name('search');
 
     // The quote wizard. A page of its own rather than a modal: it is the
     // most linked-to conversion surface on the site and needs a URL that can

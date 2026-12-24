@@ -117,6 +117,9 @@
 | 104 | 2026-12-24 | **Locked hidden items never reach the browser** | A blurred number is still in the page source. The page gets their names only; sales send the amounts in the PDF. |
 | 105 | 2026-12-24 | **An audit code has six random characters, not four digits** | It is part of the public tracking URL. Four digits could be walked through in minutes. |
 | 106 | 2026-12-24 | **`routes/api.php` is stateless** | `sendBeacon` cannot carry a CSRF header. The one endpoint there sets a flag, once, on an audit whose code the caller already has. |
+| 107 | 2026-12-24 | **Every panel resource has a policy, and every settings page a gate** | Filament allows everything on a model with no policy, so a sales agent could edit services, articles and redirects. Modules extend `RolePolicy` with their own roles, and a test fails if a new screen forgets. Settings pages in `core` ask a named gate that `identity` defines, because `identity` already depends on `core`. |
+| 108 | 2026-12-24 | **Two-step sign-in is Filament's own, required by an environment switch** | An authenticator app with recovery codes; both are stored encrypted. `REQUIRE_STAFF_2FA` makes it compulsory, so it can be announced before it is enforced. Clearing a lost one is a server command, since whoever can do that can take over the account. |
+| 109 | 2026-12-24 | **The CSP uses a nonce per request, with `unsafe-eval` and inline styles allowed** | Alpine evaluates the expressions in the markup, and the templates use the style attribute, which a nonce cannot cover. Inline scripts still need the nonce, which is what stops an injected one. Google's hosts are added only while a GTM container is set. |
 
 ## Hosting pivot — 2026-12-01
 

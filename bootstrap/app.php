@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CaptureAttribution;
+use App\Http\Middleware\SecurityHeaders;
 use Finishing\Seo\Actions\ResolveNotFound;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
          * page, so somebody who arrived from an ad a week ago would be
          * recorded as having come from nowhere.
          */
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->web(append: [
             CaptureAttribution::class,
         ]);

@@ -279,3 +279,13 @@ it('records the services beyond the headline one rather than dropping them', fun
     expect($lead->service_id)->toBe(seededService()->id)
         ->and($lead->details)->toContain((string) $second->getTranslation('name', 'ar'));
 });
+
+it('stops a flood of requests from one address', function (): void {
+    foreach (range(1, 6) as $ignored) {
+        answeredWizard()->call('submit')->assertHasNoErrors();
+    }
+
+    answeredWizard()->call('submit')->assertHasErrors('consent');
+
+    expect(Lead::query()->count())->toBe(6);
+});

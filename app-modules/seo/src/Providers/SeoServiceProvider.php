@@ -5,12 +5,18 @@ declare(strict_types=1);
 namespace Finishing\Seo\Providers;
 
 use Finishing\Core\Events\ContentPublished;
+use Finishing\Seo\Console\PruneNotFoundHits;
 use Finishing\Seo\Listeners\ClearSeoCaches;
 use Finishing\Seo\Listeners\RefreshInternalLinks;
+use Finishing\Seo\Models\KeywordCluster;
+use Finishing\Seo\Models\NotFoundHit;
+use Finishing\Seo\Models\Redirect;
+use Finishing\Seo\Policies\SeoPolicy;
 use Finishing\Seo\Support\LinkSources;
 use Finishing\Seo\Support\SeoSources;
 use Finishing\Seo\Support\StaticPages;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -38,6 +44,14 @@ class SeoServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->runningInConsole()) {
+            $this->commands([PruneNotFoundHits::class]);
+        }
+
+        Gate::policy(KeywordCluster::class, SeoPolicy::class);
+        Gate::policy(NotFoundHit::class, SeoPolicy::class);
+        Gate::policy(Redirect::class, SeoPolicy::class);
+
         $this->loadViewsFrom(__DIR__.'/../../resources/views', 'seo');
         $this->loadRoutesFrom(__DIR__.'/../../routes/seo-routes.php');
 

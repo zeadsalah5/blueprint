@@ -15,6 +15,7 @@ use Filament\Support\Icons\Heroicon;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Settings\HomepageSettings;
 use Finishing\Core\Support\Icons;
+use Illuminate\Support\Facades\Gate;
 use UnitEnum;
 
 /**
@@ -37,6 +38,11 @@ class HomepageSettingsPage extends SettingsPage
     protected static ?int $navigationSort = 2;
 
     protected static ?string $slug = 'homepage';
+
+    public static function canAccess(): bool
+    {
+        return Gate::allows('manage-homepage');
+    }
 
     public function getTitle(): string
     {

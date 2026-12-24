@@ -22,6 +22,7 @@ use Finishing\Crm\Settings\QuoteFormSettings;
 use Finishing\Crm\Support\DraftFiles;
 use Finishing\Crm\Support\ThankYouLink;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Renderless;
 use Livewire\Component;
@@ -277,6 +278,18 @@ class QuoteWizard extends Component
         }
 
         $this->validate($rules, attributes: $this->validationAttributes());
+
+        // The short forms are throttled by their route. Every Livewire action
+        // shares one route, so this one counts for itself.
+        $limiter = 'quote-wizard:'.request()->ip();
+
+        if (RateLimiter::tooManyAttempts($limiter, 6)) {
+            $this->addError('consent', (string) __('calc.tooMany'));
+
+            return null;
+        }
+
+        RateLimiter::hit($limiter);
 
         $lead = $submit->handle(
             submission: $this->toSubmission(),
