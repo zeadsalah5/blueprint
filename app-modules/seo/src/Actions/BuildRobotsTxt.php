@@ -6,6 +6,7 @@ namespace Finishing\Seo\Actions;
 
 use Finishing\Core\Actions\Action;
 use Finishing\Seo\Settings\SeoSettings;
+use Finishing\Seo\Support\Robots;
 
 /**
  * `robots.txt`, generated from the database.
@@ -46,6 +47,18 @@ final class BuildRobotsTxt implements Action
 
     public function handle(): string
     {
+        // A preview or staging deployment is disallowed outright, and nothing
+        // else is emitted: no sitemap line, no per-crawler rules. Every page
+        // also sends noindex/nofollow from the same switch, so the file and
+        // the markup cannot drift apart.
+        if (Robots::environmentBlocksIndexing()) {
+            return implode("\n", [
+                '# This deployment is not for indexing (SEO_BLOCK_INDEXING).',
+                'User-agent: *',
+                'Disallow: /',
+            ])."\n";
+        }
+
         $lines = [
             'User-agent: *',
             'Disallow: /admin',

@@ -25,6 +25,8 @@ class SeoServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->mergeConfigFrom(__DIR__.'/../../config/seo.php', 'seo');
+
         // One registry for the whole request: each module adds its own URLs
         // to it from its provider, so this module builds a sitemap of the
         // site without naming another module's models.
