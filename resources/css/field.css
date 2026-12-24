@@ -1,4 +1,4 @@
-/* The site supervisor's app. Loaded after app.css, whose tokens and controls it uses. */
+/* The site supervisor's app and the client portal. Loaded after app.css, whose tokens and controls it uses. */
 .fa { background: var(--color-canvas); min-height: 100dvh; }
 .fa [hidden] { display: none; }
 
@@ -49,3 +49,15 @@
 .fa-choose { position: relative; }
 .fa-choose:focus-within { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 .fa-file { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* The client portal */
+.fa-wide { max-width: var(--width-portal); }
+.fa-gap { gap: calc(var(--spacing) * 9); }
+.fa-text { white-space: pre-line; overflow-wrap: anywhere; }
+.fa-day { font-size: var(--text-small); font-weight: 600; color: var(--color-ink); }
+.fa-card.is-waiting { border-color: var(--color-brand); }
+.fa-total { padding-block-start: calc(var(--spacing) * 2); border-block-start: 1px solid var(--color-border); }
+.fa-chat { display: flex; flex-direction: column; gap: calc(var(--spacing) * 3); }
+.fa-line { align-self: flex-start; max-width: 85%; padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.fa-line.is-mine { align-self: flex-end; background: var(--color-stone-200); }
+@media (min-width: 760px) { .fa-photos { grid-template-columns: repeat(4, 1fr); } }

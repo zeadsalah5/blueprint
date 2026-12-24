@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Providers\Filament;
 
 use App\Filament\Portal\Auth\Login;
+use App\Http\Controllers\Portal\ProjectController;
 use App\Http\Middleware\RequireFeature;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -22,6 +22,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /**
@@ -54,9 +55,12 @@ class PortalPanelProvider extends PanelProvider
             ->brandName('بوابة العميل')
             ->discoverResources(in: app_path('Filament/Portal/Resources'), for: 'App\Filament\Portal\Resources')
             ->discoverPages(in: app_path('Filament/Portal/Pages'), for: 'App\Filament\Portal\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
+            ->authenticatedRoutes(static function (): void {
+                Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+                Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('project');
+                Route::get('/projects/{project}/{kind}.pdf', [ProjectController::class, 'document'])
+                    ->whereIn('kind', ['contract', 'quotation'])->middleware('throttle:20,1')->name('document');
+            })
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

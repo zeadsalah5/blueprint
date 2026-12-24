@@ -39,8 +39,8 @@ class FieldAppController extends Controller
     {
         try {
             $new = $receive->handle($request->submission());
-        } catch (SubmissionRefused) {
-            return response()->json(['message' => __('field.refused')], 409);
+        } catch (SubmissionRefused $refused) {
+            return response()->json(['message' => $refused->getMessage()], 409);
         }
 
         return response()->json(['recorded' => $new]);
