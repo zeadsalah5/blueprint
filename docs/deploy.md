@@ -38,6 +38,10 @@ assumed.
   PHP >= 8.4.1 — so `composer install` on 8.3 fails outright. Use
   `/opt/alt/php84/usr/bin/php`.
 
+**The `sodium` extension is off by default** and the backups need it. It was turned
+on for this website in the PHP settings on 2026-12-24. Changing the PHP version
+resets the extensions, so turn it on again after that, and on any new website.
+
 There is no `npm` step on the server by design: `node_modules` would be tens of
 thousands of inodes against a shared quota. Vite assets are built locally and
 only `public/build` is uploaded.
@@ -177,7 +181,10 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
   testimonials were created: inventing them would be the fabricated content the
   brand rules forbid. Those pages render their empty states until an editor adds
   real work.
-- **Phase 08 is not built.** The client is looking at an incomplete site.
+- **About, privacy and terms are drafts**, so they answer 404. Privacy and terms
+  have `[gaps]` only the company can fill, and need a lawyer.
+- **Nightly backups are on** since 2026-12-24, on this same server only. Keep a
+  copy of `BACKUP_KEY` off the server, and add a bucket before launch.
 
 ## Deploys
 
@@ -187,6 +194,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-24 | `0254dcc` (price screens fix) | `~/site-backups/blueprint-before-0254dcc-20261224/` |
 | 2026-12-24 | `cba3312` (phase 07, pricing still hidden) | `~/site-backups/blueprint-before-phase-07-20261224/` |
 | 2026-12-24 | `8aafbef` (cost auditor, still hidden) | `~/site-backups/blueprint-before-8aafbef-20261224/` |
+| 2026-12-24 | `96d93e3` (phase 08 code; nightly backups on, two-step sign-in not compulsory) | `~/site-backups/blueprint-before-phase-08-20261224/` |
 
 ## The app that was here before
 
