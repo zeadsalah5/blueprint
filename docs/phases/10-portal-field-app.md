@@ -21,6 +21,25 @@
 - [ ] Extra work cannot be marked executed without customer approval
 - [ ] Field uploads survive a lost connection and resume
 
+## Notes
+
+**Part A, built before phase 09 landed (2026-12-24).** What does not need the contract or the project tables:
+
+- **Live updates.** `RealtimeChannel` moved from `app` to `core`, with a polling driver on `realtime_events`. The browser asks `/live/{channel}` every 15 seconds and stops while the page is hidden. A channel is closed until the module that publishes on it says who may listen (`ChannelAccess`). `resources/js/live.js` is the only file that knows the transport.
+- **Customer sign-in.** A phone number, then a six-digit code sent to the email on record: ten minutes, five tries, one use, kept as a hash. Nothing in the answer says whether a number is known. The email leaves after the response and never enters the `jobs` table.
+- **Field app.** `/field/app` is one page with no framework, so it opens and works offline. Everything is written to the phone first and sent in order; photos are shrunk to 1600 px and lose their GPS position. Each item carries an id made on the phone and `field_submissions` holds the receipt, so a repeat is recorded once.
+- **Switches.** `client-portal` and `field-app` are off. Both panels answer 404 until then.
+
+**For part B:**
+
+- Bind `FieldProjects`, and register a `FieldHandler` for each `SubmissionKind`. A kind with no handler is refused with 409. The project list is empty until then.
+- A handler must check that the project is the supervisor's own. The envelope does not know.
+- A database rollback does not remove a file. Name a photo after its submission id, so sending it again overwrites it.
+- The client portal must not open while `CustomerCodeSender::isAvailable()` is false.
+- An iPhone sends only while the app is open. The screen says how many are waiting.
+
+**To log in `docs/decisions.md` after merging phase 09** (its branch is adding numbers now): codes by email behind `CustomerCodeSender`; the field app outside Livewire; the receipt table; `RealtimeChannel` in `core` with channels closed by default.
+
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.
 2. Tick the acceptance criteria above in this file (`- [x]`) and add a short "Notes" section with anything left open.
