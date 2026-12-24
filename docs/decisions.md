@@ -145,6 +145,19 @@
 | 127 | 2026-12-24 | **The contract is written in Arabic only**, on the English page as well | One binding text. A translation would be a second contract to keep in step. |
 | 128 | 2026-12-24 | **Event discovery is off; providers name their listeners** | The modules package discovers listeners that providers also register, so each ran twice. Harmless until a listener sent an email. |
 
+## Client portal and field app — 2026-12-24
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 129 | 2026-12-24 | **A customer signs in with a phone number and a code sent to the email on record**, behind `CustomerCodeSender` | There is no SMS provider until phase 13. SMS or WhatsApp becomes another driver. The answer never says whether a number is known. |
+| 130 | 2026-12-24 | **The field app is one plain page, not Livewire or Filament** | It must open and be written in with no connection. Livewire asks the server for every change. |
+| 131 | 2026-12-24 | **Everything a phone sends carries an id made on the phone, and its receipt is written in the same transaction as the record** | On a weak connection the answer is often lost after the work was done. Sending again must change nothing. |
+| 132 | 2026-12-24 | **`RealtimeChannel` lives in `core`, and a channel is closed until its module says who may listen** | Modules cannot depend on `app`. A forgotten rule must hide a project, not publish it. |
+| 133 | 2026-12-24 | **Approved extra work is an addendum with a payment of its own; the contract is never edited** | The signature covers the text, the total and the payments (ADR 123). The contract is worth its own total plus its addenda. |
+| 134 | 2026-12-24 | **`projects` calls `sales` through `SignedContracts`, inside the approval's transaction** | An event would let an approval exist without its money. `projects` already depends on `sales`, so nothing turns circular. |
+| 135 | 2026-12-24 | **Site photos are private, served by a route that checks who asks, and kept in WebP 400 and 1600 only** | They show the inside of people's homes. This departs from the medialibrary rule, whose four sizes in two formats the host has no room for. |
+| 136 | 2026-12-24 | **Problems and materials stay inside the company** | The owner's decision. They are on no portal page and are never published to the customer's channel. |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is

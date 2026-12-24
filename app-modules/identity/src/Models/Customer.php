@@ -16,7 +16,7 @@ use Illuminate\Notifications\Notifiable;
 /**
  * A customer of the company, authenticating on the `customer` guard.
  *
- * Customers sign in by phone OTP from phase 10, so `password` stays nullable:
+ * Customers sign in with a code sent to them, so `password` stays nullable:
  * an account can exist, created from a won lead, before the customer has ever
  * set one.
  *

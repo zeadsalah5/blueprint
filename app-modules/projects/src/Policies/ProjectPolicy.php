@@ -8,20 +8,22 @@ use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
 use Finishing\Projects\Models\Project;
 
-/** Read only until phase 10 gives a project something to change. */
+/** The office sees every project. A project manager sees and runs their own. */
 class ProjectPolicy
 {
+    public static function seesAll(User $user): bool
+    {
+        return $user->hasAnyStaffRole(StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::SalesManager, StaffRole::Finance);
+    }
+
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole([
-            StaffRole::SuperAdmin->value, StaffRole::Admin->value, StaffRole::SalesManager->value,
-            StaffRole::ProjectManager->value, StaffRole::Finance->value,
-        ]);
+        return self::seesAll($user) || $user->hasAnyStaffRole(StaffRole::ProjectManager);
     }
 
     public function view(User $user, Project $project): bool
     {
-        return $this->viewAny($user);
+        return self::seesAll($user) || $this->runs($user, $project);
     }
 
     public function create(User $user): bool
@@ -31,11 +33,22 @@ class ProjectPolicy
 
     public function update(User $user, Project $project): bool
     {
-        return false;
+        return $this->assign($user) || $this->runs($user, $project);
+    }
+
+    /** Who works on what is the administrators' decision. */
+    public function assign(User $user): bool
+    {
+        return $user->hasAnyStaffRole(StaffRole::SuperAdmin, StaffRole::Admin);
     }
 
     public function delete(User $user, Project $project): bool
     {
         return false;
+    }
+
+    private function runs(User $user, Project $project): bool
+    {
+        return $user->hasAnyStaffRole(StaffRole::ProjectManager) && $project->manager_id === $user->id;
     }
 }

@@ -4,21 +4,25 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Portal\Auth\Login;
+use App\Http\Controllers\Portal\ProjectController;
+use App\Http\Middleware\RequireFeature;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Finishing\Core\Enums\PanelFeature;
 use Finishing\Core\Support\BrandPalette;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /**
@@ -26,7 +30,8 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
  * session and a different model from staff: a customer cannot hold a staff role
  * because roles are bound to the `web` guard.
  *
- * Empty until phase 10. Sign-in moves to phone OTP there.
+ * Sign-in is a phone number and a code sent to the customer's email. The whole
+ * panel answers 404 until the owner opens it.
  */
 class PortalPanelProvider extends PanelProvider
 {
@@ -36,10 +41,11 @@ class PortalPanelProvider extends PanelProvider
             ->id('portal')
             ->path('portal')
             ->authGuard('customer')
-            ->login()
+            ->login(Login::class)
             ->colors([
                 'primary' => BrandPalette::forest(),
-                'gray' => BrandPalette::stone(),
+                // Filament sets small print in shade 500, too pale to read on white.
+                'gray' => [500 => BrandPalette::stone()[700]] + BrandPalette::stone(),
                 'success' => Color::hex(BrandPalette::semantic()['success']),
                 'warning' => Color::hex(BrandPalette::semantic()['warning']),
                 'danger' => Color::hex(BrandPalette::semantic()['danger']),
@@ -49,9 +55,12 @@ class PortalPanelProvider extends PanelProvider
             ->brandName('بوابة العميل')
             ->discoverResources(in: app_path('Filament/Portal/Resources'), for: 'App\Filament\Portal\Resources')
             ->discoverPages(in: app_path('Filament/Portal/Pages'), for: 'App\Filament\Portal\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
+            ->authenticatedRoutes(static function (): void {
+                Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+                Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('project');
+                Route::get('/projects/{project}/{kind}.pdf', [ProjectController::class, 'document'])
+                    ->whereIn('kind', ['contract', 'quotation'])->middleware('throttle:20,1')->name('document');
+            })
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -63,6 +72,7 @@ class PortalPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->middleware([RequireFeature::class.':'.PanelFeature::ClientPortal->value], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);

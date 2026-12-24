@@ -6,11 +6,15 @@ namespace Finishing\Core\Providers;
 
 use Finishing\Core\Backup\DiskBackupStore;
 use Finishing\Core\Console\BackupCommands;
+use Finishing\Core\Console\PruneRealtimeEvents;
 use Finishing\Core\Contracts\BackupStore;
 use Finishing\Core\Contracts\FileScanner;
 use Finishing\Core\Contracts\LocalProjectCount;
 use Finishing\Core\Contracts\PdfRenderer;
+use Finishing\Core\Contracts\RealtimeChannel;
 use Finishing\Core\Contracts\SearchEngine;
+use Finishing\Core\Realtime\ChannelAccess;
+use Finishing\Core\Realtime\PollingRealtimeChannel;
 use Finishing\Core\Search\DatabaseSearch;
 use Finishing\Core\Search\Engines\SearchDocumentEngine;
 use Finishing\Core\Support\MpdfRenderer;
@@ -42,12 +46,16 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->bind(PdfRenderer::class, MpdfRenderer::class);
 
         $this->app->bind(BackupStore::class, DiskBackupStore::class);
+
+        // ADR 21: polled, because nothing here can hold a socket open.
+        $this->app->bind(RealtimeChannel::class, PollingRealtimeChannel::class);
+        $this->app->singleton(ChannelAccess::class);
     }
 
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
-            $this->commands(BackupCommands::all());
+            $this->commands([...BackupCommands::all(), PruneRealtimeEvents::class]);
         }
 
         // Scout's own database engine would match a translatable JSON column

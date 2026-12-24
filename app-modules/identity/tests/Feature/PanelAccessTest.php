@@ -3,10 +3,12 @@
 declare(strict_types=1);
 
 use Filament\Facades\Filament;
+use Finishing\Core\Enums\PanelFeature;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\Customer;
 use Finishing\Identity\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Pennant\Feature;
 use Spatie\Permission\Models\Role;
 
 use function Pest\Laravel\actingAs;
@@ -78,6 +80,10 @@ it('gives a user with no role at all nothing', function (): void {
 });
 
 it('refuses an unauthenticated visitor at every panel', function (string $path): void {
+    foreach (PanelFeature::cases() as $feature) {
+        Feature::for(null)->activate($feature->value);
+    }
+
     get($path)->assertRedirect();
 })->with(['/admin', '/portal', '/field']);
 
