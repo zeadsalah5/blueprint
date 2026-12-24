@@ -25,6 +25,8 @@ Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/C
 // Dead links nobody has asked for in 90 days.
 Schedule::command('seo:prune-not-found')->weekly()->timezone('Africa/Cairo');
 
+Schedule::command('realtime:prune')->dailyAt('03:45')->timezone('Africa/Cairo');
+
 // Before the working day, and before Hostinger's own nightly jobs finish.
 Schedule::command('backup:run')->dailyAt('02:30')->timezone('Africa/Cairo')
     ->when(static fn (): bool => filled(config('backup.key')));

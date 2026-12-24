@@ -15,6 +15,7 @@ use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
 use App\Http\Controllers\PublicSite\ThankYouController;
+use App\Http\Controllers\RealtimeController;
 use App\Http\Middleware\SetLocale;
 use Finishing\Core\Support\Locales;
 use Illuminate\Support\Facades\Route;
@@ -98,6 +99,9 @@ $public = static function (): void {
         ->middleware('signed')
         ->name('thank-you');
 };
+
+// Both guards are read by the channel's own rule, so there is no auth middleware.
+Route::get('/live/{channel}', RealtimeController::class)->middleware('throttle:60,1')->name('live');
 
 foreach (Locales::SUPPORTED as $locale) {
     Route::middleware(SetLocale::class.':'.$locale)
