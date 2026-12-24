@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Finishing\Sales\Support;
+namespace Finishing\Core\Support;
 
-/** Whether an email written now would leave the building. The signing code depends on it. */
+/** Whether an email written now would leave the building. Signing and customer sign-in depend on it. */
 final class MailReadiness
 {
     public function isReady(): bool

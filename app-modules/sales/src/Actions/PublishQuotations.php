@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Finishing\Sales\Actions;
 
 use Finishing\Core\Actions\Action;
+use Finishing\Core\Support\MailReadiness;
 use Finishing\Sales\Enums\PublishProblem;
 use Finishing\Sales\Exceptions\CannotPublish;
 use Finishing\Sales\Settings\SalesSettings;
-use Finishing\Sales\Support\MailReadiness;
 use Finishing\Sales\Support\QuotationVisibility;
 use Laravel\Pennant\Feature;
 

@@ -17,13 +17,14 @@ use LogicException;
  * @property int $percent
  * @property int $amount
  * @property int $sort
+ * @property int|null $addendum_id
  */
 class ContractMilestone extends Model
 {
     use HasUlid;
 
     /** @var list<string> */
-    protected $fillable = ['name', 'percent', 'amount', 'sort'];
+    protected $fillable = ['addendum_id', 'name', 'percent', 'amount', 'sort'];
 
     /**
      * @return array<string, string>

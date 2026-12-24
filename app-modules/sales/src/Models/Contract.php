@@ -128,11 +128,31 @@ class Contract extends Model
     }
 
     /**
+     * The payments that were signed, which the fingerprint covers.
+     *
      * @return HasMany<ContractMilestone, $this>
      */
     public function milestones(): HasMany
     {
+        return $this->payments()->whereNull('addendum_id');
+    }
+
+    /**
+     * Every payment due: what was signed, then the approved extras.
+     *
+     * @return HasMany<ContractMilestone, $this>
+     */
+    public function payments(): HasMany
+    {
         return $this->hasMany(ContractMilestone::class)->orderBy('sort');
+    }
+
+    /**
+     * @return HasMany<ContractAddendum, $this>
+     */
+    public function addenda(): HasMany
+    {
+        return $this->hasMany(ContractAddendum::class);
     }
 
     /**

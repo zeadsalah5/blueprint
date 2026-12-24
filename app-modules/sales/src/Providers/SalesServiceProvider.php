@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Finishing\Sales\Providers;
 
 use Finishing\Crm\Contracts\LeadQuotations;
+use Finishing\Sales\Contracts\SignedContracts;
 use Finishing\Sales\Events\ContractSigned;
 use Finishing\Sales\Events\QuotationAnswered;
 use Finishing\Sales\Events\QuotationSent;
@@ -17,6 +18,7 @@ use Finishing\Sales\Models\Contract;
 use Finishing\Sales\Models\Quotation;
 use Finishing\Sales\Policies\ContractPolicy;
 use Finishing\Sales\Policies\QuotationPolicy;
+use Finishing\Sales\Support\ContractBook;
 use Finishing\Sales\Support\PanelQuotations;
 use Finishing\Sales\Support\QuotationVisibility;
 use Illuminate\Support\Facades\Event;
@@ -27,7 +29,10 @@ use Livewire\Livewire;
 
 class SalesServiceProvider extends ServiceProvider
 {
-    public function register(): void {}
+    public function register(): void
+    {
+        $this->app->bind(SignedContracts::class, ContractBook::class);
+    }
 
     public function boot(): void
     {
