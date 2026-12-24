@@ -12,6 +12,8 @@ use Filament\Resources\Pages\EditRecord;
 use Finishing\Crm\Actions\BookSiteVisit;
 use Finishing\Crm\Actions\ReleaseSiteVisit;
 use Finishing\Crm\Contracts\LeadEstimates;
+use Finishing\Crm\Contracts\LeadQuotations;
+use Finishing\Crm\Enums\LeadStatus;
 use Finishing\Crm\Filament\Resources\LeadResource;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
@@ -46,6 +48,7 @@ class EditLead extends EditRecord
         return [
             $this->bookVisitAction(),
             $this->cancelVisitAction(),
+            $this->quotationAction(),
             $this->estimatePdfAction(),
             DeleteAction::make(),
         ];
@@ -113,6 +116,32 @@ class EditLead extends EditRecord
                         ->send();
 
                 $this->refreshFormData(['status']);
+            });
+    }
+
+    /** Opens the lead's quotation, or starts one once a visit is booked. */
+    private function quotationAction(): Action
+    {
+        $lead = fn (): int => (int) $this->getRecord()->getKey();
+
+        return Action::make('quotation')
+            ->label(static fn (): string => app(LeadQuotations::class)->url($lead()) === null ? 'عرض سعر جديد' : 'عرض السعر')
+            ->icon('heroicon-o-document-text')
+            ->visible(function () use ($lead): bool {
+                /** @var Lead $record */
+                $record = $this->getRecord();
+                $quotations = app(LeadQuotations::class);
+
+                return $quotations->isAvailable()
+                    && ($quotations->url($lead()) !== null || in_array($record->status, [LeadStatus::VisitBooked, LeadStatus::Quoted], true));
+            })
+            ->action(function () use ($lead): void {
+                $quotations = app(LeadQuotations::class);
+                $url = $quotations->url($lead()) ?? $quotations->start($lead(), Auth::id() === null ? null : (int) Auth::id());
+
+                $url === null
+                    ? Notification::make()->danger()->title('عرض السعر بيتعمل بعد حجز المعاينة.')->send()
+                    : $this->redirect($url);
             });
     }
 

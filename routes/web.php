@@ -11,6 +11,7 @@ use App\Http\Controllers\PublicSite\LeadController;
 use App\Http\Controllers\PublicSite\PageController;
 use App\Http\Controllers\PublicSite\PricingController;
 use App\Http\Controllers\PublicSite\ProjectController;
+use App\Http\Controllers\PublicSite\QuotationController;
 use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
@@ -98,6 +99,11 @@ $public = static function (): void {
     Route::get('/thank-you', ThankYouController::class)
         ->middleware('signed')
         ->name('thank-you');
+
+    // One customer's quotation. The link they are sent is the only way in.
+    Route::get('/q/{quotation}', QuotationController::class)
+        ->middleware(['signed', 'throttle:60,1'])
+        ->name('quotation');
 };
 
 // Both guards are read by the channel's own rule, so there is no auth middleware.

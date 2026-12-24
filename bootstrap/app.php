@@ -19,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // Each provider names its own listeners. Discovery as well ran every one twice.
+    ->withEvents(discover: false)
     ->withMiddleware(function (Middleware $middleware): void {
         /*
          * Park a visitor's first touch on their first page view. Attribution

@@ -7,6 +7,7 @@ namespace Finishing\Pricing\Providers;
 use Finishing\Core\Support\Locales;
 use Finishing\Crm\Contracts\LeadEstimates;
 use Finishing\Pricing\Actions\GetPriceList;
+use Finishing\Pricing\Contracts\GuidePrices;
 use Finishing\Pricing\Livewire\CostAuditor;
 use Finishing\Pricing\Livewire\CostCalculator;
 use Finishing\Pricing\Models\EstimateTemplate;
@@ -16,6 +17,7 @@ use Finishing\Pricing\Policies\PricingPolicy;
 use Finishing\Pricing\Policies\QuoteAuditPolicy;
 use Finishing\Pricing\Support\AuditorVisibility;
 use Finishing\Pricing\Support\CalculatorOptions;
+use Finishing\Pricing\Support\PriceBookGuide;
 use Finishing\Pricing\Support\PricingVisibility;
 use Finishing\Pricing\Support\SavedEstimates;
 use Finishing\Seo\Support\StaticPages;
@@ -26,7 +28,10 @@ use Livewire\Livewire;
 
 class PricingServiceProvider extends ServiceProvider
 {
-    public function register(): void {}
+    public function register(): void
+    {
+        $this->app->scoped(GuidePrices::class, PriceBookGuide::class);
+    }
 
     public function boot(): void
     {

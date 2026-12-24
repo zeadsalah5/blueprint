@@ -683,7 +683,113 @@ function initCopyLink() {
     });
 }
 
+/* --------------------------------------------------------- quotation time
+ * How long the customer had the page in front of them. The running total is
+ * sent whenever they look away, which is the last moment a phone promises.
+ */
+function initQuotationTime() {
+    const url = document.body.dataset.quotationView;
+
+    if (!url) {
+        return;
+    }
+
+    let total = 0;
+    let since = document.visibilityState === 'visible' ? performance.now() : null;
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            since = performance.now();
+
+            return;
+        }
+
+        if (since !== null) {
+            total += performance.now() - since;
+            since = null;
+        }
+
+        navigator.sendBeacon?.(url, new URLSearchParams({ seconds: String(Math.round(total / 1000)) }));
+    });
+}
+
+/* --------------------------------------------------------- signature pad
+ * One canvas, drawn at the screen's own resolution. The picture goes to the
+ * Livewire component when a stroke ends, without a request of its own.
+ */
+function initSignaturePad() {
+    const pad = document.querySelector('[data-sign-pad]');
+
+    if (!pad) {
+        return;
+    }
+
+    const context = pad.getContext('2d');
+    const component = () => window.Livewire?.find(pad.closest('[wire\\:id]').getAttribute('wire:id'));
+    let last = null;
+
+    const reset = () => {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+        pad.width = Math.round(pad.clientWidth * ratio);
+        pad.height = Math.round(pad.clientHeight * ratio);
+        context.scale(ratio, ratio);
+        context.lineWidth = 2.4;
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.strokeStyle = getComputedStyle(pad).color;
+        context.fillStyle = context.strokeStyle;
+    };
+
+    const point = (event) => {
+        const box = pad.getBoundingClientRect();
+
+        return { x: event.clientX - box.left, y: event.clientY - box.top };
+    };
+
+    pad.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        pad.setPointerCapture(event.pointerId);
+        last = point(event);
+        context.beginPath();
+        context.arc(last.x, last.y, 1.2, 0, Math.PI * 2);
+        context.fill();
+    });
+
+    pad.addEventListener('pointermove', (event) => {
+        if (last === null) {
+            return;
+        }
+
+        const next = point(event);
+
+        context.beginPath();
+        context.moveTo(last.x, last.y);
+        context.lineTo(next.x, next.y);
+        context.stroke();
+        last = next;
+    });
+
+    ['pointerup', 'pointercancel'].forEach((name) => pad.addEventListener(name, () => {
+        if (last === null) {
+            return;
+        }
+
+        last = null;
+        component()?.set('drawing', pad.toDataURL('image/png'), false);
+    }));
+
+    document.querySelector('[data-sign-clear]')?.addEventListener('click', () => {
+        reset();
+        component()?.set('drawing', '', false);
+    });
+
+    reset();
+}
+
 initTracking();
+initQuotationTime();
+initSignaturePad();
 initCostAuditor();
 initHeader();
 initDropdowns();

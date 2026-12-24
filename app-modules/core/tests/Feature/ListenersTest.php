@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+use Finishing\Core\Events\ContentPublished;
+use Finishing\Crm\Events\LeadReceived;
+use Finishing\Sales\Events\ContractSigned;
+use Finishing\Sales\Events\QuotationAnswered;
+use Finishing\Sales\Events\QuotationSent;
+use Illuminate\Support\Facades\Event;
+
+/** Registered by a provider and found by discovery too, a listener runs twice: two emails, two jobs. */
+it('runs each listener once', function (string $event, int $listeners): void {
+    expect(Event::getRawListeners()[$event] ?? [])->toHaveCount($listeners);
+})->with([
+    [ContentPublished::class, 2],
+    [LeadReceived::class, 1],
+    [QuotationSent::class, 1],
+    [QuotationAnswered::class, 1],
+    [ContractSigned::class, 2],
+]);

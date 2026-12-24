@@ -17,9 +17,9 @@
 
 ## Acceptance criteria
 
-- [ ] Customer can open the quotation on mobile, switch a material option and see the total change
-- [ ] Accept + sign creates the customer and project automatically
-- [ ] Every sent version is preserved and viewable
+- [x] Customer can open the quotation on mobile, switch a material option and see the total change
+- [x] Accept + sign creates the customer and project automatically
+- [x] Every sent version is preserved and viewable
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.
@@ -28,3 +28,18 @@
 4. Commit with the message given below, then stop and give me a summary. Do not start the next phase.
 
 Commit message: `phase-09: quotations and contracts`
+
+## Notes
+
+Decided with the owner, against the text above (ADR 119 to 128): the code goes by email and not by phone; the deal is won on signing and not on acceptance; the link itself does not expire, the offer does.
+
+**The feature is off** behind the `digital-quotations` flag. The panel refuses to switch it on without a contract text, a payment schedule that adds up to 100% and a mailer that really sends.
+
+Needed from the owner before customers see it:
+
+- The contract text and the warranty terms. None were written: the panel holds a template with variables.
+- The usual payment schedule.
+- A mailbox to send from. The preview site only logs mail, so no code would arrive.
+- A lawyer's opinion on whether a drawn signature with an emailed code is enough (ADR 123).
+
+Left for later phases: work stages and the customer portal (10), collecting the payments (11), WhatsApp and SMS (13). `projects` holds the minimum a signed contract needs.
