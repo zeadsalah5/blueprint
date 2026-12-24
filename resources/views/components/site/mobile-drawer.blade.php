@@ -56,10 +56,12 @@
         @if (app(\Finishing\Pricing\Support\AuditorVisibility::class)->isPublic())
             <a href="{{ lroute('auditor') }}">{{ __('nAuditor') }} <x-ui.icon name="chevR" size="sm" /></a>
         @endif
+
+        <a href="{{ lroute('contact') }}">{{ __('nContact') }} <x-ui.icon name="chevR" size="sm" /></a>
     </nav>
 
     <div class="dr-foot">
-        <a href="#cta" class="btn btn-primary" data-event="cta_quote" data-drawer-close>{{ __('ctaQuote') }}</a>
+        <a href="{{ lroute('quote') }}" class="btn btn-primary" data-event="cta_quote" data-drawer-close>{{ __('ctaQuote') }}</a>
         <x-site.contact-buttons variant="quiet" />
         <x-site.language-switch :alternates="$alternates" style="justify-content: center" />
     </div>

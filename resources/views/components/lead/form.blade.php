@@ -19,6 +19,7 @@
     'text' => null,
     'columns' => 1,
     'formKey' => 'quick',
+    'submit' => null,
 ])
 
 @php
@@ -78,13 +79,27 @@
         <x-form.phone-input name="phone" :id="$formKey.'-phone'" :value="$old('phone')" required />
     </x-form.field>
 
-    @if ($services !== [])
+    @if ($formKey === 'contact')
+        <x-form.field name="contact-email" :label="__('qfEmail')" :error="$errors->first('email')" optional>
+            <input class="inp" id="contact-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="190" value="{{ $old('email') }}">
+        </x-form.field>
+
+        <x-form.field name="contact-subject" :label="__('contact.subject')" :error="$errors->first('subject')">
+            <x-form.select name="subject" id="contact-subject" :options="collect(\App\Http\Requests\StoreLeadRequest::SUBJECTS)->mapWithKeys(fn (string $key): array => [$key => __('contact.subjects.'.$key)])->all()" :selected="$old('subject')" required />
+        </x-form.field>
+
+        <x-form.field name="contact-message" :label="__('contact.message')" :error="$errors->first('message')">
+            <textarea class="inp" id="contact-message" name="message" rows="5" minlength="10" maxlength="1000" required>{{ $old('message') }}</textarea>
+        </x-form.field>
+    @endif
+
+    @if ($services !== [] && $formKey !== 'contact')
         <x-form.field name="{{ $formKey }}-service" :label="__('qfSvc')" :error="$errors->first('service')" optional>
             <x-form.select name="service" :id="$formKey.'-service'" :options="$services" :selected="$old('service')" />
         </x-form.field>
     @endif
 
-    @if ($areas !== [])
+    @if ($areas !== [] && $formKey !== 'contact')
         <x-form.field name="{{ $formKey }}-area" :label="__('qfArea')" :error="$errors->first('area')" optional>
             <x-form.select name="area" :id="$formKey.'-area'" :options="$areas" :selected="$old('area')" />
         </x-form.field>
@@ -103,12 +118,13 @@
             <input type="checkbox" name="consent" value="1" @checked($old('consent')) required>
             <span class="t-caption">{{ __('qfConsent') }}</span>
         </label>
+        <x-lead.privacy-link />
         @if ($consentError = $errors->first('consent'))
             <span class="emsg"><x-ui.icon name="alert" size="sm" />{{ $consentError }}</span>
         @endif
 
         <button type="submit" class="btn btn-primary" style="width: 100%" data-event="cta_quote">
-            {{ __('ctaVisit') }} <x-ui.icon name="arrowR" size="sm" />
+            {{ $submit ?? __('ctaVisit') }} <x-ui.icon name="arrowR" size="sm" />
         </button>
 
         <p class="t-caption t-muted">{{ __('qfPriv') }}</p>

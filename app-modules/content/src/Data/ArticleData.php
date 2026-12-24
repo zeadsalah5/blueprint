@@ -46,6 +46,7 @@ final class ArticleData
         public readonly ImageData $cover,
         public readonly string $placeholder,
         public readonly string $url,
+        public readonly ?string $authorUrl = null,
     ) {}
 
     /**

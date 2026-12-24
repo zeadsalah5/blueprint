@@ -60,6 +60,10 @@
                 <ul>
                     <li><a href="{{ lroute('services.index') }}">{{ __('nServices') }}</a></li>
                     <li><a href="{{ lroute('areas.index') }}">{{ __('nAreas') }}</a></li>
+                    @if ($chrome->hasPage(\Finishing\Content\Enums\PageKey::About))
+                        <li><a href="{{ lroute('about') }}">{{ __('nAbout') }}</a></li>
+                    @endif
+                    <li><a href="{{ lroute('contact') }}">{{ __('nContact') }}</a></li>
                     @if (app(\Finishing\Pricing\Support\PricingVisibility::class)->isPublic())
                         <li><a href="{{ lroute('prices') }}">{{ __('nPrices') }}</a></li>
                         <li><a href="{{ lroute('calculator') }}">{{ __('nCalculator') }}</a></li>
@@ -128,7 +132,7 @@
                     @endif
                 </ul>
 
-                <a href="#cta" class="btn btn-light btn-sm" style="margin-top: 12px" data-event="cta_quote">{{ __('ctaQuote') }}</a>
+                <a href="{{ lroute('quote') }}" class="btn btn-light btn-sm" style="margin-top: 12px" data-event="cta_quote">{{ __('ctaQuote') }}</a>
             </div>
         </div>
 
@@ -137,6 +141,11 @@
         <div class="between t-small" style="align-items: center">
             <span>{{ __('copy', ['year' => now()->timezone('Africa/Cairo')->year, 'brand' => $brand]) }}</span>
             <div class="row row-wrap" style="gap: 20px">
+                @foreach ([\Finishing\Content\Enums\PageKey::Privacy, \Finishing\Content\Enums\PageKey::Terms] as $legal)
+                    @if ($chrome->hasPage($legal))
+                        <a href="{{ lroute($legal->value) }}">{{ __($legal->value) }}</a>
+                    @endif
+                @endforeach
                 <x-site.language-switch :alternates="$alternates" tone="light" />
             </div>
         </div>

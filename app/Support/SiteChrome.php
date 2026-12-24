@@ -8,6 +8,8 @@ use Finishing\Catalog\Actions\GetActiveRegions;
 use Finishing\Catalog\Actions\GetServicesIndex;
 use Finishing\Catalog\Data\Site\RegionData;
 use Finishing\Catalog\Data\Site\ServicesIndexData;
+use Finishing\Content\Enums\PageKey;
+use Finishing\Content\Models\Page;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Settings\HomepageSettings;
 
@@ -27,6 +29,9 @@ use Finishing\Core\Settings\HomepageSettings;
 final class SiteChrome
 {
     private ?ServicesIndexData $services = null;
+
+    /** @var list<PageKey>|null */
+    private ?array $pages = null;
 
     /** @var list<RegionData>|null */
     private ?array $regions = null;
@@ -59,6 +64,24 @@ final class SiteChrome
     public function homepage(): HomepageSettings
     {
         return $this->homepage;
+    }
+
+    /**
+     * The fixed pages a visitor can open in this language.
+     *
+     * @return list<PageKey>
+     */
+    public function pages(): array
+    {
+        return $this->pages ??= array_values(Page::query()->published()->orderBy('id')->get()
+            ->filter(static fn (Page $page): bool => $page->speaks(app()->getLocale()))
+            ->map(static fn (Page $page): PageKey => $page->key)
+            ->all());
+    }
+
+    public function hasPage(PageKey $key): bool
+    {
+        return in_array($key, $this->pages(), true);
     }
 
     /**

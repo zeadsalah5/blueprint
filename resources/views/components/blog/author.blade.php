@@ -16,7 +16,7 @@
 
     <div class="col" style="gap: 8px">
         <span class="eyebrow">{{ __('article.authorT') }}</span>
-        <p class="t-h4">{{ $article->authorName }}</p>
+        <p class="t-h4">@if ($article->authorUrl)<a href="{{ $article->authorUrl }}">{{ $article->authorName }}</a>@else{{ $article->authorName }}@endif</p>
         @if ($article->authorRole)<p class="t-small t-muted">{{ $article->authorRole }}</p>@endif
         @if ($article->authorBio)<p class="t-body t-small">{{ $article->authorBio }}</p>@endif
 

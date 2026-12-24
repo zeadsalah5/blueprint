@@ -32,6 +32,30 @@ class StoreLeadRequest extends FormRequest
     /** When the form was rendered, signed, so "too fast" can be measured. */
     public const string TIMER = 'loaded_at';
 
+    /** What a message can be about, as the board lists them. */
+    public const array SUBJECTS = ['service', 'visit', 'project', 'maintenance', 'other'];
+
+    /**
+     * The contact form keeps its errors apart, so a failed message does not
+     * light up the short form elsewhere on the page.
+     */
+    protected function prepareForValidation(): void
+    {
+        if ($this->isContact()) {
+            $this->errorBag = 'lead_contact';
+        }
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return parent::getRedirectUrl().($this->isContact() ? '#form' : '');
+    }
+
+    private function isContact(): bool
+    {
+        return $this->input('form') === 'contact';
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -54,6 +78,9 @@ class StoreLeadRequest extends FormRequest
             'area' => ['nullable', 'string', Rule::in(array_keys($chrome->areaOptions()))],
 
             'details' => ['nullable', 'string', 'max:2000'],
+
+            'subject' => [Rule::requiredIf($this->isContact()), 'nullable', Rule::in(self::SUBJECTS)],
+            'message' => [Rule::requiredIf($this->isContact()), 'nullable', 'string', 'min:10', 'max:1000'],
 
             // The lawful basis for ringing them. Not a formality: nothing in
             // the pipeline may call a lead that did not agree to be called.
@@ -89,7 +116,19 @@ class StoreLeadRequest extends FormRequest
             'service' => (string) __('qfSvc'),
             'area' => (string) __('qfArea'),
             'details' => (string) __('qfDetails'),
+            'subject' => (string) __('contact.subject'),
+            'message' => (string) __('contact.message'),
         ];
+    }
+
+    /** The subject has no column of its own, so it heads the message. In Arabic: staff read it. */
+    private function details(): ?string
+    {
+        if ($this->filled('message')) {
+            return __('contact.subjects.'.$this->string('subject'), [], 'ar')."\n\n".$this->string('message');
+        }
+
+        return $this->filled('details') ? $this->string('details')->toString() : null;
     }
 
     /**
@@ -109,7 +148,7 @@ class StoreLeadRequest extends FormRequest
             email: $this->filled('email') ? $this->string('email')->toString() : null,
             serviceId: $serviceSlug === '' ? null : Service::query()->where('slug', $serviceSlug)->value('id'),
             areaId: $areaSlug === '' ? null : Area::query()->where('slug', $areaSlug)->value('id'),
-            details: $this->filled('details') ? $this->string('details')->toString() : null,
+            details: $this->details(),
             consented: true,
         );
     }

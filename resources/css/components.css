@@ -1147,6 +1147,14 @@
   .aud-lock { filter: blur(4px); user-select: none; }
   .aud-cta { height: auto; min-height: var(--size-control); padding-block: 12px; white-space: normal; text-align: center; line-height: 1.6; }
 
+  /* ===================== Contact ===================== */
+  .cc {
+    display: flex; gap: 16px; align-items: flex-start; padding: 22px; text-decoration: none;
+    border: 1px solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface);
+    transition: border-color .2s;
+  }
+  a.cc:hover { border-color: var(--color-brand); }
+
   .rev { display: grid; gap: 18px; margin: 0; }
   .rev dt { margin: 0; }
   .rev dd { margin: calc(var(--spacing) * 1.5) 0 0; }

@@ -142,6 +142,7 @@
                 <div class="hp" aria-hidden="true"><input type="text" wire:model="website" tabindex="-1" autocomplete="off"></div>
                 <div class="col" style="gap: 6px">
                     <label class="chk"><input type="checkbox" wire:model="consent"><span class="t-caption">{{ __('qfConsent') }}</span></label>
+                    <x-lead.privacy-link />
                     @error('consent') <span class="emsg"><x-ui.icon name="alert" size="sm" />{{ $message }}</span> @enderror
                     @error('form') <span class="emsg" role="alert"><x-ui.icon name="alert" size="sm" />{{ $message }}</span> @enderror
                 </div>

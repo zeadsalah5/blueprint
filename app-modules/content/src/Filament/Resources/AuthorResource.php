@@ -69,7 +69,7 @@ class AuthorResource extends Resource
                         ->unique(ignoreRecord: true)
                         ->rules(['regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'])
                         ->dehydrateStateUsing(static fn (?string $state): ?string => $state === null ? null : Str::slug($state))
-                        ->helperText('صفحة الكاتب نفسها تأتي في المرحلة 08؛ المسار محجوز من الآن.'),
+                        ->helperText('عنوان صفحة الكاتب: /authors/ ثم هذا المسار.'),
 
                     Select::make('user_id')
                         ->label('حساب الموظف')

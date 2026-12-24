@@ -374,6 +374,40 @@ final class PageSchema
     }
 
     /**
+     * @return array<string, mixed>
+     */
+    public static function contactPage(string $name, string $url, string $description): array
+    {
+        return Schema::contactPage()->name($name)->url($url)->description($description)
+            ->about(Schema::organization()->setProperty('@id', lroute('home').'#organization'))
+            ->toArray();
+    }
+
+    /**
+     * A named person and what they do, for the author page.
+     *
+     * @return array<string, mixed>
+     */
+    public static function profilePage(string $name, string $url, ?string $role, ?string $bio, ?string $image): array
+    {
+        $person = Schema::person()->name($name)->url($url);
+
+        if ($role !== null) {
+            $person->jobTitle($role);
+        }
+
+        if ($bio !== null) {
+            $person->description($bio);
+        }
+
+        if ($image !== null) {
+            $person->image($image);
+        }
+
+        return Schema::profilePage()->url($url)->mainEntity($person)->toArray();
+    }
+
+    /**
      * A tool that runs in the page, such as the cost calculator.
      *
      * @return array<string, mixed>

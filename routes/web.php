@@ -8,6 +8,7 @@ use App\Http\Controllers\PublicSite\CostAuditorController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\LandingPageController;
 use App\Http\Controllers\PublicSite\LeadController;
+use App\Http\Controllers\PublicSite\PageController;
 use App\Http\Controllers\PublicSite\PricingController;
 use App\Http\Controllers\PublicSite\ProjectController;
 use App\Http\Controllers\PublicSite\QuoteController;
@@ -61,6 +62,14 @@ $public = static function (): void {
 
     // Each search is a full-text query, so it is worth capping.
     Route::get('/search', SearchController::class)->middleware('throttle:60,1')->name('search');
+
+    // 404 until an editor publishes them.
+    Route::get('/about', [PageController::class, 'about'])->name('about');
+    Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
+    Route::get('/terms', [PageController::class, 'terms'])->name('terms');
+
+    Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+    Route::get('/authors/{slug}', [PageController::class, 'author'])->name('authors.show');
 
     // The quote wizard. A page of its own rather than a modal: it is the
     // most linked-to conversion surface on the site and needs a URL that can

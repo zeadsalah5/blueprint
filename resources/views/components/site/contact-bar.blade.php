@@ -25,6 +25,6 @@
             </a>
         @endif
 
-        <a class="is-primary" href="#cta" data-event="cta_quote">{{ __('ctaQuote') }}</a>
+        <a class="is-primary" href="{{ lroute('quote') }}" data-event="cta_quote">{{ __('ctaQuote') }}</a>
     </nav>
 @endif

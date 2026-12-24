@@ -203,6 +203,7 @@
                     <input type="checkbox" wire:model.live="consent">
                     <span class="t-caption">{{ __('qfConsent') }}</span>
                 </label>
+                <x-lead.privacy-link />
                 @error('consent') <span class="emsg"><x-ui.icon name="alert" size="sm" />{{ $message }}</span> @enderror
                 @break
 

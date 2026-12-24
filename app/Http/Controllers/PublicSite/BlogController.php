@@ -141,6 +141,7 @@ class BlogController extends Controller
                         published: $post->published_at,
                         modified: $post->updated_at,
                         authorName: $article->authorName,
+                        authorUrl: $article->authorUrl,
                         publisherName: trim((string) ($chrome->company()->name[$locale] ?? '')) ?: null,
                         image: $article->cover->url,
                     ),

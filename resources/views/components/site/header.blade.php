@@ -52,12 +52,14 @@
             @if (app(\Finishing\Pricing\Support\PricingVisibility::class)->isPublic())
                 <a href="{{ lroute('prices') }}" @class(['nl', 'is-on' => $active === 'prices'])>{{ __('nPrices') }}</a>
             @endif
+
+            <a href="{{ lroute('contact') }}" @class(['nl', 'is-on' => $active === 'contact'])>{{ __('nContact') }}</a>
         </nav>
 
         <div class="hdr-act">
             <x-site.language-switch :alternates="$alternates" />
 
-            <a href="#cta" class="btn btn-primary btn-sm hide-m" data-event="cta_quote">{{ __('ctaQuote') }}</a>
+            <a href="{{ lroute('quote') }}" class="btn btn-primary btn-sm hide-m" data-event="cta_quote">{{ __('ctaQuote') }}</a>
 
             <button
                 class="burger"

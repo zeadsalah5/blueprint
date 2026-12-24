@@ -81,7 +81,7 @@ it('stores a lead and redirects to the signed thank-you page', function (): void
 });
 
 it('labels a contact-page submission as such', function (): void {
-    post('/leads', validPost(['form' => 'contact']));
+    post('/leads', validPost(['subject' => 'other', 'message' => 'رسالة تجريبية طويلة.', 'form' => 'contact']));
 
     expect(Lead::query()->latest('id')->firstOrFail()->source)->toBe(LeadSource::Contact);
 });
