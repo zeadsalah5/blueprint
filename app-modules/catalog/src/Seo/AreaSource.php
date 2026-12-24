@@ -10,8 +10,8 @@ use Finishing\Seo\Contracts\SeoSource;
 /**
  * The areas the company has switched on.
  *
- * Governorates are skipped: they have no page of their own — the areas index
- * lists them — and a sitemap entry for a URL that 404s is worse than none.
+ * Governorates included: an active one has a page like any other area, and a
+ * page that is indexed belongs in the sitemap.
  */
 final class AreaSource implements SeoSource
 {
@@ -24,7 +24,6 @@ final class AreaSource implements SeoSource
     {
         $query = Area::query()
             ->active()
-            ->whereNotNull('parent_id')
             ->orderBy('sort');
 
         foreach ($query->cursor() as $area) {

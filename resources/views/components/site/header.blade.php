@@ -53,6 +53,14 @@
                 <a href="{{ lroute('prices') }}" @class(['nl', 'is-on' => $active === 'prices'])>{{ __('nPrices') }}</a>
             @endif
 
+            @if (app(\App\Support\SiteChrome::class)->hasProjects())
+                <a href="{{ lroute('projects.index') }}" @class(['nl', 'is-on' => $active === 'projects'])>{{ __('nProjects') }}</a>
+            @endif
+
+            @if (app(\App\Support\SiteChrome::class)->hasPosts())
+                <a href="{{ lroute('blog.index') }}" @class(['nl', 'is-on' => $active === 'blog'])>{{ __('nBlog') }}</a>
+            @endif
+
             <a href="{{ lroute('contact') }}" @class(['nl', 'is-on' => $active === 'contact'])>{{ __('nContact') }}</a>
         </nav>
 

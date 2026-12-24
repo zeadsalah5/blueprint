@@ -77,6 +77,11 @@ final class GetArticle
         $out = [];
 
         foreach ($post->services as $service) {
+            // An unpublished service has no page to link to.
+            if (! $service->isPublished()) {
+                continue;
+            }
+
             $out[] = [
                 'title' => (string) $service->getTranslation('name', $locale),
                 'url' => lroute('services.show', $service->slug, $locale),

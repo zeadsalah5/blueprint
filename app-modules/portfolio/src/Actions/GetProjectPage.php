@@ -28,7 +28,7 @@ final class GetProjectPage
             title: (string) $project->getTranslation('title', $locale),
             summary: $this->text($project, 'summary', $locale),
             categoryName: (string) $project->service?->getTranslation('name', $locale),
-            categoryUrl: $project->service === null ? '' : lroute('services.show', $project->service->slug, $locale),
+            categoryUrl: ! $project->service?->isPublished() ? '' : lroute('services.show', $project->service->slug, $locale),
             areaName: (string) $project->area?->getTranslation('name', $locale),
             typeName: $project->property_type->publicLabel($locale),
             facts: $this->facts($project, $locale),
@@ -146,6 +146,12 @@ final class GetProjectPage
 
         foreach ($project->services as $service) {
             $seen[$service->id] = true;
+
+            // An unpublished service has no page to link to.
+            if (! $service->isPublished()) {
+                continue;
+            }
+
             $out[] = [
                 'title' => (string) $service->getTranslation('name', $locale),
                 'url' => lroute('services.show', $service->slug, $locale),
@@ -154,7 +160,7 @@ final class GetProjectPage
 
         // The headline service belongs in the list even when the editor did
         // not also tick it in the "services carried out" box.
-        if ($project->service !== null && ! isset($seen[$project->service->id])) {
+        if ($project->service?->isPublished() && ! isset($seen[$project->service->id])) {
             array_unshift($out, [
                 'title' => (string) $project->service->getTranslation('name', $locale),
                 'url' => lroute('services.show', $project->service->slug, $locale),

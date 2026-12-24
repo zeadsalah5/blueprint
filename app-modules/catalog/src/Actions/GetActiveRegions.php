@@ -42,7 +42,9 @@ final class GetActiveRegions implements Action
         $roots = Area::query()
             ->active()
             ->roots()
-            ->with('children.children')
+            // One level past the last, so asking a district for its children
+            // is answered by an empty relation and not by a query.
+            ->with(['media', 'children.media', 'children.children.media', 'children.children.children'])
             ->orderBy('sort')
             ->get();
 

@@ -46,8 +46,9 @@ class BlogController extends Controller
                 graphs: array_filter([
                     PageSchema::blog((string) __('blog.hT'), $url, (string) __('blog.hD')),
                 ]),
-                // A searched listing is a filtered listing.
-                indexable: $search === '',
+                // A searched listing is a filtered listing, and an empty blog is
+                // a page with nothing on it.
+                indexable: $search === '' && $chrome->hasPosts(),
                 canonical: $url,
             )),
             'index' => $index,

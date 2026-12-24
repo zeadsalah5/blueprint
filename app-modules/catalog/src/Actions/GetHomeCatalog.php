@@ -47,7 +47,7 @@ final class GetHomeCatalog implements Action
         /** @var Collection<int, Service> $services */
         $services = Service::query()
             ->published()
-            ->with('category')
+            ->with(['category', 'media'])
             ->orderByDesc('is_featured')
             ->orderBy('sort')
             ->orderBy('id')

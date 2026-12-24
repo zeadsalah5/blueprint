@@ -47,6 +47,14 @@ return [
             'report' => false,
         ],
 
+        // Outside storage/app, so a backup never tries to back itself up.
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('backups'),
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

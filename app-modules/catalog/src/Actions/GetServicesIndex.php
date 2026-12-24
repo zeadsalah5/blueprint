@@ -26,7 +26,9 @@ final class GetServicesIndex implements Action
         /** @var Collection<int, ServiceCategory> $categories */
         $categories = ServiceCategory::query()
             ->published()
-            ->with(['services' => static fn ($query) => $query->published()->orderBy('sort')])
+            // `media` with them: every card asks for its image, and one query per
+            // card was most of the work behind every page on the site.
+            ->with(['services' => static fn ($query) => $query->published()->with('media')->orderBy('sort')])
             ->orderBy('sort')
             ->get();
 

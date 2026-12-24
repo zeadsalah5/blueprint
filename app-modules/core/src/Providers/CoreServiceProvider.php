@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Finishing\Core\Providers;
 
+use Finishing\Core\Backup\DiskBackupStore;
+use Finishing\Core\Console\BackupCommands;
+use Finishing\Core\Contracts\BackupStore;
 use Finishing\Core\Contracts\FileScanner;
 use Finishing\Core\Contracts\LocalProjectCount;
 use Finishing\Core\Contracts\PdfRenderer;
@@ -37,10 +40,16 @@ class CoreServiceProvider extends ServiceProvider
 
         // ADR 22: pure PHP, because Chromium cannot be started here.
         $this->app->bind(PdfRenderer::class, MpdfRenderer::class);
+
+        $this->app->bind(BackupStore::class, DiskBackupStore::class);
     }
 
     public function boot(): void
     {
+        if ($this->app->runningInConsole()) {
+            $this->commands(BackupCommands::all());
+        }
+
         // Scout's own database engine would match a translatable JSON column
         // across both languages; this one keeps a plain row per locale.
         resolve(EngineManager::class)->extend(

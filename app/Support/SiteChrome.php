@@ -10,8 +10,10 @@ use Finishing\Catalog\Data\Site\RegionData;
 use Finishing\Catalog\Data\Site\ServicesIndexData;
 use Finishing\Content\Enums\PageKey;
 use Finishing\Content\Models\Page;
+use Finishing\Content\Models\Post;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Settings\HomepageSettings;
+use Finishing\Portfolio\Models\ShowcaseProject;
 
 /**
  * The data every public page's chrome needs: the company, the navigation and
@@ -29,6 +31,10 @@ use Finishing\Core\Settings\HomepageSettings;
 final class SiteChrome
 {
     private ?ServicesIndexData $services = null;
+
+    private ?bool $hasPosts = null;
+
+    private ?bool $hasProjects = null;
 
     /** @var list<PageKey>|null */
     private ?array $pages = null;
@@ -77,6 +83,17 @@ final class SiteChrome
             ->filter(static fn (Page $page): bool => $page->speaks(app()->getLocale()))
             ->map(static fn (Page $page): PageKey => $page->key)
             ->all());
+    }
+
+    /** Whether the blog has anything on it, which is when the menu links to it. */
+    public function hasPosts(): bool
+    {
+        return $this->hasPosts ??= Post::query()->published()->exists();
+    }
+
+    public function hasProjects(): bool
+    {
+        return $this->hasProjects ??= ShowcaseProject::query()->published()->exists();
     }
 
     public function hasPage(PageKey $key): bool

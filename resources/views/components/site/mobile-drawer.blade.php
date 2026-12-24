@@ -57,6 +57,14 @@
             <a href="{{ lroute('auditor') }}">{{ __('nAuditor') }} <x-ui.icon name="chevR" size="sm" /></a>
         @endif
 
+        @if (app(\App\Support\SiteChrome::class)->hasProjects())
+            <a href="{{ lroute('projects.index') }}">{{ __('nProjects') }} <x-ui.icon name="chevR" size="sm" /></a>
+        @endif
+
+        @if (app(\App\Support\SiteChrome::class)->hasPosts())
+            <a href="{{ lroute('blog.index') }}">{{ __('nBlog') }} <x-ui.icon name="chevR" size="sm" /></a>
+        @endif
+
         <a href="{{ lroute('contact') }}">{{ __('nContact') }} <x-ui.icon name="chevR" size="sm" /></a>
     </nav>
 

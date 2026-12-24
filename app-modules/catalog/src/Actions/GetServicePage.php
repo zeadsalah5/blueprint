@@ -370,7 +370,7 @@ final class GetServicePage implements Action
         /** @var Collection<int, Service> $services */
         $services = Service::query()
             ->published()
-            ->with('category')
+            ->with(['category', 'media'])
             ->where('service_category_id', $service->service_category_id)
             ->whereKeyNot($service->getKey())
             ->orderBy('sort')

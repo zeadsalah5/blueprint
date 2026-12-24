@@ -23,10 +23,41 @@
 
 - [ ] Site is live on HTTPS with staging separate from production
 - [ ] Search Console verified and sitemaps submitted; GA4 receiving events
-- [ ] A backup restore was tested and documented
+- [x] A backup restore was tested and documented
 - [ ] Core Web Vitals pass on mobile for home, service and landing pages
 - [ ] About page and author page render from CMS data and were design-reviewed
-- [ ] docs/runbook.md exists
+- [x] docs/runbook.md exists
+
+## Notes
+
+**The site is not launched.** Everything that could be built without the
+company's accounts is built.
+
+### Waiting on the owner
+- **A domain, and somewhere to put the site.** The hosting plan allows three
+  sites and all three are used, so there is no room for production beside the
+  preview.
+- **Search Console, GA4 and GTM** access.
+- **A mail service.** Until then no confirmation, estimate or alert is delivered.
+- **An off-site bucket** for backups. On the same server they do not protect
+  against losing it.
+- **Company details**, and the text of the about page.
+- **A summary for each service and an introduction for each area.** All 15 services
+  and the areas were seeded without one, so their pages have no description for
+  a search engine to show. The panel has the fields.
+- **A lawyer's review** of the privacy and terms drafts. They hold `[gaps]` only
+  the company can fill, and cannot be published until those are gone.
+- **A design review** of the about, author and error pages. The first two render
+  from the panel; the criterion stays open until they have been looked at.
+
+### Changed from the task, for this host
+- Redis, Horizon, Forge and `spatie/laravel-backup` cannot run here (ADR 18-23).
+- No catalogue cache, Pulse or Nightwatch: see the decision log.
+- Deploys show a maintenance page for under a minute. See the runbook.
+
+### Before launch
+- Settings are listed at the end of `docs/runbook.md`.
+- **Core Web Vitals** have to be measured on the real domain with real photos.
 
 ## When you finish
 1. Run `composer test`, `composer analyse` and `vendor/bin/pint` — all must pass.

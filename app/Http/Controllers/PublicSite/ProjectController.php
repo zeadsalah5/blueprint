@@ -58,7 +58,7 @@ class ProjectController extends Controller
                 ]),
                 // A filtered listing is one of the four `noindex` cases the
                 // SEO rules name, and its canonical points at the whole set.
-                indexable: ! $filters->isFiltered(),
+                indexable: ! $filters->isFiltered() && $chrome->hasProjects(),
                 canonical: $canonical,
             )),
             'index' => $index,

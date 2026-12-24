@@ -1,7 +1,9 @@
 <?php
 
+use App\Listeners\CheckHealth;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
@@ -22,3 +24,10 @@ Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/C
 
 // Dead links nobody has asked for in 90 days.
 Schedule::command('seo:prune-not-found')->weekly()->timezone('Africa/Cairo');
+
+// Before the working day, and before Hostinger's own nightly jobs finish.
+Schedule::command('backup:run')->dailyAt('02:30')->timezone('Africa/Cairo')
+    ->when(static fn (): bool => filled(config('backup.key')));
+
+// /up reads this, so an uptime check notices when the cron has stopped.
+Schedule::call(static fn () => Cache::forever(CheckHealth::HEARTBEAT, now()->getTimestamp()))->everyMinute();

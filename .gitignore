@@ -94,3 +94,6 @@ yarn-error.log
 # ---------- Local notes ----------
 /.claude/settings.local.json
 /_scratch
+
+# Encrypted, but still every customer in one file.
+/storage/backups

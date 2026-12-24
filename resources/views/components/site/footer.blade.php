@@ -63,6 +63,12 @@
                     @if ($chrome->hasPage(\Finishing\Content\Enums\PageKey::About))
                         <li><a href="{{ lroute('about') }}">{{ __('nAbout') }}</a></li>
                     @endif
+                    @if ($chrome->hasProjects())
+                        <li><a href="{{ lroute('projects.index') }}">{{ __('nProjects') }}</a></li>
+                    @endif
+                    @if ($chrome->hasPosts())
+                        <li><a href="{{ lroute('blog.index') }}">{{ __('nBlog') }}</a></li>
+                    @endif
                     <li><a href="{{ lroute('contact') }}">{{ __('nContact') }}</a></li>
                     @if (app(\Finishing\Pricing\Support\PricingVisibility::class)->isPublic())
                         <li><a href="{{ lroute('prices') }}">{{ __('nPrices') }}</a></li>
