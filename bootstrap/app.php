@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CaptureAttribution;
+use App\Http\Middleware\EndStaleCustomerSession;
 use App\Http\Middleware\RequireFeature;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\ErrorAlert;
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Before sign-in, or a closed panel would still send people to a login page.
         $middleware->prependToPriorityList(AuthenticatesRequests::class, RequireFeature::class);
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, EndStaleCustomerSession::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->report(function (Throwable $error): void {

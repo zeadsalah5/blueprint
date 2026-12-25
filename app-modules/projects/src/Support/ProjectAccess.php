@@ -7,6 +7,7 @@ namespace Finishing\Projects\Support;
 use Finishing\Core\Enums\PanelFeature;
 use Finishing\Identity\Models\Customer;
 use Finishing\Identity\Models\User;
+use Finishing\Identity\Support\CustomerSession;
 use Finishing\Projects\Models\Project;
 use Finishing\Projects\Models\ReportPhoto;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ final class ProjectAccess
     {
         $customer = auth('customer')->user();
 
-        return $customer instanceof Customer && $customer->is_active && PanelFeature::ClientPortal->isOpen() ? $customer : null;
+        return $customer instanceof Customer && $customer->is_active && CustomerSession::isCurrent($customer)
+            && PanelFeature::ClientPortal->isOpen() ? $customer : null;
     }
 
     public static function canListen(Request $request, string $projectUlid): bool

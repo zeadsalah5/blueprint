@@ -6,6 +6,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Portal\Auth\Login;
 use App\Http\Controllers\Portal\ProjectController;
+use App\Http\Middleware\EndStaleCustomerSession;
 use App\Http\Middleware\RequireFeature;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
@@ -72,7 +73,10 @@ class PortalPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->middleware([RequireFeature::class.':'.PanelFeature::ClientPortal->value], isPersistent: true)
+            ->middleware([
+                RequireFeature::class.':'.PanelFeature::ClientPortal->value,
+                EndStaleCustomerSession::class,
+            ], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);

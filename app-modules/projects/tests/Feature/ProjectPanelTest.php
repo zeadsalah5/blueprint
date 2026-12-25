@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Filament\Facades\Filament;
 use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Models\Customer;
 use Finishing\Identity\Models\User;
 use Finishing\Projects\Actions\ApproveChangeOrder;
 use Finishing\Projects\Actions\PostMessage;
@@ -142,4 +143,21 @@ it('makes a phase template', function (): void {
         ->call('create')->assertHasNoFormErrors();
 
     expect(PhaseTemplate::query()->where('name', 'فيلات')->sole()->phases)->toBe([['name' => 'واجهات', 'tasks' => ['سقالات']]]);
+});
+
+it('corrects the customer\'s email, which is the administrators\' to do', function (): void {
+    $project = Support::started();
+    Customer::factory()->create(['email' => 'taken@example.test']);
+
+    actingAs(Support::manager($project));
+    Livewire::test(ViewProject::class, ['record' => $project->getRouteKey()])->assertActionHidden('email');
+
+    actingAs(Support::staff(StaffRole::Admin));
+    $page = Livewire::test(ViewProject::class, ['record' => $project->getRouteKey()]);
+    $page->callAction('email', ['email' => 'taken@example.test'])->assertNotified('الإيميل ده مسجّل لعميل تاني');
+    expect($project->customer->refresh()->email)->not->toBe('taken@example.test');
+
+    Livewire::test(ViewProject::class, ['record' => $project->getRouteKey()])
+        ->callAction('email', ['email' => 'right@example.test'])->assertHasNoFormErrors()->assertSee('right@example.test');
+    expect($project->customer->refresh()->email)->toBe('right@example.test');
 });

@@ -8,9 +8,13 @@ use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Finishing\Catalog\Enums\PropertyType;
+use Finishing\Identity\Actions\ChangeCustomerEmail;
 use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Exceptions\CustomerEmailTaken;
 use Finishing\Identity\Models\User;
 use Finishing\Projects\Actions\AssignProjectTeam;
 use Finishing\Projects\Actions\ChangeProjectStatus;
@@ -68,6 +72,21 @@ class ViewProject extends ViewRecord
                 ->schema(self::team())
                 ->action(static function (Project $record, array $data): void {
                     Refusal::guard(static fn () => app(AssignProjectTeam::class)->handle($record, (int) $data['manager_id'], (int) $data['supervisor_id']), 'الفريق اتغير');
+                }),
+            Action::make('email')->label('إيميل العميل')->icon('heroicon-o-envelope')->color('gray')
+                ->visible(static fn (Project $record): bool => self::may('assign', $record))
+                ->modalDescription('كود دخول البوابة بيتبعت على الإيميل ده. بعد التغيير، أي حد داخل بالإيميل القديم هيخرج. العقد الموقّع مش هيتغير.')
+                ->fillForm(static fn (Project $record): array => ['email' => $record->customer->email])
+                ->schema([TextInput::make('email')->label('الإيميل')->email()->maxLength(190)->required()->extraInputAttributes(['dir' => 'ltr'])])
+                ->action(static function (Project $record, array $data, Action $action): void {
+                    try {
+                        app(ChangeCustomerEmail::class)->handle($record->customer, (string) $data['email']);
+                        Notification::make()->success()->title('إيميل العميل اتحدث')->send();
+                    } catch (CustomerEmailTaken) {
+                        Notification::make()->danger()->title('الإيميل ده مسجّل لعميل تاني')
+                            ->body('كل عميل لازم يبقى له إيميل لوحده، عشان محدش يشوف مشروع غيره.')->persistent()->send();
+                        $action->halt();
+                    }
                 }),
             self::move('hold', 'إيقاف مؤقت', ProjectStatus::OnHold, 'gray'),
             self::move('resume', 'رجوع للشغل', ProjectStatus::Active, 'primary'),
