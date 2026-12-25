@@ -546,6 +546,8 @@
     "portal.login.wrong": "That code is wrong or has expired. Ask for a new one, or contact us.",
     "portal.mail.body": "Here is your client portal code. It works once, for :minutes minutes.",
     "portal.mail.ignore": "Did not ask for it? Ignore this message and do not pass the code on. We will never ask you for it.",
+    "portal.mail.messageBody": "Your project manager has sent you a message about project :reference. Read it and reply in the client portal.",
+    "portal.mail.messageSubject": "New message from your project manager — :reference",
     "portal.mail.orderBody": "Your project manager has proposed extra work: :title. It will not be done without your approval. The details and the cost are in the client portal.",
     "portal.mail.orderButton": "Open the portal",
     "portal.mail.orderSubject": "Extra work needs your approval — :reference",

@@ -22,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $read_at
  * @property Carbon $created_at
  * @property User|null $user
+ * @property Project $project
  */
 class ProjectMessage extends Model
 {

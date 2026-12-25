@@ -9,6 +9,7 @@ use Finishing\Projects\Contracts\FieldProjects;
 use Finishing\Projects\Enums\SubmissionKind;
 use Finishing\Projects\Events\ChangeOrderAnswered;
 use Finishing\Projects\Events\ChangeOrderProposed;
+use Finishing\Projects\Events\MessagePosted;
 use Finishing\Projects\Events\ProjectChanged;
 use Finishing\Projects\Field\AssignedProjects;
 use Finishing\Projects\Field\FieldHandlers;
@@ -19,6 +20,7 @@ use Finishing\Projects\Field\Handlers\RecordPhoto;
 use Finishing\Projects\Field\Handlers\RecordReport;
 use Finishing\Projects\Listeners\MailChangeOrder;
 use Finishing\Projects\Listeners\MailChangeOrderAnswer;
+use Finishing\Projects\Listeners\MailProjectMessage;
 use Finishing\Projects\Listeners\OpenProjectForContract;
 use Finishing\Projects\Listeners\PushProjectUpdate;
 use Finishing\Projects\Livewire\PortalProject;
@@ -63,5 +65,6 @@ class ProjectsServiceProvider extends ServiceProvider
         Event::listen(ProjectChanged::class, PushProjectUpdate::class);
         Event::listen(ChangeOrderProposed::class, MailChangeOrder::class);
         Event::listen(ChangeOrderAnswered::class, MailChangeOrderAnswer::class);
+        Event::listen(MessagePosted::class, MailProjectMessage::class);
     }
 }

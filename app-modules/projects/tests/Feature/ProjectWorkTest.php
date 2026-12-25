@@ -136,8 +136,10 @@ it('carries messages between the customer and the manager only', function (): vo
         ->and(projectProblem(fn () => $post->handle($project, $project->customer, '  ')))->toBe(ProjectProblem::Empty)
         ->and(projectProblem(fn () => $post->handle($project, Support::planned()->customer, 'x')))->toBe(ProjectProblem::NotYours);
 
+    // The answer means the question was read.
+    expect($project->messages()->whereNull('read_at')->sole()->body)->toBe('رد');
     app(MarkMessagesRead::class)->handle($project, byCustomer: true);
-    expect($project->messages()->whereNull('read_at')->sole()->body)->toBe('سؤال');
+    expect($project->messages()->whereNull('read_at')->count())->toBe(0);
     expect(DB::table('activity_log')->where('event', 'message.added')->pluck('properties')->implode(''))->not->toContain('سؤال');
 });
 

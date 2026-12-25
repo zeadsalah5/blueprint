@@ -37,6 +37,8 @@
 - **Photos** are on the private disk in two WebP sizes and served by one route that asks who is looking. A manager can hide one.
 - **Change orders:** proposed, then approved or refused by the customer in the portal, then executed. Approval adds an addendum and a payment to the contract in the same transaction; what was signed does not change. The new payment is not dated.
 - **Switches:** /admin/panels. The portal refuses to open while no real mailer is set.
+- **A customer's email** is corrected on the project page, by an administrator. Waiting codes, "remember me" and sessions opened through the old address end with it. The signed contract keeps the address it was signed with.
+- **A new message** emails the other side once, until they have read it. The words stay behind the sign-in.
 
 **Checked** in a hidden browser at 390 px: photos sent from /field appeared in an open /portal within ten seconds with no reload; the server was cut after the report and before its three photos, the page closed and reopened, and all three arrived once.
 
@@ -46,8 +48,6 @@
 - A real sending mailbox, before the portal can open.
 - The owner's answer: are the nine phases right for every kind of unit?
 - Photos take host space for as long as the project exists. How many a day decides when outside storage is needed.
-- A customer whose email belongs to another customer has none on record, so no code can reach them. The project page says so; there is no screen to correct it yet.
-- A new message emails nobody; the manager sees a count in the project list.
 - Invoices join the documents in phase 11.
 
 ## When you finish
