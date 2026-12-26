@@ -204,6 +204,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-24 | `4852fd4` (phase 10, client portal and field app still off) | `~/site-backups/blueprint-before-phase-10-20261224/` |
 | 2026-12-26 | `3e47346` (customer email correction, new-message emails; field app open since 2026-12-24, portal still off) | `~/site-backups/blueprint-before-3e47346-20261226/` |
 | 2026-12-26 | `b1d1820` (phase 11, payments still closed to customers) | `~/site-backups/blueprint-before-phase-11-20261226/` |
+| 2026-12-26 | `6f29d9e` (phase 12, aftercare and review requests still off) | `~/site-backups/blueprint-before-phase-12-20261226/` |
 
 ## The app that was here before
 
