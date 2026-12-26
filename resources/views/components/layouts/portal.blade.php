@@ -13,7 +13,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="same-origin">
     <title>{{ $title }}</title>
-    @vite(['resources/css/app.css', 'resources/css/field.css', 'resources/js/live.js'])
+    @vite(['resources/css/app.css', 'resources/css/field.css', 'resources/js/portal.js'])
 </head>
 <body class="fa">
     <a class="skip" href="#main">{{ __('skip') }}</a>

@@ -40,7 +40,7 @@
                             <label class="btn btn-secondary fa-choose">
                                 <span x-show="! busy">{{ $picture ? __('portal.pay.pictureChosen') : __('portal.pay.choosePicture') }}</span>
                                 <span x-show="busy" x-cloak role="status">{{ __('portal.pay.uploading') }}</span>
-                                <input class="fa-file" type="file" accept="image/jpeg,image/png,image/webp" wire:model="picture">
+                                <input class="fa-file" type="file" accept="image/jpeg,image/png,image/webp" data-shrink x-on:shrinking="busy = true; failed = false" wire:model="picture">
                             </label>
                             <p class="emsg" role="alert" x-show="failed" x-cloak>{{ __('portal.pay.uploadFailed') }}</p>
                             @error('picture') <p class="emsg" role="alert">{{ $message }}</p> @enderror
