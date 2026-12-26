@@ -7,6 +7,7 @@ namespace Finishing\Crm\Actions;
 use finfo;
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Contracts\FileScanner;
+use Finishing\Core\Support\ImageMemory;
 use Finishing\Crm\Data\LeadFileDraft;
 use Finishing\Crm\Exceptions\RejectedUpload;
 use Finishing\Crm\Settings\QuoteFormSettings;
@@ -88,10 +89,7 @@ final class StoreDraftFile implements Action
             throw RejectedUpload::unreadable();
         }
 
-        // A tiny file can declare enormous dimensions, and decoding it would
-        // exhaust the server's memory. That is a fatal error, not an
-        // exception, so it has to be refused before GD is asked.
-        if ($this->memoryNeeded($dimensions[0], $dimensions[1]) > $this->memoryFree()) {
+        if (! ImageMemory::canHold($dimensions[0], $dimensions[1], self::MAX_EDGE)) {
             throw RejectedUpload::dimensions();
         }
 
@@ -105,19 +103,6 @@ final class StoreDraftFile implements Action
 
             throw RejectedUpload::unreadable();
         }
-    }
-
-    /** GD holds about five bytes a pixel, and rotating a photo holds it twice. */
-    private function memoryNeeded(int $width, int $height): int
-    {
-        return $width * $height * 5 * 2 + self::MAX_EDGE * self::MAX_EDGE * 5;
-    }
-
-    private function memoryFree(): int
-    {
-        $limit = ini_parse_quantity((string) ini_get('memory_limit'));
-
-        return ($limit <= 0 ? 512 * 1024 * 1024 : $limit) - memory_get_usage(true);
     }
 
     private function displayName(string $original, string $extension): string
