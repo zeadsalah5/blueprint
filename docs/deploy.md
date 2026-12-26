@@ -138,6 +138,10 @@ not serve, such as images.
 `X-Robots-Tag` line from `.htaccess`, then turn the switch on. Either one left
 closed keeps the site out of search.
 
+On this temporary domain Hostinger's CDN answers `/robots.txt` itself (`Disallow: /` for
+Googlebot), so the application's own file is not what visitors get. Check it again on the
+final domain.
+
 The same `.htaccess` rewrites everything into `public/`, so the application
 itself is not reachable, and forces HTTPS behind Hostinger's proxy.
 
@@ -214,6 +218,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-26 | `3e47346` (customer email correction, new-message emails; field app open since 2026-12-24, portal still off) | `~/site-backups/blueprint-before-3e47346-20261226/` |
 | 2026-12-26 | `b1d1820` (phase 11, payments still closed to customers) | `~/site-backups/blueprint-before-phase-11-20261226/` |
 | 2026-12-26 | `6f29d9e` (phase 12, aftercare and review requests still off) | `~/site-backups/blueprint-before-phase-12-20261226/` |
+| 2026-12-26 | `ebd6b69` (pre-launch fixes, indexing switch closed) | `~/site-backups/blueprint-before-prelaunch-20261226/` |
 
 ## The app that was here before
 
