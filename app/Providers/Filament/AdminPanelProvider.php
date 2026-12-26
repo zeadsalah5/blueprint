@@ -46,6 +46,9 @@ class AdminPanelProvider extends PanelProvider
             // Where a member of staff turns on two-step sign-in and keeps the
             // recovery codes.
             ->profile()
+            // New leads. It polls, like everything here (ADR 21).
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('30s')
             ->multiFactorAuthentication(
                 AppAuthentication::make()->recoverable()->brandName('منصة التشطيبات'),
                 isRequired: (bool) config('security.require_staff_2fa'),

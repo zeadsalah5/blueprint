@@ -23,7 +23,7 @@ it('runs each listener once', function (string $event, int $listeners): void {
     expect(Event::getRawListeners()[$event] ?? [])->toHaveCount($listeners);
 })->with([
     [ContentPublished::class, 2],
-    [LeadReceived::class, 1],
+    [LeadReceived::class, 2],
     [QuotationSent::class, 1],
     [QuotationAnswered::class, 1],
     [ContractSigned::class, 2],

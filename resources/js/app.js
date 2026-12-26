@@ -660,26 +660,33 @@ function initArticleToc() {
     }
 }
 
-/* ------------------------------------------------------------------ copyLink
- * "Copy link" on an article. The button says so itself for a moment; there is
+/* ---------------------------------------------------------------------- copy
+ * "Copy link" on an article, "Copy number" on the auditor. The button says so itself for a moment; there is
  * no toast, because one more floating box is one more thing to dismiss.
  */
-function initCopyLink() {
-    document.querySelectorAll('[data-copy-link]').forEach((button) => {
-        button.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(button.dataset.copyLink);
-            } catch {
-                return;
-            }
+function initCopy() {
+    // Delegated: the auditor's result is drawn after the page loads.
+    document.addEventListener('click', async (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
 
-            const original = button.innerHTML;
+        if (!button || button.dataset.copying) {
+            return;
+        }
 
-            button.textContent = button.dataset.copied || '';
-            window.setTimeout(() => {
-                button.innerHTML = original;
-            }, 1600);
-        });
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+        } catch {
+            return;
+        }
+
+        const original = button.innerHTML;
+
+        button.dataset.copying = '1';
+        button.textContent = button.dataset.copied || '';
+        window.setTimeout(() => {
+            button.innerHTML = original;
+            delete button.dataset.copying;
+        }, 1600);
     });
 }
 
@@ -802,5 +809,5 @@ initGalleryTabs();
 initBeforeAfter();
 initLightbox();
 initArticleToc();
-initCopyLink();
+initCopy();
 initMotion();

@@ -128,7 +128,10 @@
                 <figcaption class="t-h4">{{ __('auditor.chartT') }}</figcaption>
                 <div class="aud-row"><span>{{ __('auditor.advertised') }}</span><strong>{{ $egp($result->package) }}</strong></div>
                 <div class="aud-bar" aria-hidden="true"><i class="a"></i></div>
-                <div class="aud-row"><span>{{ __('auditor.real') }}</span><strong>{{ $egp($result->truePackage) }}</strong></div>
+                <div class="aud-row"><span>{{ __('auditor.real') }}</span><span class="row" style="gap: 10px">
+                    <strong>{{ $egp($result->truePackage) }}</strong>
+                    <button type="button" class="lnk" data-copy="{{ intdiv($result->truePackage, 100) }}" data-copied="{{ __('article.copied') }}">{{ __('auditor.copy') }}</button>
+                </span></div>
                 <div class="aud-bar" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
                 <p class="t-small t-muted aud-key" style="margin: 0"><span class="a">{{ __('auditor.keyBase') }}</span><span class="b">{{ __('auditor.keyHidden') }}</span></p>
                 <p class="t-small t-muted" style="margin: 0">{{ __('auditor.trueCostPlus', ['amount' => Money::fromPiasters($result->trueCostPlus)->format(withCurrency: false)]) }}</p>

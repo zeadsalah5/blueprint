@@ -30,10 +30,12 @@ use Finishing\Pricing\Support\AuditorRates;
 use Finishing\Pricing\Support\AuditorVisibility;
 use Finishing\Pricing\Support\AuditWhatsappLink;
 use Finishing\Pricing\Support\PriceBook;
+use Finishing\Seo\Actions\AllowIndexing;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role;
@@ -253,6 +255,7 @@ it('stays hidden until published, and cannot be published without WhatsApp', fun
 
     expect(get('/sitemap-pages.xml')->content())->not->toContain('/cost-auditor');
     publishAuditor();
+    app(AllowIndexing::class)->handle(true);
 
     $html = get('/cost-auditor')->assertOk()->assertDontSee('content="noindex', false)
         ->assertSee('"@type":"WebApplication"', false)->assertSee('"@type":"FAQPage"', false)
@@ -349,4 +352,16 @@ it('edits rates and publishes from the panel', function (): void {
 
     Livewire::test(AuditorRatesPage::class)->set('data.is_public', true)->call('save');
     expect(app(AuditorVisibility::class)->isPublic())->toBeFalse();
+});
+
+it('offers the short form to a visitor with no script, and copies the real total as one number', function (): void {
+    publishAuditor();
+
+    expect(get('/cost-auditor')->content())->toMatch('#<noscript>(?:(?!</noscript>).)*name="phone"#s');
+
+    $page = Livewire::test(CostAuditor::class)->call('calculate')->assertHasNoErrors();
+    $copied = Str::match('/data-copy="([^"]*)"/', $page->html());
+
+    expect($copied)->toMatch('/^\d+$/');
+    $page->assertSee(number_format((int) $copied));
 });
