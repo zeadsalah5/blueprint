@@ -37,6 +37,8 @@ final class SeoPageContext
         public readonly bool $indexable = true,
         /** The homepage carries the full Organization and WebSite graphs; inner pages do not repeat them. */
         public readonly bool $withBusiness = false,
+        /** @var list<string> the places the company works in, for the business graph */
+        public readonly array $areasServed = [],
     ) {}
 
     /**
@@ -69,6 +71,7 @@ final class SeoPageContext
      * @param  array<string, string>  $alternates
      * @param  list<array{name: string, url: string|null}>  $crumbs
      * @param  list<array<string, mixed>>  $graphs
+     * @param  list<string>  $areasServed
      */
     public static function forIndex(
         string $title,
@@ -79,6 +82,7 @@ final class SeoPageContext
         bool $withBusiness = false,
         bool $indexable = true,
         ?string $canonical = null,
+        array $areasServed = [],
     ): self {
         return new self(
             title: $title,
@@ -89,6 +93,7 @@ final class SeoPageContext
             canonical: $canonical,
             indexable: $indexable,
             withBusiness: $withBusiness,
+            areasServed: $areasServed,
         );
     }
 }

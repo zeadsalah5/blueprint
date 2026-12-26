@@ -50,7 +50,8 @@ final class BuildSeoData implements Action
         $canonical = $context->canonical ?? $meta->canonical ?? url()->current();
 
         $indexable = $context->indexable && ($record === null || $record->isSeoIndexable());
-        $robots = $meta->robots ?? Robots::for($indexable);
+        // A closed site wins over what an editor chose for one page.
+        $robots = Robots::allowsIndexing() ? ($meta->robots ?? Robots::for($indexable)) : Robots::BLOCKED;
 
         return new SeoData(
             title: $title,
@@ -154,7 +155,7 @@ final class BuildSeoData implements Action
 
         if ($context->withBusiness) {
             $home = lroute('home');
-            $graphs[] = $this->business->organization($locale, $home);
+            $graphs[] = $this->business->organization($locale, $home, $context->areasServed);
             $graphs[] = $this->business->website($locale, $home);
         }
 

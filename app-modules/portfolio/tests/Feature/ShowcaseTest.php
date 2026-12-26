@@ -12,6 +12,7 @@ use Finishing\Portfolio\Enums\ProjectStage;
 use Finishing\Portfolio\Models\ShowcaseImage;
 use Finishing\Portfolio\Models\ShowcaseProject;
 use Finishing\Portfolio\Models\Testimonial;
+use Finishing\Seo\Actions\AllowIndexing;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 
@@ -59,6 +60,7 @@ it('serves a published case study and 404s a draft one', function (): void {
 });
 
 it('filters the listing from the query string and marks a filtered page noindex', function (): void {
+    app(AllowIndexing::class)->handle(true);
     projectInMaadi(['slug' => 'an-apartment', 'property_type' => PropertyType::Apartment]);
     projectInMaadi(['slug' => 'a-villa', 'property_type' => PropertyType::Villa]);
 

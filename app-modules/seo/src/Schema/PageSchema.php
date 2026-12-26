@@ -6,6 +6,7 @@ namespace Finishing\Seo\Schema;
 
 use DateTimeInterface;
 use Finishing\Core\Data\FaqData;
+use Finishing\Core\ValueObjects\Money;
 use Spatie\SchemaOrg\Schema;
 
 /**
@@ -76,9 +77,9 @@ final class PageSchema
     /**
      * A service the company offers, optionally narrowed to one place.
      *
-     * No `offers` and no price: the company quotes after a site visit, and a
-     * price in structured data that the quote then contradicts is the kind of
-     * claim the brand rules forbid.
+     * An offer only when the company entered a starting price, and as a
+     * minimum per unit, which is what the page itself says. A fixed `price`
+     * would be a claim the quote then contradicts.
      *
      * @param  list<string>  $areaNames
      * @return array<string, mixed>
@@ -90,6 +91,8 @@ final class PageSchema
         ?string $providerName,
         array $areaNames = [],
         ?string $image = null,
+        ?Money $startingPrice = null,
+        ?string $priceUnit = null,
     ): array {
         $service = Schema::service()
             ->name($name)
@@ -101,7 +104,7 @@ final class PageSchema
         }
 
         if ($providerName !== null) {
-            $service->provider(Schema::homeAndConstructionBusiness()->name($providerName));
+            $service->provider(Schema::homeAndConstructionBusiness()->setProperty('@id', BusinessSchema::id())->name($providerName));
         }
 
         if ($image !== null) {
@@ -113,6 +116,18 @@ final class PageSchema
                 static fn (string $area) => Schema::place()->name($area),
                 $areaNames,
             ));
+        }
+
+        if ($startingPrice !== null && ! $startingPrice->isZero()) {
+            $price = Schema::unitPriceSpecification()->priceCurrency('EGP')
+                // The library types this one as a float, which money never is.
+                ->setProperty('minPrice', $startingPrice->toDecimalString());
+
+            if ($priceUnit !== null) {
+                $price->unitText($priceUnit);
+            }
+
+            $service->offers(Schema::offer()->url($url)->priceSpecification($price));
         }
 
         return $service->toArray();
@@ -356,7 +371,7 @@ final class PageSchema
             ->description($description)
             ->inLanguage($locale)
             ->isAccessibleForFree(true)
-            ->creator(Schema::organization()->setProperty('@id', lroute('home').'#organization'))
+            ->creator(Schema::organization()->setProperty('@id', BusinessSchema::id()))
             ->variableMeasured(array_map(
                 static fn (array $measure) => Schema::propertyValue()
                     ->name($measure['name'])
@@ -379,7 +394,7 @@ final class PageSchema
     public static function contactPage(string $name, string $url, string $description): array
     {
         return Schema::contactPage()->name($name)->url($url)->description($description)
-            ->about(Schema::organization()->setProperty('@id', lroute('home').'#organization'))
+            ->about(Schema::organization()->setProperty('@id', BusinessSchema::id()))
             ->toArray();
     }
 

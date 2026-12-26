@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Finishing\Seo\Support;
 
+use Finishing\Seo\Settings\SeoSettings;
+use Throwable;
+
 /**
  * The robots directive a page sends.
  *
@@ -28,7 +31,7 @@ final class Robots
 
     public static function for(bool $indexable): string
     {
-        if (self::environmentBlocksIndexing()) {
+        if (! self::allowsIndexing()) {
             return self::BLOCKED;
         }
 
@@ -36,11 +39,23 @@ final class Robots
     }
 
     /**
-     * Whether this deployment is one nothing should index at all - the
-     * preview site, a staging copy. See config/seo.php.
+     * The one switch, set from the panel (`AllowIndexing`). It holds only on
+     * the domain it was turned on for, and settings that cannot be read count
+     * as no: an error page must not turn into a second error.
      */
-    public static function environmentBlocksIndexing(): bool
+    public static function allowsIndexing(): bool
     {
-        return (bool) config('seo.block_indexing', false);
+        try {
+            $host = app(SeoSettings::class)->indexing_host;
+        } catch (Throwable) {
+            return false;
+        }
+
+        return $host !== null && $host === self::host();
+    }
+
+    public static function host(): string
+    {
+        return strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST));
     }
 }

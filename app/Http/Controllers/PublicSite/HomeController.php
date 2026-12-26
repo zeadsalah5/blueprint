@@ -45,6 +45,7 @@ class HomeController extends Controller
                 alternates: Alternates::forRoute('home'),
                 graphs: array_filter([PageSchema::faqPage($faqs)]),
                 withBusiness: true,
+                areasServed: $chrome->areaNames(),
             )),
             'catalog' => $catalog->handle($locale),
             'stats' => $stats,

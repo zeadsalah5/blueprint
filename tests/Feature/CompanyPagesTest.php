@@ -16,6 +16,7 @@ use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
+use Finishing\Seo\Actions\AllowIndexing;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
@@ -68,6 +69,7 @@ it('shows a published page, links to it and lists it in the sitemap', function (
     // In the footer, and beside the consent box.
     expect(substr_count(get('/contact')->content(), '/privacy"'))->toBe(2);
     expect(get('/sitemap-company.xml')->assertOk()->content())->toContain('/privacy');
+    expect(get('/sitemap.xml')->content())->toContain('sitemap-company.xml');
 });
 
 it('does not serve arabic text at the english address', function (): void {
@@ -149,6 +151,7 @@ it('has an arabic message for every rule the forms use', function (string $rule)
 ]);
 
 it('gives an author a page, indexed only once they have published', function (): void {
+    app(AllowIndexing::class)->handle(true);
     $author = Author::factory()->create(['slug' => 'eng-mona', 'is_active' => true]);
 
     get('/authors/eng-mona')->assertOk()->assertSee('noindex', false)->assertSee('"@type":"ProfilePage"', false);
@@ -187,3 +190,19 @@ it('leads every quote button somewhere that exists', function (string $path): vo
         expect([$path, $id, str_contains($html, 'id="'.$id.'"')])->toBe([$path, $id, true]);
     }
 })->with(['/', '/services', '/areas', '/projects', '/blog', '/quote', '/contact', '/search']);
+
+it('keeps the empty blog and projects out of the menu and the sitemap', function (): void {
+    $home = get('/')->assertOk()->content();
+    expect($home)->not->toContain('href="'.url('/blog').'"')->not->toContain('href="'.url('/projects').'"');
+
+    expect(get('/sitemap-pages.xml')->content())->not->toContain('/blog')->not->toContain('/projects');
+    expect(get('/sitemap.xml')->content())->not->toContain('posts')->not->toContain('projects');
+
+    Post::factory()->published()->create(['slug' => 'a-guide']);
+    Cache::flush();
+    // What a new request starts with.
+    app()->forgetScopedInstances();
+
+    expect(get('/sitemap-pages.xml')->content())->toContain('/blog')
+        ->and(get('/sitemap.xml')->content())->toContain('posts');
+});

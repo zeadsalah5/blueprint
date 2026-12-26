@@ -129,5 +129,6 @@ first.
 ## Production settings
 
 `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`,
-`HEALTH_CHECK_JOBS=true`, `SEO_BLOCK_INDEXING=false` (true on a preview), and
-values for `BACKUP_KEY`, `ALERT_EMAIL` and the mailer.
+`HEALTH_CHECK_JOBS=true`, and values for `BACKUP_KEY`, `ALERT_EMAIL` and the
+mailer. Search engines are let in from the panel, not from here: see "Keeping
+crawlers out" in `deploy.md`.

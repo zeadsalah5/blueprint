@@ -47,16 +47,18 @@ final class BuildRobotsTxt implements Action
 
     public function handle(): string
     {
-        // A preview or staging deployment is disallowed outright, and nothing
-        // else is emitted: no sitemap line, no per-crawler rules. Every page
-        // also sends noindex/nofollow from the same switch, so the file and
-        // the markup cannot drift apart.
-        if (Robots::environmentBlocksIndexing()) {
-            return implode("\n", [
-                '# This deployment is not for indexing (SEO_BLOCK_INDEXING).',
-                'User-agent: *',
-                'Disallow: /',
-            ])."\n";
+        // Closed: every response says noindex, and search engines are let in to
+        // read it. A page they may not fetch can still be listed from a link
+        // elsewhere. The AI crawlers are kept out, since noindex means nothing
+        // to most of them.
+        if (! Robots::allowsIndexing()) {
+            $lines = ['# Not for indexing: every page here says noindex.', 'User-agent: *', 'Disallow:', ''];
+
+            foreach (self::AI_CRAWLERS as $crawler) {
+                $lines[] = 'User-agent: '.$crawler;
+            }
+
+            return implode("\n", [...$lines, 'Disallow: /'])."\n";
         }
 
         $lines = [

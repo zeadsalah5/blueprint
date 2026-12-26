@@ -14,6 +14,7 @@ use Finishing\Core\Contracts\LocalProjectCount;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Support\NoLocalProjects;
 use Finishing\Portfolio\Models\ShowcaseProject;
+use Finishing\Seo\Actions\AllowIndexing;
 use Finishing\Seo\Actions\RebuildInternalLinks;
 use Finishing\Seo\Models\InternalLink;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -275,6 +276,7 @@ it('replaces generated links but keeps a hand-written one', function (): void {
 });
 
 it('does not let a locale with no intro of its own say index', function (): void {
+    app(AllowIndexing::class)->handle(true);
     projectsAvailable(1);
 
     $page = landing(localProse('كلمة'));
@@ -299,6 +301,7 @@ it('does not let a locale with no intro of its own say index', function (): void
 });
 
 it('indexes both locales when the editor wrote both intros', function (): void {
+    app(AllowIndexing::class)->handle(true);
     projectsAvailable(1);
 
     $page = landing(localProse('كلمة'));

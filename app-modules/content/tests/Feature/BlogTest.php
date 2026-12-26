@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Finishing\Content\Models\Post;
 use Finishing\Content\Models\PostCategory;
+use Finishing\Seo\Actions\AllowIndexing;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 
@@ -31,6 +32,7 @@ it('serves the blog home in both locales', function (): void {
 });
 
 it('marks a searched blog listing noindex and keeps its canonical clean', function (): void {
+    app(AllowIndexing::class)->handle(true);
     $category = PostCategory::factory()->create(['slug' => 'searched']);
 
     Post::factory()->published()->create([

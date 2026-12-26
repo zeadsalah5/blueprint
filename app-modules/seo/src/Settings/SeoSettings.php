@@ -18,6 +18,9 @@ use Spatie\LaravelSettings\Settings;
  */
 class SeoSettings extends Settings
 {
+    /** The domain search engines may index, or null for none. Change it through `AllowIndexing`. */
+    public ?string $indexing_host;
+
     /** Extra lines appended to the generated robots.txt verbatim. */
     public ?string $robots_extra;
 

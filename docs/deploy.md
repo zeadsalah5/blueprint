@@ -129,6 +129,15 @@ disallowed URL is never fetched, so the crawler never reads the `noindex` and
 can still list the URL from a link elsewhere. Letting it fetch and read
 `noindex` is what actually keeps the page out of the index.
 
+The application says the same by itself (ADR 147): until «السماح بالفهرسة» is
+turned on in the panel's crawler settings, it sends `X-Robots-Tag` and a noindex
+meta tag on everything it serves. The `.htaccess` line also covers files it does
+not serve, such as images.
+
+**At launch**, on the final domain and with `APP_URL` set to it: remove the
+`X-Robots-Tag` line from `.htaccess`, then turn the switch on. Either one left
+closed keeps the site out of search.
+
 The same `.htaccess` rewrites everything into `public/`, so the application
 itself is not reachable, and forces HTTPS behind Hostinger's proxy.
 
