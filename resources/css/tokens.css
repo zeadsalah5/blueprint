@@ -58,6 +58,7 @@
   --size-header-compact: 68px;
   --size-control: 52px;         /* button / input height */
   --size-control-sm: 42px;
+  --size-contact-bar: 71px;     /* the sticky Call / WhatsApp / Quote bar on a phone */
   --size-touch: 44px;           /* smallest tap target */
   --width-mega: 680px;
   --width-area-menu: 560px;

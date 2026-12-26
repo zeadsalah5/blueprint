@@ -43,6 +43,9 @@ class CreateArea extends CreateRecord
         /** @var array<string, string>|null $intro */
         $intro = is_array($data['intro'] ?? null) ? $data['intro'] : null;
 
+        /** @var array<string, string|null>|null $introHeading */
+        $introHeading = is_array($data['intro_heading'] ?? null) ? $data['intro_heading'] : null;
+
         $parentId = $data['parent_id'] ?? null;
         $latitude = $data['latitude'] ?? null;
         $longitude = $data['longitude'] ?? null;
@@ -56,6 +59,7 @@ class CreateArea extends CreateRecord
             latitude: ($latitude === null || $latitude === '') ? null : (string) $latitude,
             longitude: ($longitude === null || $longitude === '') ? null : (string) $longitude,
             sort: (int) ($data['sort'] ?? 0),
+            introHeading: $introHeading,
         );
     }
 }

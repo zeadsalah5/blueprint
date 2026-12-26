@@ -254,7 +254,6 @@
                                 class="ph-flat"
                                 :variant="'v'.(crc32($neighbour['slug']) % 9 + 1)"
                                 :ratio="2.2"
-                                :label="false"
                             />
                             <div class="lb">
                                 <div>

@@ -31,6 +31,7 @@ use Finishing\Catalog\Filament\Support\CatalogOptions;
 use Finishing\Catalog\Models\Area;
 use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
 use Finishing\Core\Filament\Support\LocaleTabs;
+use Finishing\Core\Filament\Support\PhotoColumn;
 use Finishing\Core\Support\Icons;
 use Finishing\Seo\Filament\Support\SeoFields;
 use Illuminate\Database\Eloquent\Builder;
@@ -117,6 +118,10 @@ class AreaResource extends Resource
                             Textarea::make("intro.{$locale}")
                                 ->label('مقدمة الصفحة')
                                 ->rows(3),
+                            TextInput::make("intro_heading.{$locale}")
+                                ->label('عنوان قسم المقدمة')
+                                ->maxLength(160)
+                                ->helperText('يظهر فوق باقي المقدمة، من الفقرة الثانية. لو فاضي، القسم يظهر من غير عنوان.'),
                         ]),
                     ]),
 
@@ -181,6 +186,7 @@ class AreaResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(static fn (Builder $query): Builder => $query->with('media'))
             ->columns([
                 TextColumn::make('name')
                     ->label('المنطقة')
@@ -199,6 +205,8 @@ class AreaResource extends Resource
                     ->label('مُفعَّلة')
                     ->boolean()
                     ->sortable(),
+
+                PhotoColumn::make(Area::MEDIA_COVER),
 
                 TextColumn::make('children_count')
                     ->label('عدد التابع')

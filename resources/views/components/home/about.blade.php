@@ -17,7 +17,7 @@
         <div class="wrap g g12 t-stack" style="gap: 56px; align-items: center">
             <div class="about-m" style="grid-column: span 6">
                 <x-ui.figure class="zoom" variant="v6" :ratio="0.78" style="height: 640px; border-radius: var(--radius-2xl)" />
-                <x-ui.figure class="about-s" variant="v9" :ratio="1.6" :label="false" />
+                <x-ui.figure class="about-s" variant="v9" :ratio="1.6" />
                 <div class="about-f hide-m" aria-hidden="true"></div>
             </div>
 

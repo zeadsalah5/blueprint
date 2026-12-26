@@ -34,7 +34,9 @@ use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
 use Finishing\Core\Filament\Support\LocaleTabs;
+use Finishing\Core\Filament\Support\PhotoColumn;
 use Finishing\Seo\Filament\Support\SeoFields;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use UnitEnum;
 
@@ -190,6 +192,7 @@ class ServiceResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(static fn (Builder $query): Builder => $query->with('media'))
             ->columns([
                 TextColumn::make('slug')
                     ->label('الخدمة')
@@ -197,6 +200,8 @@ class ServiceResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->copyable(),
+
+                PhotoColumn::make(Service::MEDIA_CARD),
 
                 TextColumn::make('category.slug')
                     ->label('القسم')

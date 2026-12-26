@@ -22,7 +22,7 @@ class AreaPageData extends Data
      * @param  list<string>  $introParagraphs
      * @param  list<IconItemData>  $notes
      * @param  list<ServiceCardData>  $services
-     * @param  list<FaqData>  $faqs
+     * @param  list<FaqData>  $faqs  only those linked to this area, and that is intended: no shared set fills in for them
      * @param  list<AreaCardData>  $nearby
      * @param  list<FactData>  $glance
      * @param  list<array{slug: string, name: string}>  $ancestors  nearest last, for the breadcrumb
@@ -31,6 +31,7 @@ class AreaPageData extends Data
         public AreaCardData $area,
         public ?string $regionName,
         public array $introParagraphs,
+        public ?string $introHeading,
         public array $notes,
         public array $services,
         public array $faqs,

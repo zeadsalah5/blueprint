@@ -18,6 +18,7 @@ final class AreaData extends Data
     /**
      * @param  array<string, string>  $name  keyed by locale: ar, en
      * @param  array<string, string>|null  $intro
+     * @param  array<string, string|null>|null  $introHeading
      */
     public function __construct(
         public readonly array $name,
@@ -28,6 +29,7 @@ final class AreaData extends Data
         public readonly ?string $latitude = null,
         public readonly ?string $longitude = null,
         public readonly int $sort = 0,
+        public readonly ?array $introHeading = null,
     ) {}
 
     /**
@@ -39,6 +41,7 @@ final class AreaData extends Data
             'parent_id' => $this->parentId,
             'name' => $this->name,
             'intro' => $this->intro,
+            'intro_heading' => $this->introHeading,
             'slug' => $this->slug,
             'level' => $this->level,
             'latitude' => $this->latitude,

@@ -29,7 +29,7 @@
         data-level-name="{{ $level->name }}"
     @endif
 >
-    <x-ui.figure class="ph-flat" variant="{{ 'v'.min(9, $level->rank * 2) }}" :ratio="3" :label="false" style="height: 160px; width: 100%" />
+    <x-ui.figure class="ph-flat" variant="{{ 'v'.min(9, $level->rank * 2) }}" :ratio="3" style="height: 160px; width: 100%" />
 
     <div class="lv-b">
         <div class="row" style="justify-content: space-between">

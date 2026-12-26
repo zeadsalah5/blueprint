@@ -2,10 +2,19 @@
 
 declare(strict_types=1);
 
+use Finishing\Catalog\Filament\Resources\Pages\ListAreas;
+use Finishing\Catalog\Filament\Resources\Pages\ListServices;
+use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Catalog\Models\ServiceFeature;
+use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
@@ -111,4 +120,49 @@ it('strips editor markup out of the overview rather than echoing it', function (
     $this->get("/services/{$service->slug}")
         ->assertOk()
         ->assertDontSee('<script>alert(1)</script>', false);
+});
+
+it('shows the summary alone, and no list of other services, until the page has content', function (): void {
+    $service = publishedService();
+    Service::factory()->published()->create([
+        'service_category_id' => $service->service_category_id,
+        'name' => ['ar' => 'خدمة مجاورة', 'en' => 'Sibling'],
+    ]);
+
+    $this->get('/services/apartment-finishing')->assertOk()
+        ->assertSee('ملخص الخدمة')
+        ->assertDontSee('id="overview"', false)
+        ->assertDontSee('id="related"', false);
+
+    $service->update(['body' => [['type' => 'checklist', 'data' => ['items' => [
+        ['text' => ['ar' => 'ملف تسليم', 'en' => 'A handover file']],
+    ]]]]]);
+
+    // A checklist with no overview text still has its section.
+    $this->get('/services/apartment-finishing')->assertOk()
+        ->assertSee('id="overview"', false)->assertSee('ملف تسليم')
+        ->assertSee('id="related"', false);
+});
+
+it('draws the brand frame where a photo is missing and never says so to a visitor', function (string $path): void {
+    publishedService();
+    Area::factory()->active()->create(['slug' => 'cairo']);
+
+    $this->get($path)->assertOk()
+        ->assertSee('ph-brand is-forest', false)
+        ->assertDontSee('صورة مؤقتة')->assertDontSee('Placeholder image');
+})->with(['/', '/en', '/services', '/services/apartment-finishing', '/areas/cairo', '/en/areas/cairo']);
+
+it('marks a missing photo in the admin tables', function (): void {
+    Role::findOrCreate(StaffRole::Admin->value, 'web');
+    $this->actingAs(User::factory()->role(StaffRole::Admin)->create());
+    $service = publishedService();
+    $area = Area::factory()->active()->create();
+
+    Livewire::test(ListServices::class)->assertTableColumnStateSet('photo', 'صورة مؤقتة', $service);
+    Livewire::test(ListAreas::class)->assertTableColumnStateSet('photo', 'صورة مؤقتة', $area);
+
+    Storage::fake('public');
+    $service->addMedia(UploadedFile::fake()->image('a.jpg'))->toMediaCollection(Service::MEDIA_CARD);
+    Livewire::test(ListServices::class)->assertTableColumnStateSet('photo', null, $service);
 });

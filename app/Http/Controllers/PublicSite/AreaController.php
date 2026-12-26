@@ -107,7 +107,7 @@ class AreaController extends Controller
                         latitude: $area->latitude,
                         longitude: $area->longitude,
                     ),
-                    PageSchema::faqPage($page->faqs !== [] ? $page->faqs : $chrome->homepage()->faqs($locale)),
+                    PageSchema::faqPage($page->faqs),
                 ])),
             )),
             'crumbs' => $crumbs,
@@ -117,7 +117,6 @@ class AreaController extends Controller
             // Work documented in this area, including its districts: a
             // city page is not empty because the job was filed one level down.
             'projects' => $work->inArea($area->id, $locale),
-            'faqs' => $page->faqs !== [] ? $page->faqs : $homepage->faqs($locale),
         ]);
     }
 }

@@ -33,7 +33,7 @@
 
 @elseif ($shape === 'dark')
     <a href="{{ $href }}" {{ $attributes->class('svc-dark zoom') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1" :label="false" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1" />
         <div class="svc-b" style="padding: 32px; justify-content: flex-end">
             <span class="chipi chipi-dark"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
             <h3 class="t-h3">{{ $service->name }}</h3>
@@ -44,7 +44,7 @@
 
 @elseif ($shape === 'wide')
     <a href="{{ $href }}" {{ $attributes->class('card zoom svc-wide') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="2.2" :label="false" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="2.2" />
         <div class="svc-b" style="padding: 32px; flex-direction: row; align-items: center; gap: 32px; flex-wrap: wrap">
             <span class="chipi"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
             <div style="flex: 1; min-width: 240px">
@@ -89,7 +89,7 @@
 
 @else
     <a href="{{ $href }}" {{ $attributes->class('card zoom svc-compact') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1.9" :label="false" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1.9" />
         <div class="svc-b">
             @if ($index)<span class="t-caption t-bold t-muted">{{ $index }}</span>@endif
             <h3 class="t-h4">{{ $service->name }}</h3>

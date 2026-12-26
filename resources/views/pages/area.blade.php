@@ -42,7 +42,7 @@
 
                 <div class="hide-m" style="grid-column: 8 / span 5; position: relative; align-self: stretch; min-height: 460px">
                     <x-ui.figure
-                        :variant="$area->placeholder"
+                        brand="forest"
                         :image="$area->image"
                         :ratio="1.1"
                         :eager="true"
@@ -71,10 +71,9 @@
             <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
                 @if (count($page->introParagraphs) > 1)
                     <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 20px">
-                        <x-ui.section-heading
-                            :eyebrow="__('areaDetail.inE')"
-                            :title="__('areaDetail.inT', ['area' => $area->name])"
-                        />
+                        @if ($page->introHeading)
+                            <x-ui.section-heading :eyebrow="__('areaDetail.inE')" :title="$page->introHeading" />
+                        @endif
 
                         @foreach (array_slice($page->introParagraphs, 1) as $paragraph)
                             <p class="t-body" style="font-size: 17px; color: var(--color-stone-800)">{{ $paragraph }}</p>
@@ -161,14 +160,15 @@
         </section>
     @endif
 
-    @if ($faqs !== [])
+    {{-- Only the questions linked to this area. A shared set printed on every area is duplicate text. --}}
+    @if ($page->faqs !== [])
         <section class="sec-m">
             <div class="wrap g g12 t-stack" style="gap: 48px">
                 <div style="grid-column: span 4">
                     <span class="eyebrow">{{ __('home.faqEyebrow') }}</span>
                     <h2 class="t-h2" style="margin-top: 16px">{{ __('faqTitleS') }}</h2>
                 </div>
-                <x-ui.faq :items="$faqs" style="grid-column: 6 / span 7" />
+                <x-ui.faq :items="$page->faqs" style="grid-column: 6 / span 7" />
             </div>
         </section>
     @endif

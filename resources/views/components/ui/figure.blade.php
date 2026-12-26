@@ -1,5 +1,8 @@
 {{--
-    A public image, or the design's placeholder frame when there is none.
+    A public image, or a drawn frame when there is none: the brand mark on a
+    flat brand colour where the page passes `brand` (forest, sand or clay), the
+    design's placeholder everywhere else. The page never says which it is; the
+    admin tables do.
 
     Real images carry both srcsets from `HasImageConversions`, so a phone
     downloads the 400px AVIF and a desktop the 1600px one. `width` and `height`
@@ -15,7 +18,7 @@
     'variant' => 'v1',
     'ratio' => 1.5,
     'eager' => false,
-    'label' => null,
+    'brand' => null,
     'badge' => null,
 ])
 
@@ -31,7 +34,7 @@
     $style = trim(rtrim(trim((string) $attributes->get('style')), ';').'; --ph-ratio: '.$ratio.';', '; ');
 @endphp
 
-<div {{ $attributes->except('style')->class(['ph', $variant => ! $hasImage]) }} style="{{ $style }}">
+<div {{ $attributes->except('style')->class(['ph', $variant => ! $hasImage && ! $brand, 'ph-brand is-'.$brand => ! $hasImage && $brand]) }} style="{{ $style }}">
     @if ($hasImage)
         <picture>
             @if ($image->avif)
@@ -54,13 +57,7 @@
             >
         </picture>
     @else
-        <div class="ph-in"></div>
-        @if ($label !== false)
-            <span class="ph-tag">
-                <x-ui.icon name="image" size="sm" />
-                {{ $label ?? __('phLabel') }}
-            </span>
-        @endif
+        <div class="ph-in">@if ($brand)<x-site.monogram color="currentColor" stroke="1.6" />@endif</div>
     @endif
 
     @if ($badge)

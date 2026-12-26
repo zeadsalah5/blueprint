@@ -36,4 +36,13 @@
   .v9 .ph-in { background:
     repeating-linear-gradient(135deg, var(--color-ph-hatch) 0 2px, transparent 2px 22px),
     var(--color-ph-hatch-bg); }
+
+  /* The heroes: the brand's own mark on a flat brand colour. */
+  .ph-brand .ph-in {
+    display: grid; place-items: center;
+    background: var(--color-forest-600); color: var(--color-forest-400);
+  }
+  .ph-brand.is-sand .ph-in { background: var(--color-sand); color: var(--color-stone-400); }
+  .ph-brand.is-clay .ph-in { background: var(--color-clay-soft); color: var(--color-ph-clay-dark); }
+  .ph-brand svg { width: 38%; height: auto; }
 }

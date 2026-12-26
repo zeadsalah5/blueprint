@@ -55,7 +55,7 @@ final class GetServicePage implements Action
             ? LocalisedList::translated($overview['heading'], $locale)
             : null;
 
-        return new ServicePageData(
+        $page = new ServicePageData(
             service: ServiceCardData::forService($service, $locale),
             overviewHeading: $heading,
             overviewParagraphs: $this->paragraphs($overview, $locale),
@@ -67,9 +67,16 @@ final class GetServicePage implements Action
             levels: $levels,
             faqs: $service->faqList($locale),
             regions: $this->serviceRegions($service, $locale),
-            related: $this->related($service, $locale),
+            related: [],
             facts: $this->facts($service, $stages, $levels, $locale),
         );
+
+        // A page with nothing of its own should not be a list of other pages.
+        if ($page->hasContent()) {
+            $page->related = $this->related($service, $locale);
+        }
+
+        return $page;
     }
 
     /**

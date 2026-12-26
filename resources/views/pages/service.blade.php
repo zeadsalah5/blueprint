@@ -47,7 +47,7 @@
 
             <div style="grid-column: 7 / span 6; position: relative">
                 <x-ui.figure
-                    :variant="$service->placeholder"
+                    brand="forest"
                     :image="$service->image"
                     :ratio="1.05"
                     :eager="true"
@@ -55,9 +55,8 @@
                 />
                 <x-ui.figure
                     class="hide-m"
-                    variant="v9"
+                    brand="sand"
                     :ratio="1.6"
-                    :label="false"
                     style="position: absolute; width: 38%; height: 220px; bottom: -32px; inset-inline-start: -32px; border: 8px solid var(--color-canvas); border-radius: var(--radius-2xl)"
                 />
             </div>
@@ -77,7 +76,7 @@
         </x-slot:trailing>
     </x-ui.sub-nav>
 
-    @if ($page->overviewParagraphs !== [])
+    @if ($page->overviewParagraphs !== [] || $page->checklist !== [])
         <section class="sec-m anchor" id="overview">
             <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
                 <div class="stick-col" style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
@@ -93,11 +92,13 @@
                 </div>
 
                 <div style="grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 32px">
-                    <div class="col" style="gap: 18px">
-                        @foreach ($page->overviewParagraphs as $paragraph)
-                            <p class="t-body" style="font-size: 17px; color: var(--color-stone-800)">{{ $paragraph }}</p>
-                        @endforeach
-                    </div>
+                    @if ($page->overviewParagraphs !== [])
+                        <div class="col" style="gap: 18px">
+                            @foreach ($page->overviewParagraphs as $paragraph)
+                                <p class="t-body" style="font-size: 17px; color: var(--color-stone-800)">{{ $paragraph }}</p>
+                            @endforeach
+                        </div>
+                    @endif
 
                     @if ($page->checklist !== [])
                         <div class="card" style="padding: 32px">
