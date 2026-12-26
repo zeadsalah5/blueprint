@@ -8,7 +8,8 @@ namespace Finishing\Sales\Data;
 final readonly class SignedContractData
 {
     /**
-     * @param  list<array{name: string, amount: int, extra: bool}>  $payments
+     * @param  list<array{ulid: string, name: string, amount: int, extra: bool, tax_rate: int|null}>  $payments  The tax
+     *                                                                                                           rate inside the amount, in basis points. Null for extra work, whose approval does not state one.
      */
     public function __construct(
         public string $reference,
