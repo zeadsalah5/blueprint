@@ -164,6 +164,10 @@ $P artisan migrate --force
 $P artisan config:cache && $P artisan route:cache && $P artisan view:cache
 ```
 
+Run it detached (`setsid nohup ... &`) and read its log in separate, short commands. The
+remote shell stops a command after about 20 seconds and everything it started: on 2026-12-26
+that cut a migration in half, and MySQL does not roll back created tables.
+
 Rebuild and re-upload `public/build` whenever CSS or JS changed. `git pull`
 leaves `.env` and `public/build` alone — both are ignored by the repository.
 
@@ -199,6 +203,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-24 | `3a152b7` (phase 09, quotations still off) | `~/site-backups/blueprint-before-phase-09-20261224/` |
 | 2026-12-24 | `4852fd4` (phase 10, client portal and field app still off) | `~/site-backups/blueprint-before-phase-10-20261224/` |
 | 2026-12-26 | `3e47346` (customer email correction, new-message emails; field app open since 2026-12-24, portal still off) | `~/site-backups/blueprint-before-3e47346-20261226/` |
+| 2026-12-26 | `b1d1820` (phase 11, payments still closed to customers) | `~/site-backups/blueprint-before-phase-11-20261226/` |
 
 ## The app that was here before
 
