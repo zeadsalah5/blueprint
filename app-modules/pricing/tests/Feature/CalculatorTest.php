@@ -113,6 +113,12 @@ function unlocked(string $email = ''): Estimate
     return Estimate::query()->sole();
 }
 
+it('asks again for an email that is missing its ending', function (): void {
+    app(PublishPricing::class)->handle(true);
+    answered()->set('name', 'منى أحمد')->set('phone', '01012345678')->set('email', 'mona@gmail')->set('consent', true)
+        ->call('unlock')->assertHasErrors(['email' => 'email']);
+});
+
 it('adds the lines up into a range', function (): void {
     $result = app(CalculateEstimate::class)->handle(estimateInput());
 

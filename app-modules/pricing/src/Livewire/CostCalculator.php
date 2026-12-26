@@ -305,7 +305,7 @@ class CostCalculator extends Component
             default => [
                 'name' => ['required', 'string', 'min:2', 'max:120'],
                 'phone' => ['required', 'string', new EgyptianMobile],
-                'email' => ['nullable', 'email:rfc', 'max:190'],
+                'email' => ['nullable', 'email:rfc,filter', 'max:190'],
                 'areaSlug' => ['nullable', Rule::in(array_keys(app(SiteChrome::class)->areaOptions()))],
                 'consent' => ['accepted'],
             ],

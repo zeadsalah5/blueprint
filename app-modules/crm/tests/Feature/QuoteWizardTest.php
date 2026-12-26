@@ -296,6 +296,14 @@ it('keeps every service chosen, in the order it was chosen, and shows them all t
         ->filterTable('services', seededService()->id)->assertCanSeeTableRecords([$lead]);
 });
 
+it('asks again for an email that is missing its ending', function (): void {
+    // It is the only way anything reaches the customer.
+    answeredWizard()->set('email', 'mona@gmail')->call('submit')->assertHasErrors(['email' => 'email'])
+        ->set('email', 'mona@gmail.com')->call('submit')->assertHasNoErrors();
+
+    expect(Lead::query()->sole()->email)->toBe('mona@gmail.com');
+});
+
 it('stops a flood of requests from one address', function (): void {
     foreach (range(1, 6) as $ignored) {
         answeredWizard()->call('submit')->assertHasNoErrors();

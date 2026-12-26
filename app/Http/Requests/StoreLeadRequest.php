@@ -72,7 +72,7 @@ class StoreLeadRequest extends FormRequest
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'phone' => ['required', 'string', new EgyptianMobile],
             'whatsapp' => ['nullable', 'string', new EgyptianMobile],
-            'email' => ['nullable', 'email:rfc', 'max:190'],
+            'email' => ['nullable', 'email:rfc,filter', 'max:190'],
 
             'service' => ['nullable', 'string', Rule::in(array_keys($chrome->serviceOptions()))],
             'area' => ['nullable', 'string', Rule::in(array_keys($chrome->areaOptions()))],

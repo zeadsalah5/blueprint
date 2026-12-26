@@ -101,6 +101,11 @@ it('refuses a bad phone and keeps what was typed', function (): void {
     expect(Lead::query()->count())->toBe(0);
 });
 
+it('refuses an email that is missing its ending', function (): void {
+    post('/leads', validPost(['email' => 'mona@gmail']))->assertSessionHasErrors('email');
+    post('/leads', validPost(['email' => 'mona@gmail.com']))->assertSessionHasNoErrors();
+});
+
 it('refuses a service or area it does not offer', function (): void {
     post('/leads', validPost(['service' => 'nonexistent-service']))->assertSessionHasErrors('service');
     post('/leads', validPost(['area' => 'atlantis']))->assertSessionHasErrors('area');

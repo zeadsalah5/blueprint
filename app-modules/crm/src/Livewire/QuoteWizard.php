@@ -694,7 +694,7 @@ class QuoteWizard extends Component
                 ],
                 'email' => [
                     Rule::requiredIf($this->settings()->require_email),
-                    'nullable', 'email:rfc', 'max:190',
+                    'nullable', 'email:rfc,filter', 'max:190',
                 ],
                 'preferredContact' => ['nullable', Rule::in(['call', 'whatsapp'])],
             ],
