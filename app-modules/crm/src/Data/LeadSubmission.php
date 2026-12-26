@@ -48,7 +48,15 @@ class LeadSubmission extends Data
         public bool $consented = false,
         /** @var array<int, LeadFileDraft> */
         public array $files = [],
+        /** @var array<int, int> Every service asked for. `serviceId` is the first. */
+        public array $serviceIds = [],
     ) {}
+
+    /** @return list<int> */
+    public function allServiceIds(): array
+    {
+        return array_values(array_unique(array_filter([$this->serviceId, ...$this->serviceIds])));
+    }
 
     /**
      * The canonical phone, which is what gets stored and what a duplicate is

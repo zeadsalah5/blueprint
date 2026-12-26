@@ -116,7 +116,9 @@ class LeadBreakdownWidget extends TableWidget
             ->groupBy('source');
 
         $byService = LeadResource::getEloquentQuery()
-            ->join('services', 'services.id', '=', 'leads.service_id')
+            // A lead counts once under each service it asked for.
+            ->join('lead_service', 'lead_service.lead_id', '=', 'leads.id')
+            ->join('services', 'services.id', '=', 'lead_service.service_id')
             ->selectRaw("min(leads.id) as id, 'الخدمة' as dimension, services.slug as label, count(*) as total")
             ->groupBy('services.slug');
 

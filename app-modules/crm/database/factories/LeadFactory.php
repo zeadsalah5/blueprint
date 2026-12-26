@@ -41,6 +41,16 @@ class LeadFactory extends Factory
         ];
     }
 
+    /** As SubmitLead does: the first service is one of the services. */
+    public function configure(): self
+    {
+        return $this->afterCreating(static function (Lead $lead): void {
+            if ($lead->service_id !== null) {
+                $lead->services()->syncWithoutDetaching([$lead->service_id]);
+            }
+        });
+    }
+
     public function status(LeadStatus $status): self
     {
         return $this->state(fn (): array => ['status' => $status]);

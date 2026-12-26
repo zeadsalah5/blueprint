@@ -120,14 +120,19 @@ class LeadResource extends Resource
                     TextInput::make('phone')->label('رقم الهاتف')->disabled()->extraInputAttributes(['dir' => 'ltr']),
                     TextInput::make('whatsapp')->label('واتساب')->disabled()->extraInputAttributes(['dir' => 'ltr']),
                     TextInput::make('email')->label('البريد')->disabled(),
-                    TextInput::make('preferred_contact')->label('طريقة التواصل المفضّلة')->disabled(),
+                    TextInput::make('preferred_contact')->label('طريقة التواصل المفضّلة')->disabled()
+                        ->formatStateUsing(static fn (?string $state): ?string => match ($state) {
+                            'call' => (string) __('quote.methodCall'),
+                            'whatsapp' => (string) __('quote.methodWhats'),
+                            default => $state,
+                        }),
                     Textarea::make('details')->label('التفاصيل')->disabled()->rows(4)->columnSpanFull(),
                 ]),
 
             Section::make('المشروع')
                 ->columns(3)
                 ->schema([
-                    TextEntry::make('service.name')->label('الخدمة')->placeholder('—'),
+                    TextEntry::make('services.name')->label('الخدمات المطلوبة')->badge()->placeholder('—')->columnSpanFull(),
                     TextEntry::make('area_label')->label('المنطقة')->placeholder('—')
                         ->state(static fn (?Lead $record): ?string => $record?->area->name ?? $record?->area_note),
                     TextEntry::make('property_label')->label('نوع الوحدة')->placeholder('—')
@@ -227,7 +232,7 @@ class LeadResource extends Resource
                     ->label('الحالة')->badge()
                     ->formatStateUsing(static fn (LeadStatus $state): string => $state->label())
                     ->color(static fn (LeadStatus $state): string => $state->color()),
-                TextColumn::make('service.name')->label('الخدمة')->toggleable(),
+                TextColumn::make('services.name')->label('الخدمات')->badge()->limitList(2)->expandableLimitedList()->toggleable(),
                 TextColumn::make('area.name')->label('المنطقة')->badge()->toggleable(),
                 TextColumn::make('source')
                     ->label('المصدر')->toggleable()
@@ -241,7 +246,7 @@ class LeadResource extends Resource
             ->filters([
                 SelectFilter::make('status')->label('الحالة')->options(LeadStatus::options())->multiple(),
                 SelectFilter::make('source')->label('المصدر')->options(LeadSource::options())->multiple(),
-                SelectFilter::make('service_id')->label('الخدمة')->relationship('service', 'slug'),
+                SelectFilter::make('services')->label('الخدمة')->relationship('services', 'slug'),
                 SelectFilter::make('area_id')->label('المنطقة')->relationship('area', 'slug'),
                 SelectFilter::make('assigned_to')
                     ->label('المسؤول')

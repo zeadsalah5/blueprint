@@ -729,9 +729,9 @@ class QuoteWizard extends Component
         $bounds = $this->settings()->budget_bands;
         $bandIndex = $this->budgetBand === '' ? null : (int) substr($this->budgetBand, 1);
 
-        // The headline service is the first the visitor chose; the rest go in
-        // the notes until phase 09 gives a lead its own service list.
-        $headline = $this->serviceSlugs[0] ?? null;
+        // In the order they were chosen: the first is the headline service.
+        $ids = Service::query()->whereIn('slug', $this->serviceSlugs)->pluck('id', 'slug');
+        $serviceIds = array_values(array_filter(array_map(static fn (string $slug): ?int => $ids[$slug] ?? null, $this->serviceSlugs)));
 
         return new LeadSubmission(
             name: $this->name,
@@ -739,7 +739,7 @@ class QuoteWizard extends Component
             source: LeadSource::Quote,
             whatsapp: $this->whatsappSame ? null : $this->whatsapp,
             email: $this->email === '' ? null : $this->email,
-            serviceId: $headline === null ? null : Service::query()->where('slug', $headline)->value('id'),
+            serviceId: $serviceIds[0] ?? null,
             areaId: $this->areaSlug === '' ? null : Area::query()->where('slug', $this->areaSlug)->value('id'),
             areaNote: $this->areaNote === '' ? null : $this->areaNote,
             propertyType: PropertyType::tryFrom($this->propertyType),
@@ -753,6 +753,7 @@ class QuoteWizard extends Component
             details: $this->detailsText(),
             consented: $this->consent,
             files: $this->uploadsEnabled() ? $this->files() : [],
+            serviceIds: $serviceIds,
         );
     }
 
@@ -766,12 +767,6 @@ class QuoteWizard extends Component
 
         if (trim($this->notes) !== '') {
             $parts[] = trim($this->notes);
-        }
-
-        if (count($this->serviceSlugs) > 1) {
-            $all = app(SiteChrome::class)->serviceOptions();
-            $named = array_values(array_intersect_key($all, array_flip($this->serviceSlugs)));
-            $parts[] = __('quote.alsoAsked').': '.implode('، ', $named);
         }
 
         if (trim($this->serviceOther) !== '') {

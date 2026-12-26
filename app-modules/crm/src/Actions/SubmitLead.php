@@ -74,6 +74,10 @@ final class SubmitLead implements Action
 
             $lead->save();
 
+            foreach ($submission->allServiceIds() as $sort => $serviceId) {
+                $lead->services()->attach($serviceId, ['sort' => $sort]);
+            }
+
             // Inside the transaction: a lead that exists and belongs to
             // nobody is a lead nobody is watching.
             $this->assign->handle($lead);

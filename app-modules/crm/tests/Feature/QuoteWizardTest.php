@@ -7,12 +7,19 @@ use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Enums\QuoteStep;
+use Finishing\Crm\Filament\Resources\Pages\EditLead;
+use Finishing\Crm\Filament\Resources\Pages\ListLeads;
 use Finishing\Crm\Livewire\QuoteWizard;
 use Finishing\Crm\Models\Lead;
 use Finishing\Crm\Settings\QuoteFormSettings;
+use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
+
+use function Pest\Laravel\actingAs;
 
 uses(RefreshDatabase::class);
 
@@ -264,20 +271,29 @@ it('keeps the visitor own words when no property tile fits', function (): void {
         ->and($lead->property_type_note)->toBe('شاليه');
 });
 
-it('records the services beyond the headline one rather than dropping them', function (): void {
+it('keeps every service chosen, in the order it was chosen, and shows them all to staff', function (): void {
     $second = Service::factory()->published()->create([
         'slug' => 'interior-painting',
         'service_category_id' => seededService()->service_category_id,
     ]);
 
     answeredWizard()
-        ->set('serviceSlugs', ['apartment-finishing', 'interior-painting'])
+        ->set('serviceSlugs', ['interior-painting', 'apartment-finishing'])
         ->call('submit');
 
     $lead = Lead::query()->latest('id')->firstOrFail();
 
-    expect($lead->service_id)->toBe(seededService()->id)
-        ->and($lead->details)->toContain((string) $second->getTranslation('name', 'ar'));
+    expect($lead->service_id)->toBe($second->id)
+        ->and($lead->services->modelKeys())->toBe([$second->id, seededService()->id])
+        ->and((string) $lead->details)->not->toContain((string) $second->getTranslation('name', 'ar'));
+
+    Role::findOrCreate(StaffRole::Admin->value, 'web');
+    actingAs(User::factory()->role(StaffRole::Admin)->create());
+    $names = [(string) $second->getTranslation('name', 'ar'), (string) seededService()->getTranslation('name', 'ar')];
+
+    Livewire::test(EditLead::class, ['record' => $lead->ulid])->assertSee($names);
+    Livewire::test(ListLeads::class)->assertSee($names)
+        ->filterTable('services', seededService()->id)->assertCanSeeTableRecords([$lead]);
 });
 
 it('stops a flood of requests from one address', function (): void {
