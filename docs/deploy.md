@@ -225,6 +225,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-26 | `b1d1820` (phase 11, payments still closed to customers) | `~/site-backups/blueprint-before-phase-11-20261226/` |
 | 2026-12-26 | `6f29d9e` (phase 12, aftercare and review requests still off) | `~/site-backups/blueprint-before-phase-12-20261226/` |
 | 2026-12-26 | `ebd6b69` (pre-launch fixes, indexing switch closed) | `~/site-backups/blueprint-before-prelaunch-20261226/` |
+| 2026-12-26 | `f978c21` (phase 13, new customer messages and price index still off) | `~/site-backups/blueprint-before-phase-13-20261226/` |
 
 ## The app that was here before
 
