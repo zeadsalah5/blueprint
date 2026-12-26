@@ -42,7 +42,7 @@ final class CreateQuotation implements Action
             ]);
 
             $quotation->update(['reference' => sprintf('Q-%s-%05d', now('Africa/Cairo')->format('y'), $quotation->id)]);
-            $quotation->versions()->create(['number' => 1]);
+            $quotation->versions()->create(['number' => 1, 'size_sqm' => $lead->sizeSqm, 'finishing_level_id' => $lead->finishingLevelId]);
 
             activity()->performedOn($quotation)->event('quotation.created')
                 ->withProperties(['reference' => $quotation->reference, 'lead' => $lead->reference])

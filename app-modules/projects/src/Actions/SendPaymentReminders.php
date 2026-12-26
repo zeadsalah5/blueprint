@@ -6,11 +6,12 @@ namespace Finishing\Projects\Actions;
 
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Support\MailReadiness;
-use Finishing\Projects\Mail\PaymentNotice;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Enums\MessageKind;
 use Finishing\Projects\Models\PaymentRequest;
 use Finishing\Projects\Support\CustomerPayments;
+use Finishing\Projects\Support\PaymentMessage;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * Reminds customers on the day a payment is due, and three and seven days after.
@@ -22,7 +23,10 @@ final class SendPaymentReminders implements Action
 {
     public const array STEPS = [0, 3, 7];
 
-    public function __construct(private readonly MailReadiness $mail) {}
+    public function __construct(
+        private readonly MailReadiness $mail,
+        private readonly CustomerMessages $messages,
+    ) {}
 
     public function handle(): int
     {
@@ -45,9 +49,9 @@ final class SendPaymentReminders implements Action
             }
 
             // Written down first. A mail that fails is the queue's to try again, not tomorrow's.
-            DB::transaction(static function () use ($request, $step, $email): void {
+            DB::transaction(function () use ($request, $step): void {
                 $request->reminders()->create(['step' => $step]);
-                Mail::to($email)->locale('ar')->queue((new PaymentNotice($request, $step === 0 ? 'due' : 'overdue'))->afterCommit());
+                $this->messages->send(PaymentMessage::about($step === 0 ? MessageKind::PaymentDue : MessageKind::PaymentOverdue, $request));
             });
             $sent++;
         }

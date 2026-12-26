@@ -7,9 +7,11 @@ namespace App\Http\Controllers\PublicSite;
 use App\Http\Controllers\Controller;
 use App\Support\Alternates;
 use Finishing\Core\ValueObjects\Money;
+use Finishing\Pricing\Actions\GetPriceIndex;
 use Finishing\Pricing\Actions\GetPriceList;
 use Finishing\Pricing\Settings\PricingSettings;
 use Finishing\Pricing\Support\CalculatorOptions;
+use Finishing\Pricing\Support\PriceIndexVisibility;
 use Finishing\Pricing\Support\PricingVisibility;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
@@ -29,7 +31,7 @@ class PricingController extends Controller
         private readonly BuildSeoData $seo,
     ) {}
 
-    public function prices(GetPriceList $action, PricingSettings $settings, CalculatorOptions $calculator): View
+    public function prices(GetPriceList $action, PricingSettings $settings, CalculatorOptions $calculator, PriceIndexVisibility $indexVisibility, GetPriceIndex $index): View
     {
         abort_unless($this->visibility->isVisible(), 404);
 
@@ -68,6 +70,7 @@ class PricingController extends Controller
             'list' => $list,
             'answer' => $answer,
             'faqs' => $faqs,
+            'hasIndex' => $indexVisibility->isPublic() && $index->handle($locale) !== null,
             'hasCalculator' => $calculator->propertyTypes() !== [],
             'isPreview' => ! $this->visibility->isPublic(),
         ]);

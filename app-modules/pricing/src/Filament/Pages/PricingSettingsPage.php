@@ -16,10 +16,12 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Finishing\Core\Filament\Support\LocaleTabs;
+use Finishing\Pricing\Actions\PublishPriceIndex;
 use Finishing\Pricing\Actions\PublishPricing;
 use Finishing\Pricing\Filament\Resources\PriceRuleResource;
 use Finishing\Pricing\Models\PriceRule;
 use Finishing\Pricing\Settings\PricingSettings;
+use Finishing\Pricing\Support\PriceIndexVisibility;
 use Finishing\Pricing\Support\PricingVisibility;
 use Illuminate\Support\Facades\Auth;
 use InvalidArgumentException;
@@ -60,6 +62,9 @@ class PricingSettingsPage extends SettingsPage
                 Toggle::make('is_public')
                     ->label('إظهار صفحة الأسعار والحاسبة للزوار')
                     ->helperText('محتاجة أسعار ومستوى تشطيب مفعّل واحد على الأقل. وهي مخفية تقدر تراجعها بنفسك وأنت مسجّل دخول: '.lroute('prices').' و '.lroute('calculator')),
+                Toggle::make('index_is_public')
+                    ->label('إظهار مؤشر الأسعار للزوار')
+                    ->helperText('الصفحة بتظهر لوحدها لما يبقى فيه 10 عروض مقبولة لوحدات كاملة من نفس المستوى في آخر 6 شهور. '.lroute('price-index')),
             ]),
 
             Section::make('صفحة الأسعار')->schema([
@@ -93,6 +98,7 @@ class PricingSettingsPage extends SettingsPage
     protected function mutateFormDataBeforeFill(array $data): array
     {
         $data['is_public'] = app(PricingVisibility::class)->isPublic();
+        $data['index_is_public'] = app(PriceIndexVisibility::class)->isPublic();
 
         return $data;
     }
@@ -110,6 +116,8 @@ class PricingSettingsPage extends SettingsPage
 
             $this->halt();
         }
+
+        app(PublishPriceIndex::class)->handle((bool) $data['index_is_public']);
 
         return [
             'headline_service_id' => blank($data['headline_service_id'] ?? null) ? null : (int) $data['headline_service_id'],

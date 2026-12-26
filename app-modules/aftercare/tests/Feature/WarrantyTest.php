@@ -10,17 +10,17 @@ use Finishing\Aftercare\Actions\PrepareWarranty;
 use Finishing\Aftercare\Actions\RenderWarrantyPdf;
 use Finishing\Aftercare\Enums\WarrantyStatus;
 use Finishing\Aftercare\Exceptions\AftercareRefused;
-use Finishing\Aftercare\Mail\AftercareNotice;
 use Finishing\Aftercare\Models\Warranty;
 use Finishing\Aftercare\Models\WarrantyTemplate;
 use Finishing\Aftercare\Support\QrImage;
 use Finishing\Aftercare\Tests\Support;
 use Finishing\Catalog\Enums\PropertyType;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Actions\ChangeProjectStatus;
 use Finishing\Projects\Enums\ProjectStatus;
 use Finishing\Projects\Tests\Support as Projects;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Mail;
 
 use function Pest\Laravel\get;
 use function Pest\Laravel\travelTo;
@@ -131,10 +131,10 @@ it('stays covered through the last day in Cairo, then says it ended', function (
 
 it('writes to the customer only while this is open to them', function (): void {
     Support::guaranteed();
-    Mail::assertNotQueued(AftercareNotice::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 
     Support::open();
     [$project] = Support::guaranteed();
-    Mail::assertQueued(AftercareNotice::class, fn (AftercareNotice $mail): bool => $mail->kind === 'warranty' && $mail->hasTo((string) $project->customer->email));
-    Mail::assertQueued(AftercareNotice::class, 1);
+    expect(Messages::aboutProjects())->toHaveCount(1)
+        ->and(Messages::mail(MessageKind::WarrantyIssued)->hasTo((string) $project->customer->email))->toBeTrue();
 });

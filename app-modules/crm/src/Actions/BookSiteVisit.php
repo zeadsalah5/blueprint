@@ -8,8 +8,9 @@ use Finishing\Crm\Enums\LeadStatus;
 use Finishing\Crm\Events\SiteVisitBooked;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
-use Finishing\Crm\Notifications\VisitConfirmation;
-use Illuminate\Notifications\AnonymousNotifiable;
+use Finishing\Crm\Support\VisitMessage;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Enums\MessageKind;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -23,7 +24,10 @@ use RuntimeException;
  */
 final readonly class BookSiteVisit
 {
-    public function __construct(private ChangeLeadStatus $status) {}
+    public function __construct(
+        private ChangeLeadStatus $status,
+        private CustomerMessages $messages,
+    ) {}
 
     public function handle(Lead $lead, EngineerSlot $slot): EngineerSlot
     {
@@ -67,48 +71,11 @@ final readonly class BookSiteVisit
 
         // Outside the transaction: a mail failure must not undo the booking,
         // and the booking is what the engineer's day depends on.
-        $notified = $this->notify($lead, $booked);
+        // False when they left no email: the screen then asks somebody to call.
+        $notified = $this->messages->send(VisitMessage::about(MessageKind::VisitBooked, $lead, $booked));
 
         SiteVisitBooked::dispatch($lead, $booked, $notified);
 
         return $booked;
-    }
-
-    /**
-     * Tells the customer, by whichever route they actually gave us.
-     *
-     * Returns false when there was no way to reach them — no email, and no
-     * WhatsApp provider yet. The caller surfaces that to a human rather than
-     * letting the customer simply not be told.
-     */
-    private function notify(Lead $lead, EngineerSlot $slot): bool
-    {
-        $routes = [];
-
-        if ($lead->email !== null && $lead->email !== '') {
-            $routes['mail'] = $lead->email;
-        }
-
-        $whatsapp = $lead->whatsapp ?? $lead->phone;
-
-        if ($whatsapp !== '') {
-            $routes['whatsapp'] = $whatsapp;
-        }
-
-        if ($routes === []) {
-            return false;
-        }
-
-        $notifiable = new AnonymousNotifiable;
-
-        foreach ($routes as $channel => $route) {
-            $notifiable->route($channel, $route);
-        }
-
-        $notifiable->notify((new VisitConfirmation($lead, $slot))->locale($lead->locale ?? 'ar'));
-
-        // Mail is the only channel that reaches anyone today. WhatsApp alone
-        // is not a delivery until phase 13 binds a real driver.
-        return isset($routes['mail']);
     }
 }

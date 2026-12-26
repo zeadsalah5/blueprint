@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Finishing\Core\Enums\PanelFeature;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Actions\ApproveChangeOrder;
 use Finishing\Projects\Actions\ExecuteChangeOrder;
 use Finishing\Projects\Actions\ProposeChangeOrder;
@@ -11,7 +13,6 @@ use Finishing\Projects\Actions\WithdrawChangeOrder;
 use Finishing\Projects\Enums\ChangeOrderStatus;
 use Finishing\Projects\Enums\ProjectProblem;
 use Finishing\Projects\Mail\ChangeOrderAnswer;
-use Finishing\Projects\Mail\ChangeOrderForCustomer;
 use Finishing\Projects\Models\ChangeOrder;
 use Finishing\Projects\Models\Project;
 use Finishing\Projects\Tests\Support;
@@ -100,12 +101,13 @@ it('is never edited, deleted or free', function (): void {
 it('is announced to the customer while the portal is open, and the answer to the manager', function (): void {
     $project = Support::started();
     extraWork($project);
-    Mail::assertNotQueued(ChangeOrderForCustomer::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 
     Feature::for(null)->activate(PanelFeature::ClientPortal->value);
     $order = extraWork($project);
-    Mail::assertQueued(ChangeOrderForCustomer::class, fn (ChangeOrderForCustomer $mail): bool => $mail->hasTo((string) $project->customer->email));
-    (new ChangeOrderForCustomer($order))->assertSeeInHtml('سقف معلق')->assertDontSeeInHtml('7,500');
+    $mail = Messages::mail(MessageKind::ChangeOrder);
+    expect($mail->hasTo((string) $project->customer->email))->toBeTrue();
+    $mail->assertSeeInHtml('سقف معلق')->assertDontSeeInHtml('7,500');
 
     app(RejectChangeOrder::class)->handle($order, Support::answer($project), 'مش دلوقتي');
     Mail::assertQueued(ChangeOrderAnswer::class, fn (ChangeOrderAnswer $mail): bool => $mail->hasTo(Support::manager($project)->email));

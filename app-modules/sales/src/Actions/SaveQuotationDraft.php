@@ -6,6 +6,7 @@ namespace Finishing\Sales\Actions;
 
 use Finishing\Core\Actions\Action;
 use Finishing\Sales\Data\QuotationSectionDraft;
+use Finishing\Sales\Data\QuotedUnit;
 use Finishing\Sales\Enums\QuotationProblem;
 use Finishing\Sales\Exceptions\QuotationRefused;
 use Finishing\Sales\Models\Quotation;
@@ -24,9 +25,9 @@ final class SaveQuotationDraft implements Action
     /**
      * @param  array<int, QuotationSectionDraft>  $sections
      */
-    public function handle(Quotation $quotation, array $sections, ?string $email, ?string $note = null): QuotationVersion
+    public function handle(Quotation $quotation, array $sections, ?string $email, ?string $note = null, ?QuotedUnit $unit = null): QuotationVersion
     {
-        return DB::transaction(function () use ($quotation, $sections, $email, $note): QuotationVersion {
+        return DB::transaction(function () use ($quotation, $sections, $email, $note, $unit): QuotationVersion {
             Quotation::query()->whereKey($quotation->getKey())->lockForUpdate()->firstOrFail();
 
             $draft = $quotation->draft() ?? throw new QuotationRefused(QuotationProblem::NoDraft);
@@ -36,7 +37,7 @@ final class SaveQuotationDraft implements Action
 
             self::write($draft, $sections);
 
-            $draft->fill(['note' => $note, 'tax_rate' => $this->settings->tax_rate]);
+            $draft->fill(['note' => $note, 'tax_rate' => $this->settings->tax_rate] + ($unit?->columns() ?? []));
             $totals = $this->totals->handle($draft);
             $draft->fill(['subtotal' => $totals->subtotal, 'tax' => $totals->tax, 'total' => $totals->total])->save();
 

@@ -8,6 +8,7 @@ use Finishing\Core\Actions\Action;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Support\Locales;
 use Finishing\Seo\Support\SeoSources;
+use Finishing\Seo\Support\StaticPages;
 
 /**
  * `llms.txt`, generated from the database.
@@ -29,6 +30,7 @@ final class BuildLlmsTxt implements Action
     public function __construct(
         private readonly CompanySettings $company,
         private readonly SeoSources $sources,
+        private readonly StaticPages $pages,
     ) {}
 
     public function handle(string $locale = Locales::DEFAULT): string
@@ -47,6 +49,11 @@ final class BuildLlmsTxt implements Action
         $lines[] = '- Home: '.lroute('home', [], $locale);
         $lines[] = '- Services: '.lroute('services.index', [], $locale);
         $lines[] = '- Areas served: '.lroute('areas.index', [], $locale);
+
+        if (in_array('price-index', $this->pages->names(), true)) {
+            $lines[] = '- Price index: '.lroute('price-index', [], $locale).': '.__('index.datasetD', [], $locale);
+        }
+
         $lines[] = '';
 
         foreach ($this->sources->all() as $source) {

@@ -29,6 +29,8 @@ final class PipelineDeals implements LeadDeals
             areaId: $lead->area_id,
             assignedTo: $lead->assigned_to,
             canBeQuoted: in_array($lead->status, [LeadStatus::VisitBooked, LeadStatus::Quoted], true),
+            sizeSqm: $lead->size_sqm,
+            finishingLevelId: $lead->finishing_level_id,
         );
     }
 

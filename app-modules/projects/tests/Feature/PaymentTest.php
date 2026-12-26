@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Finishing\Core\Enums\PanelFeature;
 use Finishing\Identity\Enums\StaffRole;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Actions\AcceptPaymentProof;
 use Finishing\Projects\Actions\ApproveChangeOrder;
 use Finishing\Projects\Actions\CancelPaymentRequest;
@@ -26,7 +28,6 @@ use Finishing\Projects\Enums\MilestoneTrigger;
 use Finishing\Projects\Enums\PaymentMethod;
 use Finishing\Projects\Enums\ProjectProblem;
 use Finishing\Projects\Enums\ProofStatus;
-use Finishing\Projects\Mail\PaymentNotice;
 use Finishing\Projects\Mail\ProofForFinance;
 use Finishing\Projects\Models\Payment;
 use Finishing\Projects\Models\PaymentMilestone;
@@ -229,7 +230,7 @@ it('moves no money for a picture until finance accepts it, and then once', funct
         ->and($proof->refresh()->status)->toBe(ProofStatus::Accepted)
         ->and($request->refresh()->outstanding())->toBe(0)
         ->and(projectProblem(fn () => app(RejectPaymentProof::class)->handle($proof, 'لا', null)))->toBe(ProjectProblem::AlreadyReviewed);
-    Mail::assertQueued(PaymentNotice::class, fn (PaymentNotice $mail): bool => $mail->kind === 'received');
+    expect(Messages::mails(MessageKind::PaymentReceived))->toHaveCount(1);
 });
 
 it('turns a picture down with a reason, and takes another', function (): void {
@@ -242,7 +243,7 @@ it('turns a picture down with a reason, and takes another', function (): void {
 
     expect($proof->refresh()->rejection_reason)->toBe('المبلغ لم يصل')
         ->and(projectProblem(fn () => app(AcceptPaymentProof::class)->handle($proof, moneyIn(1), null)))->toBe(ProjectProblem::AlreadyReviewed);
-    Mail::assertQueued(PaymentNotice::class, fn (PaymentNotice $mail): bool => $mail->kind === 'rejected');
+    expect(Messages::mails(MessageKind::PaymentRejected))->toHaveCount(1);
 
     foreach (range(1, 3) as $time) {
         $submit->handle($request, $project->customer, Support::picture());
@@ -272,11 +273,14 @@ it('takes a picture only from whoever owes, and only a real one', function (): v
 it('writes to the customer only while they can open it', function (): void {
     $project = Support::planned();
     asked($project);
-    Mail::assertNotQueued(PaymentNotice::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 
     openPayments();
-    asked($project, 1);
-    Mail::assertQueued(PaymentNotice::class, fn (PaymentNotice $mail): bool => $mail->kind === 'requested' && $mail->hasTo((string) $project->customer->email));
+    $request = asked($project, 1);
+    $mail = Messages::mail(MessageKind::PaymentRequested);
+    expect($mail->hasTo((string) $project->customer->email))->toBeTrue()
+        ->and($mail->render())->toContain($request->reference, __('portal.mail.pay.safety'));
+    $mail->assertDontSeeInHtml(number_format(intdiv($request->total, 100)));
 });
 
 it('reminds on the day, three and seven days after, once each, and stops for a proof or a payment', function (): void {

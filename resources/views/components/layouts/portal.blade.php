@@ -19,10 +19,13 @@
     <a class="skip" href="#main">{{ __('skip') }}</a>
     <header class="fa-top">
         <a class="fa-brand" href="{{ route('filament.portal.projects') }}"><x-site.monogram :size="30" color="var(--color-canvas)" /><span>{{ __('portal.name') }}</span></a>
-        <form method="post" action="{{ route('filament.portal.auth.logout') }}">
-            @csrf
-            <button class="fa-link" type="submit">{{ __('field.signOut') }}</button>
-        </form>
+        <div class="fa-top-end">
+            <livewire:portal-bell />
+            <form method="post" action="{{ route('filament.portal.auth.logout') }}">
+                @csrf
+                <button class="fa-link" type="submit">{{ __('field.signOut') }}</button>
+            </form>
+        </div>
     </header>
     <main class="fa-main fa-wide" id="main">{{ $slot }}</main>
 </body>

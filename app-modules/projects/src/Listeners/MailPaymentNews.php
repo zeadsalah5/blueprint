@@ -6,18 +6,27 @@ namespace Finishing\Projects\Listeners;
 
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Contracts\StaffAlerts;
+use Finishing\Notifications\Enums\MessageKind;
 use Finishing\Projects\Enums\PaymentNews;
 use Finishing\Projects\Events\PaymentChanged;
-use Finishing\Projects\Mail\PaymentNotice;
+use Finishing\Projects\Filament\Pages\DuesPage;
 use Finishing\Projects\Mail\ProofForFinance;
 use Finishing\Projects\Models\PaymentProof;
 use Finishing\Projects\Models\PaymentRequest;
 use Finishing\Projects\Support\CustomerPayments;
+use Finishing\Projects\Support\PaymentMessage;
 use Illuminate\Support\Facades\Mail;
 
 /** To the customer only while they can open what the email is about. */
 final class MailPaymentNews
 {
+    public function __construct(
+        private readonly CustomerMessages $messages,
+        private readonly StaffAlerts $alerts,
+    ) {}
+
     public function handle(PaymentChanged $event): void
     {
         if ($event->news === PaymentNews::ProofSent) {
@@ -27,19 +36,16 @@ final class MailPaymentNews
         }
 
         $request = PaymentRequest::query()->with('project')->find($event->requestId);
-        $email = $request?->project->customer->email;
 
-        if ($request === null || blank($email) || ! CustomerPayments::areOpen()) {
+        if ($request === null || ! CustomerPayments::areOpen()) {
             return;
         }
 
-        $kind = match ($event->news) {
-            PaymentNews::Requested => 'requested',
-            PaymentNews::Received => 'received',
-            PaymentNews::ProofRejected => 'rejected',
-        };
-
-        Mail::to($email)->locale('ar')->queue((new PaymentNotice($request, $kind))->afterCommit());
+        $this->messages->send(PaymentMessage::about(match ($event->news) {
+            PaymentNews::Requested => MessageKind::PaymentRequested,
+            PaymentNews::Received => MessageKind::PaymentReceived,
+            PaymentNews::ProofRejected => MessageKind::PaymentRejected,
+        }, $request));
     }
 
     /** Whoever does the accounts, or the administrators where nobody has that role yet. */
@@ -56,5 +62,7 @@ final class MailPaymentNews
         foreach ($people as $person) {
             Mail::to($person->email)->locale('ar')->queue((new ProofForFinance($proof))->afterCommit());
         }
+
+        $this->alerts->tell($people, 'صورة تحويل محتاجة مراجعة', $proof->request->reference, DuesPage::getUrl(panel: 'admin'));
     }
 }

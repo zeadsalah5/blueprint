@@ -6,6 +6,7 @@ namespace Finishing\Projects\Providers;
 
 use Finishing\Core\Realtime\ChannelAccess;
 use Finishing\Projects\Console\SendPaymentRemindersCommand;
+use Finishing\Projects\Console\SendSiteReportDigestsCommand;
 use Finishing\Projects\Contracts\FieldProjects;
 use Finishing\Projects\Contracts\ProjectDirectory;
 use Finishing\Projects\Enums\SubmissionKind;
@@ -69,7 +70,7 @@ class ProjectsServiceProvider extends ServiceProvider
     public function boot(ChannelAccess $channels): void
     {
         if ($this->app->runningInConsole()) {
-            $this->commands([SendPaymentRemindersCommand::class]);
+            $this->commands([SendPaymentRemindersCommand::class, SendSiteReportDigestsCommand::class]);
         }
 
         Gate::policy(Project::class, ProjectPolicy::class);

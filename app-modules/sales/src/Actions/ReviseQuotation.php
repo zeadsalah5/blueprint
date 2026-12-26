@@ -8,6 +8,7 @@ use Finishing\Core\Actions\Action;
 use Finishing\Sales\Data\QuotationItemDraft;
 use Finishing\Sales\Data\QuotationOptionDraft;
 use Finishing\Sales\Data\QuotationSectionDraft;
+use Finishing\Sales\Data\QuotedUnit;
 use Finishing\Sales\Enums\QuotationProblem;
 use Finishing\Sales\Exceptions\QuotationRefused;
 use Finishing\Sales\Models\Quotation;
@@ -44,7 +45,7 @@ final class ReviseQuotation implements Action
                 'subtotal' => $last->subtotal,
                 'tax' => $last->tax,
                 'total' => $last->total,
-            ]);
+            ] + QuotedUnit::of($last)->columns());
 
             SaveQuotationDraft::write($draft, self::copy($last));
 

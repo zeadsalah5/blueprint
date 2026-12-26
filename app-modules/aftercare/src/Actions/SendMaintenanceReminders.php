@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace Finishing\Aftercare\Actions;
 
 use Carbon\CarbonImmutable;
-use Finishing\Aftercare\Mail\CheckReminder;
 use Finishing\Aftercare\Models\MaintenanceReminder;
-use Finishing\Aftercare\Models\ReminderOptOut;
 use Finishing\Aftercare\Settings\AftercareSettings;
 use Finishing\Aftercare\Support\AftercareAccess;
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Support\MailReadiness;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Data\OutgoingMessage;
+use Finishing\Notifications\Enums\MessageKind;
 use Finishing\Projects\Contracts\ProjectDirectory;
 use Finishing\Projects\Data\ProjectFacts;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * Suggests a periodic check when one comes round, counted from the handover.
@@ -32,6 +32,7 @@ final class SendMaintenanceReminders implements Action
         private readonly ProjectDirectory $projects,
         private readonly AftercareSettings $settings,
         private readonly MailReadiness $mail,
+        private readonly CustomerMessages $messages,
     ) {}
 
     public function handle(): int
@@ -41,14 +42,9 @@ final class SendMaintenanceReminders implements Action
         }
 
         $today = CarbonImmutable::now('Africa/Cairo')->startOfDay();
-        $stopped = ReminderOptOut::query()->pluck('customer_id')->all();
         $sent = 0;
 
         foreach ($this->projects->handedOver($today) as $project) {
-            if ($project->customerEmail === null || in_array($project->customerId, $stopped, true)) {
-                continue;
-            }
-
             $sent += DB::transaction(function () use ($project, $today): int {
                 $due = $this->due($project, $today);
 
@@ -56,7 +52,9 @@ final class SendMaintenanceReminders implements Action
                     return 0;
                 }
 
-                Mail::to((string) $project->customerEmail)->locale('ar')->queue((new CheckReminder($project->ulid, $project->customerId, $due))->afterCommit());
+                $this->messages->send(new OutgoingMessage(MessageKind::CheckDue, $project->customerEmail, [
+                    'checks' => implode("\n", array_map(static fn (string $check): string => '• '.$check, $due)),
+                ], $project->customerId, route('filament.portal.project', $project->ulid).'#aftercare'));
 
                 return 1;
             });
