@@ -15,13 +15,15 @@ use Finishing\Aftercare\Enums\CoverageBasis;
 use Finishing\Aftercare\Enums\MaintenanceStatus;
 use Finishing\Aftercare\Enums\VisitStatus;
 use Finishing\Aftercare\Exceptions\AftercareRefused;
-use Finishing\Aftercare\Mail\AftercareNotice;
 use Finishing\Aftercare\Mail\MaintenanceForStaff;
 use Finishing\Aftercare\Mail\VisitForSupervisor;
 use Finishing\Aftercare\Models\MaintenanceRequest;
 use Finishing\Aftercare\Models\MaintenanceVisit;
 use Finishing\Aftercare\Tests\Support;
 use Finishing\Identity\Enums\StaffRole;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Mail\CustomerMail;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Tests\Support as Projects;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -182,16 +184,16 @@ it('tells the people who have to act, and the customer once it is open', functio
     Mail::assertQueued(MaintenanceForStaff::class, 2);
     Mail::assertQueued(MaintenanceForStaff::class, fn (MaintenanceForStaff $mail): bool => $mail->hasTo($manager->email));
     Mail::assertQueued(VisitForSupervisor::class, fn (VisitForSupervisor $mail): bool => $mail->hasTo(Projects::supervisor($project)->email));
-    Mail::assertNotQueued(AftercareNotice::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 
     Support::open();
     $visit = Support::visit($project);
     app(CompleteVisit::class)->handle($visit, $manager, new VisitReport('تم', true, CarbonImmutable::now()));
-    $kinds = Mail::queued(AftercareNotice::class)->map(fn (AftercareNotice $mail): string => $mail->kind)->values()->all();
-    expect($kinds)->toBe(['priced', 'scheduled', 'done']);
+    expect(Messages::aboutProjects()->map(fn (CustomerMail $mail): MessageKind => $mail->log->kind)->all())
+        ->toBe([MessageKind::MaintenancePriced, MessageKind::MaintenanceScheduled, MessageKind::MaintenanceDone]);
 
     // A price is not written in an email.
-    foreach ([...Mail::queued(AftercareNotice::class), ...Mail::queued(MaintenanceForStaff::class), ...Mail::queued(VisitForSupervisor::class)] as $mail) {
+    foreach ([...Messages::aboutProjects(), ...Mail::queued(MaintenanceForStaff::class), ...Mail::queued(VisitForSupervisor::class)] as $mail) {
         expect($mail->render())->not->toContain('43217', '43,217');
     }
 });

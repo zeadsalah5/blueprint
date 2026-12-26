@@ -10,16 +10,14 @@ use Finishing\Crm\Events\SiteVisitBooked;
 use Finishing\Crm\Events\SiteVisitReleased;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
-use Finishing\Crm\Notifications\VisitConfirmation;
-use Finishing\Crm\Notifications\VisitReminder;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
-use Finishing\Notifications\Contracts\WhatsAppSender;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
 
 use function Pest\Laravel\travelTo;
@@ -31,7 +29,7 @@ beforeEach(function (): void {
         Role::findOrCreate($role->value, 'web');
     }
 
-    Notification::fake();
+    Mail::fake();
 });
 
 /** @param  array<string, mixed>  $attributes */
@@ -84,17 +82,13 @@ it('confirms the booking to a customer who gave an email', function (): void {
 
     app(BookSiteVisit::class)->handle($lead, freeSlot());
 
-    Notification::assertSentTo(
-        new AnonymousNotifiable,
-        VisitConfirmation::class,
-        static fn (object $n, array $channels, AnonymousNotifiable $to): bool => $to->routes['mail'] === 'customer@example.test'
-            && in_array('mail', $channels, true)
-    );
+    $mail = Messages::mail(MessageKind::VisitBooked);
+    expect($mail->hasTo('customer@example.test'))->toBeTrue()->and($mail->render())->toContain($lead->reference);
 });
 
 it('reports that a customer with no email could not be told', function (): void {
-    // There is no WhatsApp driver until phase 13, so a phone-only lead cannot
-    // actually be reached — the event says so, and the panel warns a human.
+    // Email is the only way out (ADR 153), so a phone-only lead cannot be
+    // reached — the event says so, and the panel warns a human.
     $lead = Lead::factory()->create(['email' => null, 'phone' => '01012345678']);
 
     Event::fake([SiteVisitBooked::class]);
@@ -154,7 +148,7 @@ it('reminds only the visits inside the next day', function (): void {
 
     expect(Artisan::call('crm:send-visit-reminders'))->toBe(0);
 
-    Notification::assertSentTimes(VisitReminder::class, 1);
+    expect(Messages::mails(MessageKind::VisitReminder))->toHaveCount(1);
 
     expect($soon->fresh()?->reminded_at)->not->toBeNull()
         ->and($later->fresh()?->reminded_at)->toBeNull();
@@ -165,10 +159,8 @@ it('writes to an english customer in english', function (): void {
 
     app(BookSiteVisit::class)->handle($lead, freeSlot());
 
-    Notification::assertSentOnDemand(
-        VisitConfirmation::class,
-        static fn (VisitConfirmation $n): bool => $n->locale === 'en'
-    );
+    $mail = Messages::mail(MessageKind::VisitBooked);
+    expect($mail->locale)->toBe('en')->and($mail->render())->toContain('Hello');
 });
 
 it('reminds a visit once only', function (): void {
@@ -181,7 +173,7 @@ it('reminds a visit once only', function (): void {
 
     // Stamped before sending, because this runs from cron every morning and a
     // refusing mail server must not mean the backlog is retried forever.
-    Notification::assertSentTimes(VisitReminder::class, 1);
+    expect(Messages::mails(MessageKind::VisitReminder))->toHaveCount(1);
 });
 
 it('sends nothing for a visit that is already over', function (): void {
@@ -192,7 +184,7 @@ it('sends nothing for a visit that is already over', function (): void {
 
     expect(Artisan::call('crm:send-visit-reminders'))->toBe(0);
 
-    Notification::assertNotSentTo(new AnonymousNotifiable, VisitReminder::class);
+    expect(Messages::mails(MessageKind::VisitReminder))->toBeEmpty();
 });
 
 it('records the booking as a pipeline move, not a bare update', function (): void {
@@ -209,11 +201,4 @@ it('records the booking as a pipeline move, not a bare update', function (): voi
         LeadStatusChanged::class,
         static fn (LeadStatusChanged $e): bool => $e->to === LeadStatus::VisitBooked->value
     );
-});
-
-it('says plainly that whatsapp has no provider yet', function (): void {
-    $sender = app(WhatsAppSender::class);
-
-    expect($sender->isAvailable())->toBeFalse()
-        ->and($sender->send('+201012345678', 'visit_confirmation', ['name' => 'x']))->toBeFalse();
 });

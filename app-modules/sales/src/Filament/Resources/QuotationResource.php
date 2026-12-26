@@ -10,6 +10,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Resources\Resource;
@@ -28,6 +29,7 @@ use Finishing\Catalog\Models\Service;
 use Finishing\Core\ValueObjects\Money;
 use Finishing\Identity\Models\User;
 use Finishing\Pricing\Contracts\GuidePrices;
+use Finishing\Sales\Data\QuotedUnit;
 use Finishing\Sales\Enums\QuotationStatus;
 use Finishing\Sales\Models\Quotation;
 use Finishing\Sales\Models\QuotationVersion;
@@ -95,6 +97,14 @@ class QuotationResource extends Resource
                     ->helperText('مطلوب قبل الإرسال: كود توقيع العقد بيوصل عليه.'),
                 TextEntry::make('totals')->label('إجمالي آخر حفظ')->columnSpan(2)
                     ->state(static fn (?Quotation $record): string => Money::fromPiasters($record?->latestVersion->total ?? 0)->format()),
+            ]),
+            Section::make('الوحدة')->description('للإدارة بس، العميل مش بيشوفها. لو العميل وافق على العرض، بيدخل في حساب مؤشر أسعار المتر.')->columns(3)->schema([
+                Toggle::make('is_whole_unit')->label('تشطيب وحدة كاملة')->live()->inline(false)
+                    ->helperText('سيبه مقفول لو العرض لجزء من الشغل، زي دهانات بس.'),
+                TextInput::make('size_sqm')->label('مساحة التشطيب')->suffix('م²')->integer()->minValue(QuotedUnit::SMALLEST)->maxValue(QuotedUnit::LARGEST)
+                    ->required(static fn (Get $get): bool => (bool) $get('is_whole_unit'))->helperText('من المعاينة، مش اللي العميل كتبه.'),
+                Select::make('finishing_level_id')->label('مستوى التشطيب')->options(self::levelOptions(...))->native(false)
+                    ->required(static fn (Get $get): bool => (bool) $get('is_whole_unit')),
             ]),
             Repeater::make('sections')
                 ->label('أقسام العرض')

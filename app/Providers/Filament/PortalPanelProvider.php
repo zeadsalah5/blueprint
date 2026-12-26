@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers\Filament;
 
 use App\Filament\Portal\Auth\Login;
+use App\Http\Controllers\Portal\NotificationController;
 use App\Http\Controllers\Portal\ProjectController;
 use App\Http\Controllers\Portal\WarrantyController;
 use App\Http\Middleware\EndStaleCustomerSession;
@@ -65,6 +66,9 @@ class PortalPanelProvider extends PanelProvider
                 Route::get('/projects/{project}/{kind}/{paper}.pdf', [ProjectController::class, 'paper'])
                     ->whereIn('kind', ['request', 'receipt'])->middleware('throttle:20,1')->name('payment-paper');
                 Route::get('/projects/{project}/warranty/{warranty}.pdf', WarrantyController::class)->middleware('throttle:20,1')->name('warranty');
+                Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications');
+                Route::get('/notifications/settings', [NotificationController::class, 'settings'])->name('notification-settings');
+                Route::post('/notifications/settings', [NotificationController::class, 'save'])->middleware('throttle:20,1')->name('notification-settings.save');
             })
             ->middleware([
                 EncryptCookies::class,

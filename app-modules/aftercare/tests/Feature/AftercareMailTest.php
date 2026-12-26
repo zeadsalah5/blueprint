@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 use Finishing\Aftercare\Actions\SendMaintenanceReminders;
 use Finishing\Aftercare\Actions\SendReviewRequests;
-use Finishing\Aftercare\Actions\StopMaintenanceReminders;
 use Finishing\Aftercare\Actions\SwitchAftercare;
 use Finishing\Aftercare\Enums\AftercareFeature;
 use Finishing\Aftercare\Exceptions\AftercareRefused;
-use Finishing\Aftercare\Mail\CheckReminder;
-use Finishing\Aftercare\Mail\ReviewInvitation;
-use Finishing\Aftercare\Models\ReminderOptOut;
 use Finishing\Aftercare\Settings\AftercareSettings;
 use Finishing\Aftercare\Tests\Support;
+use Finishing\Notifications\Actions\SetPreference;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Enums\MessageTopic;
+use Finishing\Notifications\Models\NotificationPreference;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Actions\ChangeProjectStatus;
 use Finishing\Projects\Enums\ProjectStatus;
 use Finishing\Projects\Tests\Support as Projects;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 
 use function Pest\Laravel\get;
@@ -60,8 +60,8 @@ it('asks for a review once, however often it runs or the project is handed over'
     app(ChangeProjectStatus::class)->handle($project, ProjectStatus::Completed);
     travelTo('2026-01-25 08:00:00');
     expect($ask())->toBe(0);
-    Mail::assertQueued(ReviewInvitation::class, 1);
-    Mail::assertQueued(ReviewInvitation::class, fn (ReviewInvitation $mail): bool => $mail->hasTo((string) $project->customer->email) && str_contains($mail->render(), 'https://g.page/r/abc/review'));
+    $mail = Messages::mail(MessageKind::ReviewInvitation);
+    expect($mail->hasTo((string) $project->customer->email))->toBeTrue()->and($mail->render())->toContain('https://g.page/r/abc/review');
 });
 
 it('asks nobody whose project reopened, ended long ago, or while it is off', function (): void {
@@ -96,7 +96,9 @@ it('suggests a check once a round, and not one long past', function (): void {
     // Two months late.
     travelTo('2027-09-20 08:00:00');
     expect($remind())->toBe(0);
-    Mail::assertQueued(CheckReminder::class, fn (CheckReminder $mail): bool => $mail->hasTo((string) $project->customer->email) && str_contains($mail->render(), 'فحص العزل'));
+    $mail = Messages::mails(MessageKind::CheckDue)->firstOrFail();
+    expect($mail->hasTo((string) $project->customer->email))->toBeTrue()
+        ->and($mail->render())->toContain('فحص العزل', 'topic=checks');
 });
 
 it('sends no reminder while this is closed', function (): void {
@@ -106,7 +108,7 @@ it('sends no reminder while this is closed', function (): void {
     travelTo('2026-07-15 08:00:00');
 
     expect(Artisan::call('aftercare:send-maintenance-reminders'))->toBe(0);
-    Mail::assertNotQueued(CheckReminder::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 });
 
 it('stops when the customer says so, and not when a mail scanner opens the link', function (): void {
@@ -116,11 +118,12 @@ it('stops when the customer says so, and not when a mail scanner opens the link'
 
     get('/reminders/'.$project->customer->ulid.'/stop')->assertForbidden();
     get($link)->assertOk()->assertSee(__('aftercare.stop.button'));
-    expect(ReminderOptOut::count())->toBe(0);
+    expect(NotificationPreference::count())->toBe(0);
     post($link)->assertOk()->assertSee(__('aftercare.stop.done'));
-    app(StopMaintenanceReminders::class)->handle($project->customer);
-    expect(ReminderOptOut::count())->toBe(1);
+    app(SetPreference::class)->handle($project->customer, MessageTopic::Checks, false);
+    expect(NotificationPreference::count())->toBe(1);
 
     travelTo('2026-07-15 08:00:00');
-    expect(app(SendMaintenanceReminders::class)->handle())->toBe(0);
+    app(SendMaintenanceReminders::class)->handle();
+    expect(Messages::mails(MessageKind::CheckDue))->toBeEmpty();
 });

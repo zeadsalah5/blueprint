@@ -14,6 +14,7 @@ use Finishing\Sales\Actions\RenderQuotationPdf;
 use Finishing\Sales\Actions\ReviseQuotation;
 use Finishing\Sales\Actions\SaveQuotationDraft;
 use Finishing\Sales\Actions\SendQuotation;
+use Finishing\Sales\Data\QuotedUnit;
 use Finishing\Sales\Exceptions\QuotationRefused;
 use Finishing\Sales\Filament\Resources\QuotationResource;
 use Finishing\Sales\Models\Quotation;
@@ -51,6 +52,9 @@ class EditQuotation extends EditRecord
         return [
             'customer_email' => $data['customer_email'] ?? null,
             'note' => $version?->note,
+            'size_sqm' => $version?->size_sqm,
+            'finishing_level_id' => $version?->finishing_level_id,
+            'is_whole_unit' => $version->is_whole_unit ?? false,
             'sections' => $version === null ? [] : DraftForm::fromVersion($version),
         ];
     }
@@ -68,6 +72,11 @@ class EditQuotation extends EditRecord
                 DraftForm::toDraft((array) ($data['sections'] ?? []), $quotation->locale),
                 $data['customer_email'] ?? null,
                 $data['note'] ?? null,
+                new QuotedUnit(
+                    blank($data['size_sqm'] ?? null) ? null : (int) $data['size_sqm'],
+                    blank($data['finishing_level_id'] ?? null) ? null : (int) $data['finishing_level_id'],
+                    (bool) ($data['is_whole_unit'] ?? false),
+                ),
             );
         } catch (QuotationRefused $refused) {
             $this->refused($refused);

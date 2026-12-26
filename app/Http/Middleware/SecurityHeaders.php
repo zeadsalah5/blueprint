@@ -35,6 +35,11 @@ class SecurityHeaders
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
         ];
 
+        // The one page made to be shown inside other sites.
+        if (self::isWidget($request)) {
+            unset($headers['X-Frame-Options']);
+        }
+
         if (app()->isProduction()) {
             $headers['Strict-Transport-Security'] = 'max-age=31536000';
         }
@@ -88,7 +93,7 @@ class SecurityHeaders
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
-            "frame-ancestors 'self'",
+            self::isWidget($request) ? 'frame-ancestors *' : "frame-ancestors 'self'",
         ];
 
         if (app()->isProduction()) {
@@ -96,6 +101,11 @@ class SecurityHeaders
         }
 
         return implode('; ', $directives);
+    }
+
+    private static function isWidget(Request $request): bool
+    {
+        return $request->routeIs('*.price-index.embed');
     }
 
     /** An unreachable settings table must not turn an error page into a second error. */

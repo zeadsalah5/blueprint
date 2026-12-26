@@ -25,12 +25,19 @@ Schedule::command('projects:send-payment-reminders')->dailyAt('10:00')->timezone
 Schedule::command('aftercare:send-maintenance-reminders')->dailyAt('10:10')->timezone('Africa/Cairo');
 Schedule::command('aftercare:send-review-requests')->dailyAt('10:20')->timezone('Africa/Cairo');
 
+// After the site has gone home.
+Schedule::command('projects:send-report-digests')->dailyAt('19:00')->timezone('Africa/Cairo');
+
+// Last month's index. Every night, and it works only when the month is missing.
+Schedule::command('pricing:build-index')->dailyAt('04:10')->timezone('Africa/Cairo');
+
 // Files from quote forms nobody sent.
 Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/Cairo');
 
 // Dead links nobody has asked for in 90 days.
 Schedule::command('seo:prune-not-found')->weekly()->timezone('Africa/Cairo');
 
+Schedule::command('notifications:prune')->dailyAt('03:50')->timezone('Africa/Cairo');
 Schedule::command('realtime:prune')->dailyAt('03:45')->timezone('Africa/Cairo');
 
 // Before the working day, and before Hostinger's own nightly jobs finish.

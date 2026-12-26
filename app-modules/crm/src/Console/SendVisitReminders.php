@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Finishing\Crm\Console;
 
 use Finishing\Crm\Models\EngineerSlot;
-use Finishing\Crm\Notifications\VisitReminder;
+use Finishing\Crm\Support\VisitMessage;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Enums\MessageKind;
 use Illuminate\Console\Command;
-use Illuminate\Notifications\AnonymousNotifiable;
 
 /**
  * Reminds customers of a site visit today or tomorrow.
@@ -23,7 +24,7 @@ final class SendVisitReminders extends Command
 
     protected $description = 'Remind customers of a site visit today or tomorrow';
 
-    public function handle(): int
+    public function handle(CustomerMessages $messages): int
     {
         $due = EngineerSlot::query()
             ->whereNotNull('lead_id')
@@ -49,31 +50,11 @@ final class SendVisitReminders extends Command
             // fails is retried by the queue, which knows how to stop.
             $slot->forceFill(['reminded_at' => now()])->save();
 
-            $routes = [];
-
-            if ($lead->email !== null && $lead->email !== '') {
-                $routes['mail'] = $lead->email;
-            }
-
-            $whatsapp = $lead->whatsapp ?? $lead->phone;
-
-            if ($whatsapp !== '') {
-                $routes['whatsapp'] = $whatsapp;
-            }
-
-            if ($routes === []) {
+            if (! $messages->send(VisitMessage::about(MessageKind::VisitReminder, $lead, $slot))) {
                 $this->warn("No way to reach {$lead->reference}.");
 
                 continue;
             }
-
-            $notifiable = new AnonymousNotifiable;
-
-            foreach ($routes as $channel => $route) {
-                $notifiable->route($channel, $route);
-            }
-
-            $notifiable->notify((new VisitReminder($lead, $slot))->locale($lead->locale ?? 'ar'));
 
             $sent++;
         }

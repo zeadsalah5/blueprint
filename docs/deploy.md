@@ -181,6 +181,12 @@ Run it detached (`setsid nohup ... &`) and read its log in separate, short comma
 remote shell stops a command after about 20 seconds and everything it started: on 2026-12-26
 that cut a migration in half, and MySQL does not roll back created tables.
 
+**Phase 13 only:** let the queue empty before pulling. It deletes the old email classes, and a
+job still waiting for one of them would fail. Its migration also moves `reminder_opt_outs` into
+`notification_preferences`. It adds three nightly or daily commands to the scheduler, which need
+no cron of their own: `projects:send-report-digests` (19:00), `notifications:prune` (03:50) and
+`pricing:build-index` (04:10, works once a month).
+
 Rebuild and re-upload `public/build` whenever CSS or JS changed. `git pull`
 leaves `.env` and `public/build` alone — both are ignored by the repository.
 

@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Finishing\Catalog\Enums\PriceUnit;
+use Finishing\Catalog\Enums\QualityTier;
+use Finishing\Catalog\Models\FinishingLevel;
 use Finishing\Crm\Enums\LeadStatus;
 use Finishing\Crm\Filament\Resources\Pages\EditLead;
 use Finishing\Crm\Models\Lead;
@@ -67,6 +69,21 @@ it('starts from a lead with a visit, and then opens the same one', function (): 
     Livewire::test(EditLead::class, ['record' => $lead->ulid])->callAction('quotation')->assertRedirect();
 
     expect(Quotation::query()->where('lead_id', $lead->id)->count())->toBe(1);
+});
+
+it('asks for the size and the level of a whole unit, and keeps them', function (): void {
+    staff(StaffRole::SalesManager);
+    $quotation = Support::draft();
+    $level = FinishingLevel::query()->create(['key' => QualityTier::Standard, 'slug' => 'standard', 'name' => ['ar' => 'متوسط', 'en' => 'Standard'], 'is_active' => true]);
+
+    Livewire::test(EditQuotation::class, ['record' => $quotation->ulid])
+        ->fillForm(['is_whole_unit' => true, 'size_sqm' => null, 'finishing_level_id' => null])
+        ->call('save')->assertHasFormErrors(['size_sqm' => 'required', 'finishing_level_id' => 'required'])
+        ->fillForm(['size_sqm' => 120, 'finishing_level_id' => $level->id])
+        ->call('save')->assertHasNoFormErrors();
+
+    $version = $quotation->refresh()->latestVersion ?? throw new RuntimeException;
+    expect([$version->size_sqm, $version->finishing_level_id, $version->is_whole_unit])->toBe([120, $level->id, true]);
 });
 
 it('is written, saved, sent and revised in the panel', function (): void {

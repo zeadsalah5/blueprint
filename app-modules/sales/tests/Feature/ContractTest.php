@@ -7,6 +7,8 @@ use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\Customer;
 use Finishing\Identity\Models\User;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Models\Project;
 use Finishing\Sales\Actions\AcceptQuotation;
 use Finishing\Sales\Actions\ArchiveContract;
@@ -22,7 +24,6 @@ use Finishing\Sales\Enums\QuotationStatus;
 use Finishing\Sales\Events\ContractSigned;
 use Finishing\Sales\Exceptions\ContractRefused;
 use Finishing\Sales\Exceptions\QuotationRefused;
-use Finishing\Sales\Mail\ContractCopy;
 use Finishing\Sales\Mail\ContractSignedForAgent;
 use Finishing\Sales\Mail\SignatureCodeMail;
 use Finishing\Sales\Models\Contract;
@@ -174,7 +175,7 @@ it('takes everything back when the project cannot be opened', function (): void 
         ->and(Project::query()->count())->toBe(0)
         ->and(Storage::disk('local')->allFiles('contracts'))->toBe([]);
 
-    Mail::assertNotQueued(ContractCopy::class);
+    expect(Messages::mails(MessageKind::ContractSigned))->toBeEmpty();
 });
 
 it('stores the code hashed, and mails it to the address on the contract only', function (): void {
@@ -326,6 +327,6 @@ it('files one signed PDF and sends one copy', function (): void {
     app(ArchiveContract::class)->handle($contract->refresh());
 
     expect(Storage::disk('local')->get((string) $contract->pdf_path))->toStartWith('%PDF');
-    Mail::assertQueued(ContractCopy::class, 1);
-    Mail::assertQueued(ContractCopy::class, fn (ContractCopy $mail): bool => $mail->hasTo('client@example.test'));
+    $mail = Messages::mail(MessageKind::ContractSigned);
+    expect($mail->hasTo('client@example.test'))->toBeTrue()->and($mail->attachments())->toHaveCount(1);
 });

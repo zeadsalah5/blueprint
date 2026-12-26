@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Finishing\Projects\Listeners;
 
+use Finishing\Notifications\Contracts\StaffAlerts;
 use Finishing\Projects\Events\ChangeOrderAnswered;
+use Finishing\Projects\Filament\Resources\ProjectResource;
 use Finishing\Projects\Mail\ChangeOrderAnswer;
 use Finishing\Projects\Models\ChangeOrder;
 use Illuminate\Support\Facades\Mail;
@@ -12,15 +14,20 @@ use Illuminate\Support\Facades\Mail;
 /** To the project manager. */
 final class MailChangeOrderAnswer
 {
+    public function __construct(private readonly StaffAlerts $alerts) {}
+
     public function handle(ChangeOrderAnswered $event): void
     {
         $order = ChangeOrder::query()->with('project')->find($event->changeOrderId);
-        $email = $order?->project->manager?->email;
+        $manager = $order?->project->manager;
 
-        if ($order === null || blank($email)) {
+        if ($order === null || $manager === null) {
             return;
         }
 
-        Mail::to($email)->locale('ar')->queue((new ChangeOrderAnswer($order))->afterCommit());
+        $mail = new ChangeOrderAnswer($order);
+        Mail::to($manager->email)->locale('ar')->queue($mail->afterCommit());
+        $this->alerts->tell([$manager], $mail->headline(), $order->reference.' — '.$order->title,
+            ProjectResource::getUrl('view', ['record' => $order->project], panel: 'admin'));
     }
 }

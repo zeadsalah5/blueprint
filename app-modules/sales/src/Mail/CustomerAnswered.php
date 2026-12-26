@@ -39,7 +39,7 @@ class CustomerAnswered extends Mailable implements ShouldQueue
         ]);
     }
 
-    private function headline(): string
+    public function headline(): string
     {
         return match ($this->kind) {
             ResponseKind::Accepted => 'العميل وافق على عرض السعر',

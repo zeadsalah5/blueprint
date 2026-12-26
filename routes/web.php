@@ -12,6 +12,7 @@ use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\LandingPageController;
 use App\Http\Controllers\PublicSite\LeadController;
 use App\Http\Controllers\PublicSite\PageController;
+use App\Http\Controllers\PublicSite\PriceIndexController;
 use App\Http\Controllers\PublicSite\PricingController;
 use App\Http\Controllers\PublicSite\ProjectController;
 use App\Http\Controllers\PublicSite\QuotationController;
@@ -88,6 +89,11 @@ $public = static function (): void {
     // Both 404 until pricing is published from the panel (phase 07).
     Route::get('/prices', [PricingController::class, 'prices'])->name('prices');
     Route::get('/cost-calculator', [PricingController::class, 'calculator'])->name('calculator');
+
+    // 404 until it is published and there are enough accepted offers.
+    Route::get('/price-index', [PriceIndexController::class, 'show'])->name('price-index');
+    // Inside other people's pages, so no session and no cookie.
+    Route::get('/embed/price-index', [PriceIndexController::class, 'embed'])->withoutMiddleware('web')->middleware('throttle:120,1')->name('price-index.embed');
 
     // Published on its own switch, separately from the two above.
     Route::get('/cost-auditor', CostAuditorController::class)->name('auditor');

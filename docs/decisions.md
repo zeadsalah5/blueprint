@@ -189,6 +189,19 @@
 | 151 | 2026-12-26 | **A starting price is an `Offer` with a minimum, never a fixed `price`** | It is what the page says, and the quote that follows a visit may be higher. No price entered, no offer. |
 | 152 | 2026-12-26 | **New leads ring the panel's bell, through the queue** | Everyone the lead's policy lets open it, and only for leads a visitor sent. The notification carries the reference and the source, no name or number. |
 
+## Phase 13 — notifications and price index
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 153 | 2026-12-26 | **Customers are reached by email and in the portal only. The WhatsApp channel and its contract are deleted** | The owner's decision. Another channel can be added behind `CustomerMessages` without touching the modules. |
+| 154 | 2026-12-26 | **Modules hand `CustomerMessages` a kind and its words; the text, the preference, the log and the sending are its business** | Eleven places each sent mail their own way, with no record of what arrived. |
+| 155 | 2026-12-26 | **Templates are plain text with a fixed list of words; the originals stay in `lang/`** | An editor cannot break a message or put a link of a customer's making in one. Only changed ones are rows. |
+| 156 | 2026-12-26 | **An email's text is fixed when it is queued, and kept encrypted on its log row** | Sending again repeats what was meant, whatever the template says now. It holds private links. |
+| 157 | 2026-12-26 | **Size, level and whole-unit sit on the quotation version, sealed with it** | The lead's size is the customer's guess, and an index needs what was priced. |
+| 158 | 2026-12-26 | **A price index figure needs 10 offers after outliers go; under that nothing but the shortage is stored** | The owner's number. What is not stored cannot be shown by mistake. |
+| 159 | 2026-12-26 | **`pricing` asks `AcceptedOffers`, and `sales` answers** | `sales` already depends on `pricing`. |
+| 160 | 2026-12-26 | **One route may be framed by other sites, and it runs outside the `web` group** | No session means no cookie on somebody else's visitors. |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is

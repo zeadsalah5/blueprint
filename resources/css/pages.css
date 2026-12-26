@@ -216,6 +216,24 @@
   .lv-picked { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--spacing) * 4); margin-top: calc(var(--spacing) * 6); padding: 18px 24px; background: var(--color-ink); color: var(--color-canvas); border-radius: var(--radius-lg); }
 
   /* Material comparison table */
+  /* The price index. One hue, light to dark, because the levels have an order. */
+  .pidx svg { width: 100%; max-width: 520px; height: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
+  .pidx text { font-size: 11px; fill: var(--color-text-muted); }
+  .pidx-grid { stroke: var(--color-border); stroke-width: 1; }
+  .pidx path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .pidx circle { fill: currentColor; stroke: var(--color-surface); stroke-width: 2; }
+  .pidx-1 { color: var(--color-forest-300); }
+  .pidx-2 { color: var(--color-forest-400); }
+  .pidx-3 { color: var(--color-forest-500); }
+  .pidx-4 { color: var(--color-forest-900); }
+  .pidx-key { display: flex; flex-wrap: wrap; gap: calc(var(--spacing) * 2) calc(var(--spacing) * 5); margin: 0; padding: 0; list-style: none; font-size: var(--text-small); }
+  .pidx-key li { display: flex; align-items: center; gap: calc(var(--spacing) * 2); }
+  .pidx-swatch { width: calc(var(--spacing) * 5); height: calc(var(--spacing) * 1); border-radius: var(--radius-xs); background: currentColor; }
+  .pidx-code { overflow-x: auto; padding: calc(var(--spacing) * 4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-small); }
+  .pidx-embed { display: flex; flex-direction: column; gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 4); background: var(--color-canvas); }
+  .pidx-embed p, .pidx-embed dd { margin: 0; }
+  .pidx-embed dd { white-space: nowrap; }
+
   .tblw { overflow-x: auto; border-radius: var(--radius-xl); }
   .mtbl {
     width: 100%; border-collapse: separate; border-spacing: 0;

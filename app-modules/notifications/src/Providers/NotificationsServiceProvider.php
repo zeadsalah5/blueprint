@@ -4,23 +4,34 @@ declare(strict_types=1);
 
 namespace Finishing\Notifications\Providers;
 
-use Finishing\Notifications\Channels\WhatsAppChannel;
-use Finishing\Notifications\Contracts\WhatsAppSender;
-use Finishing\Notifications\Support\UnavailableWhatsApp;
-use Illuminate\Support\Facades\Notification;
+use Finishing\Notifications\Actions\SendCustomerMessage;
+use Finishing\Notifications\Console\PruneNotificationsCommand;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Contracts\StaffAlerts;
+use Finishing\Notifications\Livewire\PortalBell;
+use Finishing\Notifications\Models\MessageLog;
+use Finishing\Notifications\Policies\MessageLogPolicy;
+use Finishing\Notifications\Support\PanelBell;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 
 class NotificationsServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Phase 13 swaps this binding for a Business API driver; nothing that
-        // sends a notification changes (ADR 24).
-        $this->app->bind(WhatsAppSender::class, UnavailableWhatsApp::class);
+        // Email and the portal. Another way out is added behind this, not in the modules.
+        $this->app->bind(CustomerMessages::class, SendCustomerMessage::class);
+        $this->app->bind(StaffAlerts::class, PanelBell::class);
     }
 
     public function boot(): void
     {
-        Notification::extend('whatsapp', fn ($app): WhatsAppChannel => $app->make(WhatsAppChannel::class));
+        if ($this->app->runningInConsole()) {
+            $this->commands([PruneNotificationsCommand::class]);
+        }
+
+        Gate::policy(MessageLog::class, MessageLogPolicy::class);
+        Livewire::component('portal-bell', PortalBell::class);
     }
 }

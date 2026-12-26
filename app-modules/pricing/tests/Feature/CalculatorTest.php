@@ -12,6 +12,8 @@ use Finishing\Crm\Filament\Resources\Pages\EditLead;
 use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Pricing\Actions\CalculateEstimate;
 use Finishing\Pricing\Actions\PublishPricing;
 use Finishing\Pricing\Actions\RenderEstimatePdf;
@@ -20,7 +22,6 @@ use Finishing\Pricing\Data\EstimateInput;
 use Finishing\Pricing\Data\PriceData;
 use Finishing\Pricing\Filament\Pages\PricingSettingsPage;
 use Finishing\Pricing\Livewire\CostCalculator;
-use Finishing\Pricing\Mail\EstimateReady;
 use Finishing\Pricing\Models\Estimate;
 use Finishing\Pricing\Models\EstimateTemplate;
 use Finishing\Pricing\Settings\PricingSettings;
@@ -268,8 +269,9 @@ it('mails the pdf to someone who gave an address', function (): void {
     app(PublishPricing::class)->handle(true);
     unlocked('mona@example.test');
 
-    Mail::assertQueued(EstimateReady::class, static fn (EstimateReady $mail): bool => $mail->hasTo('mona@example.test')
-        && count($mail->attachments()) === 1);
+    $mail = Messages::mail(MessageKind::EstimateReady);
+    expect($mail->hasTo('mona@example.test'))->toBeTrue()->and($mail->attachments())->toHaveCount(1)
+        ->and($mail->render())->toContain('104,400', Lead::query()->sole()->reference);
 });
 
 it('renders the pdf in both languages, with the arabic font inside', function (string $locale): void {

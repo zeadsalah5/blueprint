@@ -19,5 +19,8 @@ class LeadDealData extends Data
         public ?int $assignedTo,
         /** The visit is booked, or an earlier quotation already went out. */
         public bool $canBeQuoted,
+        /** As the customer wrote them, if they did. */
+        public ?int $sizeSqm = null,
+        public ?int $finishingLevelId = null,
     ) {}
 }

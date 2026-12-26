@@ -6,13 +6,14 @@ use Finishing\Crm\Enums\LeadStatus;
 use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Sales\Actions\RenderQuotationPdf;
 use Finishing\Sales\Actions\ReviseQuotation;
 use Finishing\Sales\Actions\SendQuotation;
 use Finishing\Sales\Enums\QuotationStatus;
 use Finishing\Sales\Livewire\QuotationPage;
 use Finishing\Sales\Mail\CustomerAnswered;
-use Finishing\Sales\Mail\QuotationReady;
 use Finishing\Sales\Models\Quotation;
 use Finishing\Sales\Models\QuotationResponse;
 use Finishing\Sales\Models\QuotationVersion;
@@ -174,10 +175,10 @@ it('counts the customer opening it, not staff, and adds up the time', function (
 it('emails the customer the link', function (): void {
     $version = offered();
 
-    Mail::assertQueued(QuotationReady::class, fn (QuotationReady $mail): bool => $mail->hasTo('client@example.test')
-        && $mail->locale === 'ar'
-        && str_contains($mail->render(), $version->quotation->reference)
-        && str_contains(html_entity_decode($mail->render()), QuotationLink::for($version->quotation)));
+    $mail = Messages::mail(MessageKind::QuotationSent);
+    expect($mail->hasTo('client@example.test'))->toBeTrue()
+        ->and($mail->locale)->toBe('ar')
+        ->and(html_entity_decode($mail->render()))->toContain($version->quotation->reference, QuotationLink::for($version->quotation), __('quotation.mail.private'));
 });
 
 it('draws a PDF of any version, old ones included', function (): void {

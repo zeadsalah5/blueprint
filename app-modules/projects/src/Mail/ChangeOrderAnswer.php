@@ -35,7 +35,7 @@ class ChangeOrderAnswer extends Mailable implements ShouldQueue
         ]);
     }
 
-    private function headline(): string
+    public function headline(): string
     {
         return $this->order->status === ChangeOrderStatus::Rejected ? 'العميل رفض أمر التغيير' : 'العميل وافق على أمر التغيير';
     }

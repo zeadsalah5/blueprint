@@ -54,6 +54,10 @@
 .fa-file { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
 /* The client portal */
+.fa-top-end { display: flex; align-items: center; }
+.fa-bell { position: relative; }
+.fa-count { position: absolute; inset-block-start: calc(var(--spacing) * 1); inset-inline-start: 50%; min-width: calc(var(--spacing) * 5); padding-inline: calc(var(--spacing) * 1); border-radius: var(--radius-xl); background: var(--color-error); color: var(--color-canvas); font-size: var(--text-caption); font-weight: 700; line-height: calc(var(--spacing) * 5); text-align: center; }
+.fa-pages { display: flex; justify-content: space-between; color: var(--color-brand); }
 .fa-wide { max-width: var(--width-portal); }
 .fa-gap { gap: calc(var(--spacing) * 9); }
 .fa-text { white-space: pre-line; overflow-wrap: anywhere; }

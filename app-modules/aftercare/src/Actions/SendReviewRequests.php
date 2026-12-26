@@ -6,14 +6,15 @@ namespace Finishing\Aftercare\Actions;
 
 use Carbon\CarbonImmutable;
 use Finishing\Aftercare\Enums\AftercareFeature;
-use Finishing\Aftercare\Mail\ReviewInvitation;
 use Finishing\Aftercare\Models\ReviewRequest;
 use Finishing\Aftercare\Settings\AftercareSettings;
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Support\MailReadiness;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Data\OutgoingMessage;
+use Finishing\Notifications\Enums\MessageKind;
 use Finishing\Projects\Contracts\ProjectDirectory;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * Asks each customer once for a Google review, a few days after the handover.
@@ -30,6 +31,7 @@ final class SendReviewRequests implements Action
         private readonly ProjectDirectory $projects,
         private readonly AftercareSettings $settings,
         private readonly MailReadiness $mail,
+        private readonly CustomerMessages $messages,
     ) {}
 
     public function handle(): int
@@ -49,12 +51,14 @@ final class SendReviewRequests implements Action
             }
 
             // Written down first, in the row that can exist once.
-            $sent += DB::transaction(static function () use ($project, $link): int {
+            $sent += DB::transaction(function () use ($project, $link): int {
                 if (! ReviewRequest::query()->createOrFirst(['project_id' => $project->id])->wasRecentlyCreated) {
                     return 0;
                 }
 
-                Mail::to((string) $project->customerEmail)->locale('ar')->queue((new ReviewInvitation($project->customerName, (string) $link))->afterCommit());
+                $this->messages->send(new OutgoingMessage(MessageKind::ReviewInvitation, $project->customerEmail, [
+                    'name' => $project->customerName, 'brand' => (string) __('brand', [], 'ar'),
+                ], $project->customerId, (string) $link));
 
                 return 1;
             });

@@ -70,6 +70,9 @@
         @if ($list->sections !== [])
             <p class="t-small t-muted" style="margin: 0">{{ __('calc.rangeNote') }}</p>
         @endif
+        @if ($hasIndex)
+            <p style="margin: 0"><a class="link" href="{{ lroute('price-index') }}">{{ __('prices.indexLink') }}</a></p>
+        @endif
     </section>
 
     @if ($hasCalculator)

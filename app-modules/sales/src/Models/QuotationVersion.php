@@ -22,6 +22,9 @@ use Illuminate\Support\Carbon;
  * @property int $subtotal
  * @property int $tax
  * @property int $total
+ * @property int|null $size_sqm
+ * @property int|null $finishing_level_id
+ * @property bool $is_whole_unit
  * @property Carbon|null $sent_at
  * @property Carbon|null $expires_at
  * @property-read Quotation $quotation
@@ -32,7 +35,7 @@ class QuotationVersion extends Model
     use SealedOnceSent;
 
     /** @var list<string> */
-    protected $fillable = ['number', 'note', 'tax_rate', 'subtotal', 'tax', 'total', 'sent_at', 'expires_at'];
+    protected $fillable = ['number', 'note', 'tax_rate', 'subtotal', 'tax', 'total', 'sent_at', 'expires_at', 'size_sqm', 'finishing_level_id', 'is_whole_unit'];
 
     /**
      * @return array<string, string>
@@ -45,6 +48,8 @@ class QuotationVersion extends Model
             'subtotal' => 'integer',
             'tax' => 'integer',
             'total' => 'integer',
+            'size_sqm' => 'integer',
+            'is_whole_unit' => 'boolean',
             'sent_at' => 'datetime',
             'expires_at' => 'datetime',
         ];

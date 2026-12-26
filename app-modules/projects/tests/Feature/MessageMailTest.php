@@ -3,9 +3,10 @@
 declare(strict_types=1);
 
 use Finishing\Core\Enums\PanelFeature;
+use Finishing\Notifications\Enums\MessageKind;
+use Finishing\Notifications\Tests\Support as Messages;
 use Finishing\Projects\Actions\MarkMessagesRead;
 use Finishing\Projects\Actions\PostMessage;
-use Finishing\Projects\Mail\MessageForCustomer;
 use Finishing\Projects\Mail\MessageForManager;
 use Finishing\Projects\Tests\Support;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -40,15 +41,15 @@ it('tells the customer while the portal is open', function (): void {
     $project = Support::started();
     $post = app(PostMessage::class);
     $post->handle($project, Support::manager($project), 'أهلًا');
-    Mail::assertNotQueued(MessageForCustomer::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 
     Feature::for(null)->activate(PanelFeature::ClientPortal->value);
     app(MarkMessagesRead::class)->handle($project, byCustomer: true);
     $post->handle($project, Support::manager($project), 'ميعاد التسليم اتحدد');
     $post->handle($project, Support::manager($project), 'يوم الخميس');
-    Mail::assertQueued(MessageForCustomer::class, 1);
-    Mail::assertQueued(MessageForCustomer::class, fn (MessageForCustomer $mail): bool => $mail->hasTo((string) $project->customer->email));
-    (new MessageForCustomer($project))->assertSeeInHtml('/portal/projects/'.$project->ulid)->assertDontSeeInHtml('ميعاد التسليم');
+    $mail = Messages::mail(MessageKind::ProjectMessage);
+    expect($mail->hasTo((string) $project->customer->email))->toBeTrue();
+    $mail->assertSeeInHtml('/portal/projects/'.$project->ulid)->assertDontSeeInHtml('ميعاد التسليم');
 });
 
 it('writes to nobody who cannot be reached', function (): void {
@@ -61,5 +62,5 @@ it('writes to nobody who cannot be reached', function (): void {
     app(PostMessage::class)->handle($project, $project->customer, 'سؤال');
     app(PostMessage::class)->handle($project->refresh(), $manager, 'رد');
     Mail::assertNotQueued(MessageForManager::class);
-    Mail::assertNotQueued(MessageForCustomer::class);
+    expect(Messages::aboutProjects())->toBeEmpty();
 });

@@ -10,14 +10,17 @@ use Finishing\Crm\Actions\SubmitLead;
 use Finishing\Crm\Data\LeadAttribution;
 use Finishing\Crm\Data\LeadSubmission;
 use Finishing\Crm\Enums\LeadSource;
+use Finishing\Notifications\Contracts\CustomerMessages;
+use Finishing\Notifications\Data\OutgoingMessage;
+use Finishing\Notifications\Enums\MessageKind;
 use Finishing\Pricing\Data\EstimateContact;
 use Finishing\Pricing\Data\EstimateInput;
 use Finishing\Pricing\Events\EstimateSaved;
-use Finishing\Pricing\Mail\EstimateReady;
 use Finishing\Pricing\Models\Estimate;
+use Finishing\Pricing\Support\EstimatePaper;
+use Finishing\Pricing\Support\PriceText;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Mail;
 use InvalidArgumentException;
 
 /**
@@ -35,6 +38,7 @@ final class RequestEstimate implements Action
     public function __construct(
         private readonly CalculateEstimate $calculate,
         private readonly SubmitLead $submit,
+        private readonly CustomerMessages $messages,
     ) {}
 
     public function handle(
@@ -106,7 +110,11 @@ final class RequestEstimate implements Action
         Event::dispatch($event);
 
         if ($lead->email !== null) {
-            Mail::to($lead->email)->locale($locale)->queue(new EstimateReady($estimate, $lead->name));
+            $this->messages->send(new OutgoingMessage(MessageKind::EstimateReady, $lead->email, [
+                'name' => $lead->name,
+                'range' => PriceText::range($estimate->total_min, $estimate->total_max, $locale),
+                'reference' => $estimate->lead_reference,
+            ], customerId: $lead->customer_id, locale: $locale, paper: EstimatePaper::class, paperId: $estimate->id));
         }
 
         return $estimate;

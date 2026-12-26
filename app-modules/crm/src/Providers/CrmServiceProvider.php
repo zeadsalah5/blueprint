@@ -10,6 +10,7 @@ use Finishing\Crm\Contracts\LeadDeals;
 use Finishing\Crm\Contracts\LeadEstimates;
 use Finishing\Crm\Contracts\LeadQuotations;
 use Finishing\Crm\Events\LeadReceived;
+use Finishing\Crm\Listeners\AnswerNewLead;
 use Finishing\Crm\Listeners\NotifyStaffOfLead;
 use Finishing\Crm\Livewire\QuoteWizard;
 use Finishing\Crm\Models\EngineerSlot;
@@ -65,5 +66,6 @@ class CrmServiceProvider extends ServiceProvider
         Gate::policy(EngineerSlot::class, EngineerSlotPolicy::class);
 
         Event::listen(LeadReceived::class, NotifyStaffOfLead::class);
+        Event::listen(LeadReceived::class, AnswerNewLead::class);
     }
 }
