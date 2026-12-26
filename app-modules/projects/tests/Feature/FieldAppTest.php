@@ -135,7 +135,7 @@ it('gives the phone a page to keep that says nothing about anybody', function ()
     Livewire::flushState();
     get('/field/app')->assertOk()->assertDontSee($supervisor->name)->assertDontSee(session()->token());
     getJson('/field/data')->assertOk()->assertExactJson([
-        'user' => ['id' => $supervisor->ulid, 'name' => $supervisor->name], 'projects' => [],
+        'user' => ['id' => $supervisor->ulid, 'name' => $supervisor->name], 'projects' => [], 'visits' => [],
     ]);
 });
 

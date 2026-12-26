@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\MaintenancePhotoController;
 use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\ProjectPhotoController;
 use App\Http\Controllers\PublicSite\AreaController;
@@ -17,9 +18,12 @@ use App\Http\Controllers\PublicSite\QuotationController;
 use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
+use App\Http\Controllers\PublicSite\StopRemindersController;
 use App\Http\Controllers\PublicSite\ThankYouController;
+use App\Http\Controllers\PublicSite\WarrantyController;
 use App\Http\Controllers\RealtimeController;
 use App\Http\Middleware\SetLocale;
+use Finishing\Aftercare\Support\MaintenanceFiles;
 use Finishing\Core\Support\Locales;
 use Finishing\Projects\Support\PhotoFiles;
 use Illuminate\Support\Facades\Route;
@@ -107,6 +111,13 @@ $public = static function (): void {
     Route::get('/q/{quotation}', QuotationController::class)
         ->middleware(['signed', 'throttle:60,1'])
         ->name('quotation');
+
+    // Printed on paper as a QR code: this address never changes.
+    Route::get('/warranty/{warranty}', WarrantyController::class)->middleware('throttle:60,1')->name('warranty');
+
+    Route::match(['get', 'post'], '/reminders/{customer}/stop', StopRemindersController::class)
+        ->middleware(['signed', 'throttle:20,1'])
+        ->name('stop-reminders');
 };
 
 // Both guards are read by the channel's own rule, so there is no auth middleware.
@@ -115,6 +126,8 @@ Route::get('/live/{channel}', RealtimeController::class)->middleware('throttle:6
 Route::get('/project-photo/{photo:ulid}/{size}', ProjectPhotoController::class)
     ->whereIn('size', PhotoFiles::SIZES)->name('project-photo');
 Route::get('/payment-proof/{proof:ulid}', PaymentProofController::class)->name('payment-proof');
+Route::get('/maintenance-photo/{photo:ulid}/{size}', MaintenancePhotoController::class)
+    ->whereIn('size', MaintenanceFiles::SIZES)->name('maintenance-photo');
 
 foreach (Locales::SUPPORTED as $locale) {
     Route::middleware(SetLocale::class.':'.$locale)
