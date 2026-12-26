@@ -14,6 +14,14 @@ enum ProjectProblem: string
     case AlreadyAnswered = 'already_answered';
     case NotYours = 'not_yours';
     case Empty = 'empty';
+    case RequestClosed = 'request_closed';
+    case TooMuch = 'too_much';
+    case HasPayments = 'has_payments';
+    case AlreadyReviewed = 'already_reviewed';
+    case NotYet = 'not_yet';
+    case Unreadable = 'unreadable';
+    case TooManyProofs = 'too_many_proofs';
+    case NoWayToPay = 'no_way_to_pay';
 
     public function message(): string
     {

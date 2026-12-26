@@ -71,7 +71,7 @@ Dec 1, 2026 · @zead
 | الذكاء الاصطناعي | Laravel AI SDK | مستقل عن مزود معين، فتقدر تغيّر المزود من غير ما تعدّل الكود |
 | API | Laravel Sanctum + JSON:API Resources | جاهز لتطبيق موبايل وتكاملات |
 | واتساب | WhatsApp Business Cloud API | إشعارات وتأكيد حجوزات |
-| الدفع (V2) | Paymob أو Fawry | دفع أونلاين للمقدمات والدفعات |
+| الدفع | كاش وتحويل وInstaPay وشيك | الحسابات تسجّل وتأكد. من غير بوابة دفع (ADR 137) |
 | الجودة | Pest 4 + Larastan (level 8) + Pint + Rector | اختبارات وفحص كود تلقائي |
 | المراقبة | Laravel Nightwatch أو Sentry + Laravel Pulse | تنبيهات أخطاء وأداء |
 | النسخ الاحتياطي | **نسخ هوستنجر + تصدير SQL مجدول بـ PHP** (ADR 23) | `spatie/laravel-backup` بينادي `mysqldump` عبر `proc_open` المقفولة |
@@ -539,9 +539,9 @@ Implement the projects module, the /portal panel and the /field panel.
 
 ```
 Implement payments and invoices in the projects module.
-- payment_milestones linked to phases; invoice issued when a milestone is due.
-- Online payment via a PaymentGateway contract with a Paymob driver first (Fawry later);
-  webhooks verified and idempotent; manual payments (cash/transfer) recorded by finance role.
+- payment_milestones linked to phases; finance issues a payment request when one is ready.
+- No payment gateway (ADR 137): payments are recorded by the finance role, and a customer's
+  transfer picture counts once finance confirms it.
 - Customer sees balance, paid, due and receipts in the portal. Overdue reminders.
 - Be ready for Egyptian e-invoicing (ETA) later: keep invoice data structured, not just PDFs.
 ```

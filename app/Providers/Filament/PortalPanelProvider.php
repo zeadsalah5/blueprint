@@ -61,6 +61,8 @@ class PortalPanelProvider extends PanelProvider
                 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('project');
                 Route::get('/projects/{project}/{kind}.pdf', [ProjectController::class, 'document'])
                     ->whereIn('kind', ['contract', 'quotation'])->middleware('throttle:20,1')->name('document');
+                Route::get('/projects/{project}/{kind}/{paper}.pdf', [ProjectController::class, 'paper'])
+                    ->whereIn('kind', ['request', 'receipt'])->middleware('throttle:20,1')->name('payment-paper');
             })
             ->middleware([
                 EncryptCookies::class,

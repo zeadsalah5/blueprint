@@ -31,7 +31,8 @@ final class ContractBook implements SignedContracts
             signedTotal: $contract->total,
             extras: (int) $contract->addenda()->sum('amount'),
             payments: array_values($contract->payments->map(static fn (ContractMilestone $row): array => [
-                'name' => $row->name, 'amount' => $row->amount, 'extra' => $row->addendum_id !== null,
+                'ulid' => $row->ulid, 'name' => $row->name, 'amount' => $row->amount, 'extra' => $row->addendum_id !== null,
+                'tax_rate' => $row->addendum_id === null ? $contract->version->tax_rate : null,
             ])->all()),
         );
     }

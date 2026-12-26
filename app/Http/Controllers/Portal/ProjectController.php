@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
+use Finishing\Projects\Actions\RenderPaymentRequestPdf;
+use Finishing\Projects\Actions\RenderReceiptPdf;
 use Finishing\Projects\Models\Project;
+use Finishing\Projects\Support\CustomerPayments;
 use Finishing\Projects\Support\ProjectAccess;
 use Finishing\Sales\Contracts\SignedContracts;
 use Illuminate\Contracts\View\View;
@@ -37,9 +40,31 @@ class ProjectController extends Controller
         $pdf = $kind === 'contract' ? $contracts->contractPdf($found->contract_id) : $contracts->quotationPdf($found->contract_id);
         abort_if($pdf === null, 404);
 
-        return response($pdf, 200, [
+        return self::pdf($pdf, $kind.'-'.strtolower($found->contract_reference).'.pdf');
+    }
+
+    /** A payment request that still stands, or a receipt. */
+    public function paper(string $project, string $kind, string $paper, RenderPaymentRequestPdf $requests, RenderReceiptPdf $receipts): Response
+    {
+        abort_unless(CustomerPayments::areOpen(), 404);
+        $found = $this->mine()->where('ulid', $project)->firstOrFail();
+
+        if ($kind === 'request') {
+            $request = $found->paymentRequests()->standing()->where('ulid', $paper)->firstOrFail();
+
+            return self::pdf($requests->handle($request), RenderPaymentRequestPdf::fileName($request));
+        }
+
+        $payment = $found->payments()->where('ulid', $paper)->firstOrFail();
+
+        return self::pdf($receipts->handle($payment), RenderReceiptPdf::fileName($payment));
+    }
+
+    private static function pdf(string $bytes, string $name): Response
+    {
+        return response($bytes, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="'.$kind.'-'.strtolower($found->contract_reference).'.pdf"',
+            'Content-Disposition' => 'attachment; filename="'.$name.'"',
             'Cache-Control' => 'private, no-store',
         ]);
     }

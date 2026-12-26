@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\ProjectPhotoController;
 use App\Http\Controllers\PublicSite\AreaController;
 use App\Http\Controllers\PublicSite\BlogController;
@@ -113,6 +114,7 @@ Route::get('/live/{channel}', RealtimeController::class)->middleware('throttle:6
 
 Route::get('/project-photo/{photo:ulid}/{size}', ProjectPhotoController::class)
     ->whereIn('size', PhotoFiles::SIZES)->name('project-photo');
+Route::get('/payment-proof/{proof:ulid}', PaymentProofController::class)->name('payment-proof');
 
 foreach (Locales::SUPPORTED as $locale) {
     Route::middleware(SetLocale::class.':'.$locale)

@@ -56,6 +56,10 @@
 .fa-text { white-space: pre-line; overflow-wrap: anywhere; }
 .fa-day { font-size: var(--text-small); font-weight: 600; color: var(--color-ink); }
 .fa-card.is-waiting { border-color: var(--color-brand); }
+/* Links land on it, and the bar at the top would cover its title. */
+#payments { scroll-margin-block-start: calc(var(--spacing) * 20); }
+.fa-copy { overflow-wrap: anywhere; font-weight: 600; user-select: all; }
+.fa-receipt { align-items: center; min-height: var(--size-touch); color: var(--color-brand); text-decoration: underline; }
 .fa-total { padding-block-start: calc(var(--spacing) * 2); border-block-start: 1px solid var(--color-border); }
 .fa-chat { display: flex; flex-direction: column; gap: calc(var(--spacing) * 3); }
 .fa-line { align-self: flex-start; max-width: 85%; padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }

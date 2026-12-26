@@ -7,11 +7,14 @@ use Finishing\Crm\Events\LeadReceived;
 use Finishing\Projects\Events\ChangeOrderAnswered;
 use Finishing\Projects\Events\ChangeOrderProposed;
 use Finishing\Projects\Events\MessagePosted;
+use Finishing\Projects\Events\PaymentChanged;
 use Finishing\Projects\Events\ProjectChanged;
+use Finishing\Sales\Events\ContractExtended;
 use Finishing\Sales\Events\ContractSigned;
 use Finishing\Sales\Events\QuotationAnswered;
 use Finishing\Sales\Events\QuotationSent;
 use Illuminate\Support\Facades\Event;
+use Spatie\LaravelSettings\Events\SavingSettings;
 
 /** Registered by a provider and found by discovery too, a listener runs twice: two emails, two jobs. */
 it('runs each listener once', function (string $event, int $listeners): void {
@@ -22,6 +25,9 @@ it('runs each listener once', function (string $event, int $listeners): void {
     [QuotationSent::class, 1],
     [QuotationAnswered::class, 1],
     [ContractSigned::class, 2],
+    [ContractExtended::class, 1],
+    [PaymentChanged::class, 1],
+    [SavingSettings::class, 1],
     [ProjectChanged::class, 1],
     [MessagePosted::class, 1],
     [ChangeOrderProposed::class, 1],
