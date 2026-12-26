@@ -15,6 +15,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
 
 /** The site supervisor's app: its page, what makes it installable, and its data. */
@@ -54,6 +55,7 @@ class FieldAppController extends Controller
     public function worker(): Response
     {
         $assets = array_map(Vite::asset(...), ['resources/css/app.css', 'resources/css/field.css', 'resources/js/field.js']);
+        array_push($assets, ...self::imported('resources/js/field.js'));
 
         // Asked for here because the browser only fetches a font once it has drawn
         // with it, and by then the connection may be gone.
@@ -65,6 +67,29 @@ class FieldAppController extends Controller
             ->view('field.worker', ['assets' => $assets, 'version' => substr(hash('sha256', implode('', $assets)), 0, 12)])
             ->header('Content-Type', 'text/javascript; charset=utf-8')
             ->header('Cache-Control', 'no-cache');
+    }
+
+    /**
+     * Files the script itself loads. Missing one of them, the app does not open without a connection.
+     *
+     * @return list<string>
+     */
+    private static function imported(string $entry): array
+    {
+        $files = File::exists(public_path('build/manifest.json')) ? File::json(public_path('build/manifest.json')) : [];
+        $found = [];
+        $queue = $files[$entry]['imports'] ?? [];
+
+        while (($name = array_shift($queue)) !== null) {
+            $path = '/build/'.$files[$name]['file'];
+
+            if (! in_array($path, $found, true)) {
+                $found[] = $path;
+                array_push($queue, ...($files[$name]['imports'] ?? []));
+            }
+        }
+
+        return $found;
     }
 
     public function manifest(): JsonResponse

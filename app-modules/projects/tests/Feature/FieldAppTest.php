@@ -12,6 +12,7 @@ use Finishing\Projects\Field\FieldHandlers;
 use Finishing\Projects\Models\FieldSubmission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Livewire\Livewire;
@@ -158,4 +159,17 @@ it('does not exist until the owner opens it', function (): void {
     foreach (['/field', '/field/app', '/field/login', '/field/sw.js'] as $path) {
         get($path)->assertNotFound();
     }
+});
+
+it('keeps every script the app needs, those it imports too', function (): void {
+    actingAs(User::factory()->role(StaffRole::SiteSupervisor)->create());
+    $path = public_path('build/manifest.json');
+    File::shouldReceive('exists')->with($path)->andReturnTrue();
+    File::shouldReceive('json')->with($path)->andReturn([
+        'resources/js/field.js' => ['file' => 'assets/field.js', 'imports' => ['_a.js']],
+        '_a.js' => ['file' => 'assets/a.js', 'imports' => ['_b.js']],
+        '_b.js' => ['file' => 'assets/b.js', 'imports' => ['_a.js']],
+    ]);
+
+    get('/field/sw.js')->assertOk()->assertSee('/build/assets/a.js', false)->assertSee('/build/assets/b.js', false);
 });
