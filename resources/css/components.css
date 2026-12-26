@@ -1151,6 +1151,9 @@
   .doc-h { background: var(--color-surface); border-block-end: 1px solid var(--color-border); }
   .doc-in { justify-content: space-between; min-height: var(--size-header-compact); gap: 16px; }
   .doc { padding-block: 40px 80px; }
+  .wr { gap: 24px; max-width: 640px; }
+  .wr .card { padding: 20px; }
+  .wr-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 12px; border-block-start: 1px solid var(--color-border); }
   .qt { display: flex; flex-direction: column; gap: 28px; }
   .qt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
   .qt-sec, .qt-sum { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }

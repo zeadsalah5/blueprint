@@ -16,6 +16,7 @@ const bar = document.getElementById('bar');
 
 let me = null;
 let projects = [];
+let visits = [];
 let waiting = [];
 let state = 'idle';
 let photos = [];
@@ -41,6 +42,8 @@ function fill(node, values) {
     return node;
 }
 
+const keep = () => store.keep('data', { user: me, projects, visits });
+
 /* ------------------------------------------------------------- connection */
 async function connect() {
     let response;
@@ -61,12 +64,13 @@ async function connect() {
         return 'offline';
     }
 
-    const before = JSON.stringify([me, projects]);
+    const before = JSON.stringify([me, projects, visits]);
     me = answer.user;
     projects = answer.projects;
-    await store.keep('data', { user: me, projects });
+    visits = answer.visits ?? [];
+    await keep();
 
-    if (before !== JSON.stringify([me, projects]) && route().name !== 'form') {
+    if (before !== JSON.stringify([me, projects, visits]) && !typing()) {
         draw();
     }
 
@@ -79,6 +83,13 @@ const outbox = new Outbox({
     // The list here is older than what was just sent. Without this the app would
     // ask for a check-in that has already been recorded.
     async recorded(entry) {
+        if (entry.kind === 'visit') {
+            visits = visits.filter((one) => one.id !== entry.data.visit);
+            await keep();
+
+            return;
+        }
+
         const project = projects.find((one) => one.id === entry.data.project);
 
         if (!project) {
@@ -99,15 +110,14 @@ const outbox = new Outbox({
             }
         }
 
-        await store.keep('data', { user: me, projects });
+        await keep();
     },
     changed(now) {
         state = now.state;
         waiting = now.items;
         drawBar();
 
-        // Never redraw a form somebody is typing in.
-        if (route().name !== 'form') {
+        if (!typing()) {
             draw();
         }
     },
@@ -121,7 +131,16 @@ function route() {
         return { name: 'waiting' };
     }
 
+    if (name === 'visit') {
+        return { name: 'visit', id };
+    }
+
     return name === 'project' ? { name: form ? 'form' : 'project', id, form } : { name: 'home' };
+}
+
+/** Never redraw a form somebody is typing in. */
+function typing() {
+    return route().name === 'form' || (route().name === 'visit' && screen.querySelector('form') !== null);
 }
 
 function drawBar() {
@@ -166,7 +185,23 @@ function drawHome() {
     const view = stamp('home');
     const list = view.querySelector('[data-list]');
     fill(view, { hello: me ? say('hello', { name: me.name }) : say('app') });
-    view.querySelector('[data-empty]').hidden = projects.length > 0;
+    view.querySelector('[data-empty]').hidden = projects.length > 0 || visits.length > 0;
+    view.querySelector('[data-visits-title]').hidden = visits.length === 0;
+    view.querySelector('[data-projects-title]').hidden = visits.length === 0 || projects.length === 0;
+
+    for (const visit of visits) {
+        const card = stamp('visit-card');
+        const closed = isClosed(visit);
+        card.href = closed ? '#/waiting' : `#/visit/${visit.id}`;
+        card.querySelector('[data-urgent]').hidden = !visit.urgent;
+        fill(card, {
+            category: visit.category,
+            when: when(visit),
+            who: [visit.name, visit.place].filter(Boolean).join(' — '),
+            state: closed ? say('visitKept') : null,
+        });
+        view.querySelector('[data-visits]').append(card);
+    }
 
     for (const project of projects) {
         const card = stamp('project-card');
@@ -182,6 +217,40 @@ function drawHome() {
         card.querySelector('[data-meter]').value = progress;
         list.append(card);
     }
+
+    return view;
+}
+
+/** Closed on this phone, whether or not the server has heard yet. */
+const isClosed = (visit) => waiting.some((entry) => entry.kind === 'visit' && entry.data.visit === visit.id && !entry.refused);
+
+function when(visit) {
+    const on = new Date(visit.startsAt).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' });
+
+    return say('visitWindow', { day: on, from: time(visit.startsAt), to: time(visit.endsAt) });
+}
+
+function drawVisit(visit) {
+    const view = stamp('visit');
+    const phone = view.querySelector('[data-phone]');
+    view.dataset.visit = visit.id;
+    fill(view, { category: visit.category, when: when(visit), name: visit.name, place: visit.place, instructions: visit.instructions, description: visit.description });
+    phone.hidden = !visit.phone;
+    phone.href = `tel:${visit.phone}`;
+    phone.textContent = visit.phone ?? '';
+
+    // Not kept on the phone: with no connection the words are still there.
+    view.querySelector('[data-before]').append(...visit.photos.map((url) => {
+        const picture = document.createElement('div');
+        const image = new Image();
+        picture.className = 'fa-photo';
+        image.alt = '';
+        image.onerror = () => picture.remove();
+        image.src = url;
+        picture.append(image);
+
+        return picture;
+    }));
 
     return view;
 }
@@ -253,10 +322,13 @@ function drawWaiting() {
 function draw() {
     const at = route();
     const project = projects.find((one) => one.id === at.id);
+    const visit = visits.find((one) => one.id === at.id);
     let view;
 
     if (at.name === 'waiting') {
         view = drawWaiting();
+    } else if (at.name === 'visit' && visit && !isClosed(visit)) {
+        view = drawVisit(visit);
     } else if (project && at.name === 'project') {
         view = drawProject(project);
     } else if (project && at.name === 'form' && document.getElementById(`t-form-${at.form}`)) {
@@ -313,12 +385,13 @@ async function choosePhotos(input) {
 
 /* ----------------------------------------------------------------- saving */
 async function submit(form) {
+    const visit = visits.find((one) => one.id === form.dataset.visit);
     const project = projects.find((one) => one.id === form.dataset.project);
     const error = form.querySelector('[data-error]');
     const button = form.querySelector('[type="submit"]');
     const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
-    const with_ = { user: me.id, label: project.name };
-    const base = { project: project.id, at: new Date().toISOString(), day: today() };
+    const with_ = { user: me.id, label: (visit ?? project).name };
+    const base = { ...(visit ? { visit: visit.id } : { project: project.id }), at: new Date().toISOString(), day: today() };
     const kind = form.dataset.kind;
     let main;
 
@@ -339,7 +412,7 @@ async function submit(form) {
         main = item(kind, { ...base, ...values }, with_);
     }
 
-    const attached = photos.map((photo, index) => item('photo', { project: project.id, parent: main.id, position: index }, { ...with_, file: photo.blob, needs: main.id }));
+    const attached = photos.map((photo, index) => item(visit ? 'visit_photo' : 'photo', { ...(visit ? {} : { project: project.id }), parent: main.id, position: index }, { ...with_, file: photo.blob, needs: main.id }));
     button.disabled = true;
 
     try {
@@ -354,7 +427,7 @@ async function submit(form) {
     }
 
     clearPhotos();
-    location.hash = `#/project/${project.id}`;
+    location.hash = visit ? '#/' : `#/project/${project.id}`;
 }
 
 async function signOut() {
@@ -436,6 +509,7 @@ async function start() {
     const last = await store.kept('data');
     me = last?.user ?? null;
     projects = last?.projects ?? [];
+    visits = last?.visits ?? [];
     await outbox.tell();
     draw();
     outbox.now();

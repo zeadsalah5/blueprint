@@ -1,4 +1,5 @@
 @php
+    use Finishing\Aftercare\Support\AftercareAccess;
     use Finishing\Core\ValueObjects\Money;
     use Finishing\Projects\Support\CustomerPayments;
 
@@ -63,6 +64,10 @@
 
     @if (CustomerPayments::areOpen())
         <livewire:portal-payments :project="$project" wire:key="payments" />
+    @endif
+
+    @if (AftercareAccess::isOpen())
+        <livewire:portal-aftercare :project-id="$project->id" wire:key="aftercare" />
     @endif
 
     <section class="fa-stack" aria-labelledby="feed">

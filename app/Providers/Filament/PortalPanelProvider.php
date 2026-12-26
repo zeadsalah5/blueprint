@@ -6,6 +6,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Portal\Auth\Login;
 use App\Http\Controllers\Portal\ProjectController;
+use App\Http\Controllers\Portal\WarrantyController;
 use App\Http\Middleware\EndStaleCustomerSession;
 use App\Http\Middleware\RequireFeature;
 use Filament\Enums\ThemeMode;
@@ -63,6 +64,7 @@ class PortalPanelProvider extends PanelProvider
                     ->whereIn('kind', ['contract', 'quotation'])->middleware('throttle:20,1')->name('document');
                 Route::get('/projects/{project}/{kind}/{paper}.pdf', [ProjectController::class, 'paper'])
                     ->whereIn('kind', ['request', 'receipt'])->middleware('throttle:20,1')->name('payment-paper');
+                Route::get('/projects/{project}/warranty/{warranty}.pdf', WarrantyController::class)->middleware('throttle:20,1')->name('warranty');
             })
             ->middleware([
                 EncryptCookies::class,

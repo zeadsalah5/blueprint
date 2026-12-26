@@ -9,7 +9,7 @@
 
     $locale = app()->getLocale();
     $words = collect(['app', 'hello', 'offline', 'signedOut', 'signedOutWaiting', 'refusedCount', 'sending', 'waitingCount',
-        'checkedIn', 'notCheckedIn', 'reported', 'kept', 'label', 'kind.check_in', 'kind.report', 'kind.photo', 'kind.issue', 'kind.material',
+        'checkedIn', 'notCheckedIn', 'reported', 'kept', 'label', 'kind.check_in', 'kind.report', 'kind.photo', 'kind.issue', 'kind.material', 'kind.visit', 'kind.visit_photo', 'visitKept', 'visitWindow',
         'tooManyPhotos', 'badPhoto', 'emptyReport', 'notKept', 'signOutWaiting', 'signOutOffline', 'discardSure'])
         ->mapWithKeys(fn (string $key): array => [$key => __('field.'.$key)]);
 @endphp
@@ -44,9 +44,60 @@
     <template id="t-home">
         <section class="fa-stack">
             <h1 class="fa-title" tabindex="-1" data-text="hello"></h1>
+            <h2 class="fa-sub" data-visits-title>{{ __('field.visits') }}</h2>
+            <div class="fa-stack" data-visits></div>
+            <h2 class="fa-sub" data-projects-title>{{ __('field.projects') }}</h2>
             <p class="fa-empty" data-empty>{{ __('field.noProjects') }}</p>
             <div class="fa-stack" data-list></div>
         </section>
+    </template>
+
+    <template id="t-visit-card">
+        <a class="fa-card" href="#/">
+            <span class="fa-tag" data-urgent>{{ __('field.visitUrgent') }}</span>
+            <strong data-text="category"></strong>
+            <span data-text="when"></span>
+            <span class="fa-muted" data-text="who"></span>
+            <span class="fa-muted" data-text="state"></span>
+        </a>
+    </template>
+
+    <template id="t-visit">
+        <form class="fa-stack" data-kind="visit">
+            <a class="fa-back" href="#/">{{ __('field.visits') }}</a>
+            <div>
+                <h1 class="fa-title" tabindex="-1" data-text="category"></h1>
+                <p class="fa-muted" data-text="when"></p>
+            </div>
+            <div class="fa-card">
+                <strong data-text="name"></strong>
+                <a data-phone href="#/"></a>
+                <span class="fa-muted" data-text="place"></span>
+                <p class="fa-text" data-text="instructions"></p>
+            </div>
+            <div class="fa-card">
+                <h2 class="fa-day">{{ __('field.visitProblem') }}</h2>
+                <p class="fa-text" data-text="description"></p>
+                <div class="fa-photos" data-before></div>
+            </div>
+            <div class="fld">
+                <label class="lbl" for="visit-note">{{ __('field.visitNote') }}</label>
+                <textarea class="inp" id="visit-note" name="note" maxlength="2000" required></textarea>
+                <span class="hint">{{ __('field.visitNoteHint') }}</span>
+            </div>
+            <fieldset class="fld">
+                <legend class="lbl">{{ __('field.visitSolved') }}</legend>
+                <label class="fa-pick"><input type="radio" name="solved" value="yes" required>{{ __('field.visitYes') }}</label>
+                <label class="fa-pick"><input type="radio" name="solved" value="no" required>{{ __('field.visitNo') }}</label>
+            </fieldset>
+            <div class="fld">
+                <span class="lbl">{{ __('field.photos') }}</span>
+                <div class="fa-photos" data-photos></div>
+                <label class="btn btn-secondary fa-choose">{{ __('field.addPhotos') }}<input class="fa-file" type="file" accept="image/*" multiple data-choose></label>
+            </div>
+            <p class="emsg" role="alert" data-error hidden></p>
+            <button class="btn btn-primary" type="submit">{{ __('field.save') }}</button>
+        </form>
     </template>
 
     <template id="t-project-card">

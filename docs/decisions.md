@@ -168,6 +168,16 @@
 | 140 | 2026-12-26 | **The paper is a payment request and says it is not a tax invoice; its lines and tax are columns** | A tax invoice comes from the ETA system. The columns are there to make one from later. |
 | 141 | 2026-12-26 | **`projects` keeps a copy of the contract's payments, matched by their id** | When a payment is due changes with the site; the signed terms must not (ADR 125). |
 
+## Warranty and maintenance — 2026-12-26
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 142 | 2026-12-26 | **A handover drafts the warranty; an administrator issues it; an issued one is only ever cancelled and replaced** | The owner's decision. The customer holds a paper with that number on it. |
+| 143 | 2026-12-26 | **The public warranty page carries no customer data** | Whoever finds the paper can open it. |
+| 144 | 2026-12-26 | **Other modules reach a project through `ProjectDirectory`, add its tabs through `ProjectTabs` and hear of a handover by event** | `aftercare` needs a few facts and none of the models. |
+| 145 | 2026-12-26 | **The certificate decides who pays; the office may overrule it in writing; a paid visit waits for the customer's yes** | The owner's decision. Nobody finds out the price at the door. |
+| 146 | 2026-12-26 | **`chillerlan/php-qrcode` is required by name** | It came with Filament, and the certificate must not lose it if Filament drops it. |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is

@@ -7,6 +7,7 @@ namespace Finishing\Projects\Providers;
 use Finishing\Core\Realtime\ChannelAccess;
 use Finishing\Projects\Console\SendPaymentRemindersCommand;
 use Finishing\Projects\Contracts\FieldProjects;
+use Finishing\Projects\Contracts\ProjectDirectory;
 use Finishing\Projects\Enums\SubmissionKind;
 use Finishing\Projects\Events\ChangeOrderAnswered;
 use Finishing\Projects\Events\ChangeOrderProposed;
@@ -20,6 +21,7 @@ use Finishing\Projects\Field\Handlers\RecordIssue;
 use Finishing\Projects\Field\Handlers\RecordMaterial;
 use Finishing\Projects\Field\Handlers\RecordPhoto;
 use Finishing\Projects\Field\Handlers\RecordReport;
+use Finishing\Projects\Filament\ProjectTabs;
 use Finishing\Projects\Listeners\AddExtraPayment;
 use Finishing\Projects\Listeners\LogPaymentSettings;
 use Finishing\Projects\Listeners\MailChangeOrder;
@@ -35,6 +37,7 @@ use Finishing\Projects\Models\Project;
 use Finishing\Projects\Policies\PhaseTemplatePolicy;
 use Finishing\Projects\Policies\ProjectPolicy;
 use Finishing\Projects\Support\ProjectAccess;
+use Finishing\Projects\Support\ProjectRecords;
 use Finishing\Sales\Events\ContractExtended;
 use Finishing\Sales\Events\ContractSigned;
 use Illuminate\Support\Facades\Event;
@@ -48,6 +51,8 @@ class ProjectsServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(FieldProjects::class, AssignedProjects::class);
+        $this->app->bind(ProjectDirectory::class, ProjectRecords::class);
+        $this->app->singleton(ProjectTabs::class);
 
         $this->app->singleton(FieldHandlers::class, static function (): FieldHandlers {
             $handlers = new FieldHandlers;

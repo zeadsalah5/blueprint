@@ -21,6 +21,7 @@ use Finishing\Core\ValueObjects\Money;
 use Finishing\Identity\Models\User;
 use Finishing\Projects\Enums\ChangeOrderStatus;
 use Finishing\Projects\Enums\ProjectStatus;
+use Finishing\Projects\Filament\ProjectTabs;
 use Finishing\Projects\Filament\RelationManagers;
 use Finishing\Projects\Models\Project;
 use Illuminate\Database\Eloquent\Builder;
@@ -102,6 +103,7 @@ class ProjectResource extends Resource
             RelationManagers\IssuesRelationManager::class,
             RelationManagers\MaterialsRelationManager::class,
             RelationManagers\CheckInsRelationManager::class,
+            ...app(ProjectTabs::class)->all(),
         ];
     }
 

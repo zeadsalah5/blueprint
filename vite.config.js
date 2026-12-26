@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/js/field.js',
                 'resources/js/live.js',
+                'resources/js/portal.js',
             ],
             refresh: true,
             // No `fonts:` entry on purpose. Both families are self-hosted and

@@ -81,6 +81,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: base_path('app-modules/sales/src/Filament/Resources'), for: 'Finishing\Sales\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/projects/src/Filament/Resources'), for: 'Finishing\Projects\Filament\Resources')
             ->discoverPages(in: base_path('app-modules/projects/src/Filament/Pages'), for: 'Finishing\Projects\Filament\Pages')
+            ->discoverResources(in: base_path('app-modules/aftercare/src/Filament/Resources'), for: 'Finishing\Aftercare\Filament\Resources')
+            ->discoverPages(in: base_path('app-modules/aftercare/src/Filament/Pages'), for: 'Finishing\Aftercare\Filament\Pages')
             // The dues page's own tables. As widgets of the panel they would land on the dashboard too.
             ->livewireComponents([ProofsWidget::class, ReadyWidget::class, OwedWidget::class])
             ->navigationGroups([

@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Field;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\FieldSubmissionRequest;
+use Finishing\Aftercare\Field\AssignedVisits;
 use Finishing\Identity\Models\User;
 use Finishing\Projects\Actions\ReceiveFieldSubmission;
 use Finishing\Projects\Contracts\FieldProjects;
@@ -25,13 +26,17 @@ class FieldAppController extends Controller
         return view('field.app');
     }
 
-    public function data(Request $request, FieldProjects $projects): JsonResponse
+    public function data(Request $request, FieldProjects $projects, AssignedVisits $visits): JsonResponse
     {
         /** @var User $user */
         $user = $request->user();
 
         return response()
-            ->json(['user' => ['id' => $user->ulid, 'name' => $user->name], 'projects' => $projects->forUser($user->id)])
+            ->json([
+                'user' => ['id' => $user->ulid, 'name' => $user->name],
+                'projects' => $projects->forUser($user->id),
+                'visits' => $visits->forUser($user->id),
+            ])
             ->header('Cache-Control', 'no-store');
     }
 
