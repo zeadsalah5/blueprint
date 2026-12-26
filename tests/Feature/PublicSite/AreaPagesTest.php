@@ -182,3 +182,21 @@ it('saves the introduction heading from the admin form', function (): void {
 
     expect($maadi->refresh()->getTranslation('intro_heading', 'ar'))->toBe('عنوان كتبه المحرر');
 });
+
+it('saves the local notes from the admin form, keeps them on a later save, and clears them', function (): void {
+    Role::findOrCreate(StaffRole::Admin->value, 'web');
+    $this->actingAs(User::factory()->role(StaffRole::Admin)->create());
+    [, $maadi] = cairoWithDistrict();
+    $edit = static fn () => Livewire::test(EditArea::class, ['record' => $maadi->getRouteKey()]);
+
+    $edit()->fillForm(['notes' => [
+        ['icon' => 'clock', 'title_ar' => 'مواعيد الدخول', 'text_ar' => 'يحددها الكمبوند.'],
+    ]])->call('save')->assertHasNoFormErrors();
+    $this->get('/areas/maadi')->assertOk()->assertSee('مواعيد الدخول')->assertSee('يحددها الكمبوند.');
+
+    $edit()->fillForm(['sort' => 7])->call('save')->assertHasNoFormErrors();
+    expect($maadi->refresh()->localNotes('ar'))->toHaveCount(1);
+
+    $edit()->fillForm(['notes' => []])->call('save')->assertHasNoFormErrors();
+    expect($maadi->refresh()->localNotes('ar'))->toBe([]);
+});
