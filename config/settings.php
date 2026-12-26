@@ -38,6 +38,7 @@ return [
         base_path('app-modules/analytics/database/settings'),
         base_path('app-modules/pricing/database/settings'),
         base_path('app-modules/sales/database/settings'),
+        base_path('app-modules/projects/database/settings'),
     ],
 
     /*

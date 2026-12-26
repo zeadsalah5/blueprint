@@ -42,6 +42,12 @@ class ProjectPolicy
         return $user->hasAnyStaffRole(StaffRole::SuperAdmin, StaffRole::Admin);
     }
 
+    /** Money is asked for, recorded and taken back by finance and the administrators, never by whoever runs the site. */
+    public function collect(User $user, ?Project $project = null): bool
+    {
+        return $user->hasAnyStaffRole(StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::Finance);
+    }
+
     public function delete(User $user, Project $project): bool
     {
         return false;

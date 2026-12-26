@@ -1,6 +1,6 @@
 @php
     use Finishing\Core\ValueObjects\Money;
-    use Finishing\Projects\Enums\ChangeOrderStatus;
+    use Finishing\Projects\Support\CustomerPayments;
 
     $money = fn (int $piasters): string => __('calc.amount', ['amount' => Money::fromPiasters($piasters)->format(withCurrency: false)]);
     $date = fn ($value): string => $value->locale(app()->getLocale())->isoFormat('D MMMM YYYY');
@@ -61,6 +61,10 @@
         </section>
     @endif
 
+    @if (CustomerPayments::areOpen())
+        <livewire:portal-payments :project="$project" wire:key="payments" />
+    @endif
+
     <section class="fa-stack" aria-labelledby="feed">
         <h2 class="fa-sub" id="feed">{{ __('portal.feed') }}</h2>
         @forelse ($days as $day => $reports)
@@ -117,10 +121,12 @@
                     <span class="fa-between"><span>{{ __('portal.extras') }}</span><b>{{ $money($contract->extras) }}</b></span>
                     <span class="fa-between fa-total"><span>{{ __('portal.total') }}</span><b>{{ $money($contract->total()) }}</b></span>
                 @endif
-                <h3 class="fa-day">{{ __('portal.payments') }}</h3>
-                @foreach ($contract->payments as $payment)
-                    <span class="fa-between"><span>{{ $payment['name'] }}</span><b>{{ $money($payment['amount']) }}</b></span>
-                @endforeach
+                @unless (CustomerPayments::areOpen())
+                    <h3 class="fa-day">{{ __('portal.payments') }}</h3>
+                    @foreach ($contract->payments as $payment)
+                        <span class="fa-between"><span>{{ $payment['name'] }}</span><b>{{ $money($payment['amount']) }}</b></span>
+                    @endforeach
+                @endunless
             </div>
             <div class="fa-two">
                 <a class="btn btn-quiet" href="{{ route('filament.portal.document', [$ulid, 'contract']) }}">{{ __('portal.contract') }}</a>

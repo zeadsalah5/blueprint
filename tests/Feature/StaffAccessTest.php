@@ -26,7 +26,8 @@ dataset('screens', [
     'materials' => [['materials', 'brands'], [StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::SeoManager, StaffRole::ContentEditor, StaffRole::SalesManager]],
     'case studies' => [['showcase-projects'], [StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::SeoManager, StaffRole::ContentEditor, StaffRole::ProjectManager]],
     'seo' => [['redirects', 'keyword-clusters', 'not-found-hits', 'seo-settings'], [StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::SeoManager]],
-    'company' => [['company'], [StaffRole::SuperAdmin, StaffRole::Admin]],
+    'company' => [['company', 'payment-settings'], [StaffRole::SuperAdmin, StaffRole::Admin]],
+    'dues' => [['dues'], [StaffRole::SuperAdmin, StaffRole::Admin, StaffRole::Finance]],
 ]);
 
 it('opens a screen only to the people whose job it is', function (array $screens, array $allowed): void {

@@ -18,6 +18,9 @@ use Filament\Widgets\AccountWidget;
 use Finishing\Core\Support\BrandPalette;
 use Finishing\Crm\Filament\Widgets\LeadBreakdownWidget;
 use Finishing\Crm\Filament\Widgets\LeadFunnelWidget;
+use Finishing\Projects\Filament\Dues\OwedWidget;
+use Finishing\Projects\Filament\Dues\ProofsWidget;
+use Finishing\Projects\Filament\Dues\ReadyWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -77,6 +80,9 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: base_path('app-modules/sales/src/Filament/Pages'), for: 'Finishing\Sales\Filament\Pages')
             ->discoverResources(in: base_path('app-modules/sales/src/Filament/Resources'), for: 'Finishing\Sales\Filament\Resources')
             ->discoverResources(in: base_path('app-modules/projects/src/Filament/Resources'), for: 'Finishing\Projects\Filament\Resources')
+            ->discoverPages(in: base_path('app-modules/projects/src/Filament/Pages'), for: 'Finishing\Projects\Filament\Pages')
+            // The dues page's own tables. As widgets of the panel they would land on the dashboard too.
+            ->livewireComponents([ProofsWidget::class, ReadyWidget::class, OwedWidget::class])
             ->navigationGroups([
                 'الكتالوج',
                 'المحتوى',

@@ -19,6 +19,9 @@ Schedule::command('crm:send-visit-reminders')
     ->dailyAt('07:00')
     ->timezone('Africa/Cairo');
 
+// After the banks open, and at an hour nobody minds being asked for money.
+Schedule::command('projects:send-payment-reminders')->dailyAt('10:00')->timezone('Africa/Cairo');
+
 // Files from quote forms nobody sent.
 Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/Cairo');
 

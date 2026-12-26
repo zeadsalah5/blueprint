@@ -8,6 +8,7 @@ use Finishing\Core\Enums\PanelFeature;
 use Finishing\Identity\Models\Customer;
 use Finishing\Identity\Models\User;
 use Finishing\Identity\Support\CustomerSession;
+use Finishing\Projects\Models\PaymentProof;
 use Finishing\Projects\Models\Project;
 use Finishing\Projects\Models\ReportPhoto;
 use Illuminate\Http\Request;
@@ -34,6 +35,14 @@ final class ProjectAccess
     {
         return ($photo->isForCustomer() && self::customer()?->id === $photo->project->customer_id)
             || self::staffMaySee($request, $photo->project);
+    }
+
+    public static function canSeeProof(Request $request, PaymentProof $proof): bool
+    {
+        $user = $request->user('web');
+
+        return (self::customer()?->id === $proof->customer_id && CustomerPayments::areOpen())
+            || ($user instanceof User && $user->can('collect', $proof->project));
     }
 
     private static function staffMaySee(Request $request, Project $project): bool

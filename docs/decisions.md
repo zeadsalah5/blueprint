@@ -158,6 +158,16 @@
 | 135 | 2026-12-24 | **Site photos are private, served by a route that checks who asks, and kept in WebP 400 and 1600 only** | They show the inside of people's homes. This departs from the medialibrary rule, whose four sizes in two formats the host has no room for. |
 | 136 | 2026-12-24 | **Problems and materials stay inside the company** | The owner's decision. They are on no portal page and are never published to the customer's channel. |
 
+## Payments — 2026-12-26
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 137 | 2026-12-26 | **No payment gateway.** Finance records what arrives; a customer's picture of a transfer is a claim until finance confirms it | The owner's decision. It replaces the Paymob driver and webhooks of phase 11. |
+| 138 | 2026-12-26 | **The balance is added up from the rows by one class, and stored nowhere** | A stored total drifts from what it totals, and the customer would be shown the wrong one. |
+| 139 | 2026-12-26 | **A mistake is reversed with a reason; issued requests and recorded payments are never edited or deleted** | The customer holds a paper with that number on it. |
+| 140 | 2026-12-26 | **The paper is a payment request and says it is not a tax invoice; its lines and tax are columns** | A tax invoice comes from the ETA system. The columns are there to make one from later. |
+| 141 | 2026-12-26 | **`projects` keeps a copy of the contract's payments, matched by their id** | When a payment is due changes with the site; the signed terms must not (ADR 125). |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is

@@ -96,6 +96,8 @@ class ProjectResource extends Resource
             RelationManagers\ReportsRelationManager::class,
             RelationManagers\PhotosRelationManager::class,
             RelationManagers\ChangeOrdersRelationManager::class,
+            RelationManagers\PaymentMilestonesRelationManager::class,
+            RelationManagers\PaymentsRelationManager::class,
             RelationManagers\MessagesRelationManager::class,
             RelationManagers\IssuesRelationManager::class,
             RelationManagers\MaterialsRelationManager::class,

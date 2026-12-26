@@ -163,6 +163,30 @@ class Project extends Model
         return $this->hasMany(ProjectMessage::class);
     }
 
+    /**
+     * @return HasMany<PaymentMilestone, $this>
+     */
+    public function paymentMilestones(): HasMany
+    {
+        return $this->hasMany(PaymentMilestone::class)->orderBy('sort')->orderBy('id');
+    }
+
+    /**
+     * @return HasMany<PaymentRequest, $this>
+     */
+    public function paymentRequests(): HasMany
+    {
+        return $this->hasMany(PaymentRequest::class);
+    }
+
+    /**
+     * @return HasMany<Payment, $this>
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
     /** The average of its phases, 0 to 100. */
     public function progress(): int
     {

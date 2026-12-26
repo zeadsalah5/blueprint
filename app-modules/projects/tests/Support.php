@@ -20,6 +20,7 @@ use Finishing\Sales\Data\SignatureInput;
 use Finishing\Sales\Mail\SignatureCodeMail;
 use Finishing\Sales\Models\Contract;
 use Finishing\Sales\Tests\Support as Sales;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
@@ -85,5 +86,11 @@ final class Support
     public static function answer(Project $project): CustomerAnswer
     {
         return new CustomerAnswer($project->customer, '192.0.2.9', 'Test Browser');
+    }
+
+    /** A customer's picture of a transfer. */
+    public static function picture(): string
+    {
+        return Storage::disk('local')->path((string) UploadedFile::fake()->image('transfer.jpg', 300, 500)->store('sent', 'local'));
     }
 }
