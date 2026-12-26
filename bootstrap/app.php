@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CaptureAttribution;
 use App\Http\Middleware\EndStaleCustomerSession;
+use App\Http\Middleware\KeepOutOfSearch;
 use App\Http\Middleware\RequireFeature;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\ErrorAlert;
@@ -30,6 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
          * recorded as having come from nowhere.
          */
         $middleware->append(SecurityHeaders::class);
+        $middleware->append(KeepOutOfSearch::class);
 
         $middleware->web(append: [
             CaptureAttribution::class,

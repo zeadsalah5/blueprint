@@ -61,6 +61,8 @@ use Spatie\Translatable\HasTranslations;
  * @property-write array<string, string>|string $name
  * @property-read string $intro
  * @property-write array<string, string>|string $intro
+ * @property-read string $intro_heading empty when the section has no heading
+ * @property-write array<string, string>|string $intro_heading
  * @property-read AreaService|null $pivot the area_service row, when this model
  *   was loaded through Service::areas(); null on every other query
  */
@@ -82,12 +84,12 @@ class Area extends Model implements HasPublicImages, HasSeoMeta, SearchableRecor
 
     /** @var list<string> */
     protected $fillable = [
-        'parent_id', 'name', 'intro', 'notes', 'slug', 'level',
+        'parent_id', 'name', 'intro', 'intro_heading', 'notes', 'slug', 'level',
         'latitude', 'longitude', 'is_active', 'sort',
     ];
 
     /** @var array<int, string> */
-    public array $translatable = ['name', 'intro'];
+    public array $translatable = ['name', 'intro', 'intro_heading'];
 
     /**
      * @return array<string, string>
@@ -97,6 +99,7 @@ class Area extends Model implements HasPublicImages, HasSeoMeta, SearchableRecor
         return [
             'name' => 'array',
             'intro' => 'array',
+            'intro_heading' => 'array',
             'notes' => 'array',
             'level' => AreaLevel::class,
             'is_active' => 'boolean',

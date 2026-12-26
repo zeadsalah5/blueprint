@@ -8,6 +8,7 @@ use Finishing\Catalog\Models\LandingPage;
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Settings\CompanySettings;
+use Finishing\Seo\Actions\AllowIndexing;
 use Finishing\Seo\Settings\SeoSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -102,6 +103,7 @@ it('always lists the static pages and the index', function (): void {
 });
 
 it('serves robots.txt from the database and points it at the sitemap', function (): void {
+    app(AllowIndexing::class)->handle(true);
     $body = get('/robots.txt')->assertOk()->getContent();
 
     expect($body)->toContain('Sitemap: '.route('seo.sitemap'))
@@ -110,6 +112,7 @@ it('serves robots.txt from the database and points it at the sitemap', function 
 });
 
 it('blocks the AI crawlers when the owner turns them off', function (): void {
+    app(AllowIndexing::class)->handle(true);
     $settings = app(SeoSettings::class);
     $settings->allow_ai_crawlers = false;
     $settings->save();

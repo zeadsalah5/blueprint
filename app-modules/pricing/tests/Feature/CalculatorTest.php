@@ -26,6 +26,7 @@ use Finishing\Pricing\Models\EstimateTemplate;
 use Finishing\Pricing\Settings\PricingSettings;
 use Finishing\Pricing\Support\PriceBook;
 use Finishing\Pricing\Support\PricingVisibility;
+use Finishing\Seo\Actions\AllowIndexing;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
@@ -141,6 +142,7 @@ it('hides both pages until pricing is published', function (string $path): void 
 
     actingAs(User::factory()->role(StaffRole::Admin)->create());
     get($path)->assertOk()->assertSee('noindex', false);
+    app(AllowIndexing::class)->handle(true);
 
     auth()->logout();
     app(PublishPricing::class)->handle(true);

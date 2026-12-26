@@ -43,6 +43,7 @@ final class GetAreaPage implements Action
             area: AreaCardData::forArea($area, $locale, $regionName, $activeCount),
             regionName: $regionName,
             introParagraphs: $this->paragraphs((string) $area->getTranslation('intro', $locale)),
+            introHeading: trim((string) $area->getTranslation('intro_heading', $locale, false)) ?: null,
             notes: $area->localNotes($locale),
             services: $services,
             faqs: $area->faqList($locale),

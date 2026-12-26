@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Settings\CompanySettings;
+use Finishing\Seo\Actions\AllowIndexing;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
 use Finishing\Seo\Models\SeoMeta;
@@ -74,6 +75,7 @@ it('cuts a long description on a word boundary', function (): void {
 });
 
 it('noindexes a draft and publishes no alternates for it', function (): void {
+    app(AllowIndexing::class)->handle(true);
     $draft = Service::factory()->create();
 
     $seo = app(BuildSeoData::class)->handle(SeoPageContext::forRecord(

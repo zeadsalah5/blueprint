@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use Finishing\Catalog\Enums\PriceUnit;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Settings\CompanySettings;
+use Finishing\Core\ValueObjects\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\get;
@@ -141,4 +143,40 @@ it('emits no business graph at all while the company has no name', function (): 
 
     // An Organization with no name is a worse signal than no Organization.
     expect(graphOfType(graphsOn('/'), 'HomeAndConstructionBusiness'))->toBeNull();
+});
+
+it('names the areas it works in and an international phone, and leaves out hours nobody entered', function (): void {
+    $cairo = Area::factory()->active()->create(['slug' => 'cairo']);
+    Area::factory()->active()->childOf($cairo)->create(['slug' => 'maadi', 'name' => ['ar' => 'المعادي', 'en' => 'Maadi']]);
+
+    $company = app(CompanySettings::class);
+    $company->phones = ['01000000000'];
+    $company->working_hours = [];
+    $company->save();
+
+    $business = graphOfType(graphsOn('/'), 'HomeAndConstructionBusiness');
+
+    expect($business)->toHaveKey('@id', url('/').'#organization')
+        ->and($business)->toHaveKey('telephone', '+201000000000')
+        ->and(data_get($business, 'areaServed.*.name'))->toContain('المعادي')
+        ->and($business)->not->toHaveKey('openingHoursSpecification');
+});
+
+it('offers a price on a service only when one was entered, as a minimum', function (): void {
+    $service = Service::factory()->published()->create(['slug' => 'painting', 'starting_price' => null]);
+
+    $graph = graphOfType(graphsOn('/services/painting'), 'Service');
+    expect($graph)->not->toHaveKey('offers')
+        ->and(data_get($graph, 'provider.@id'))->toBe(url('/').'#organization');
+
+    $service->starting_price = Money::fromPounds(1500);
+    $service->price_unit = PriceUnit::SquareMetre;
+    $service->save();
+
+    $offer = data_get(graphOfType(graphsOn('/services/painting'), 'Service'), 'offers');
+    expect($offer)->toHaveKey('@type', 'Offer')
+        ->and($offer)->not->toHaveKey('price')
+        ->and($offer)->toHaveKey('priceSpecification.minPrice', '1500.00')
+        ->and($offer)->toHaveKey('priceSpecification.priceCurrency', 'EGP')
+        ->and($offer)->toHaveKey('priceSpecification.unitText', __('priceUnit.square_metre'));
 });

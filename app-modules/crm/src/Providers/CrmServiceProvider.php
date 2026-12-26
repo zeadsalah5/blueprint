@@ -9,6 +9,8 @@ use Finishing\Crm\Console\SendVisitReminders;
 use Finishing\Crm\Contracts\LeadDeals;
 use Finishing\Crm\Contracts\LeadEstimates;
 use Finishing\Crm\Contracts\LeadQuotations;
+use Finishing\Crm\Events\LeadReceived;
+use Finishing\Crm\Listeners\NotifyStaffOfLead;
 use Finishing\Crm\Livewire\QuoteWizard;
 use Finishing\Crm\Models\EngineerSlot;
 use Finishing\Crm\Models\Lead;
@@ -19,6 +21,7 @@ use Finishing\Crm\Policies\LeadPolicy;
 use Finishing\Crm\Support\NoEstimates;
 use Finishing\Crm\Support\NoQuotations;
 use Finishing\Crm\Support\PipelineDeals;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
@@ -60,5 +63,7 @@ class CrmServiceProvider extends ServiceProvider
         Gate::policy(LeadNote::class, LeadNotePolicy::class);
 
         Gate::policy(EngineerSlot::class, EngineerSlotPolicy::class);
+
+        Event::listen(LeadReceived::class, NotifyStaffOfLead::class);
     }
 }

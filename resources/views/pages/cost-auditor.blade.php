@@ -23,7 +23,14 @@
 
     <section class="wrap sec">
         @livewire('cost-auditor')
-        <noscript><div style="margin-top: 24px"><x-ui.note>{{ __('auditor.noJs') }}</x-ui.note></div></noscript>
+        <noscript>
+            <div style="margin-top: 24px">
+                <x-ui.note>{{ __('auditor.noJs') }}</x-ui.note>
+                <div style="margin-top: 20px; max-width: 520px">
+                    <x-lead.form form-key="quick" :heading="__('quote.noJsForm')" />
+                </div>
+            </div>
+        </noscript>
         @if ($hasCalculator)
             <p class="t-small t-muted" style="margin: 24px 0 0">{{ __('auditor.vsCalc') }} <a href="{{ lroute('calculator') }}">{{ __('nCalculator') }}</a></p>
         @endif

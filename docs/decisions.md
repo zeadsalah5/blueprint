@@ -178,6 +178,17 @@
 | 145 | 2026-12-26 | **The certificate decides who pays; the office may overrule it in writing; a paid visit waits for the customer's yes** | The owner's decision. Nobody finds out the price at the door. |
 | 146 | 2026-12-26 | **`chillerlan/php-qrcode` is required by name** | It came with Filament, and the certificate must not lose it if Filament drops it. |
 
+## Pre-launch fixes
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 147 | 2026-12-26 | **Indexing is one switch in the panel, closed by default and tied to a domain** | It replaces `SEO_BLOCK_INDEXING`. That was an env variable because a settings row travels with a copy of the live database; the row now names the domain it was turned on for, so the copy is closed. While closed, every response says noindex and `robots.txt` lets search engines in to read it. It wins over a page's own robots setting. |
+| 148 | 2026-12-26 | **A missing photo is said in the admin tables, never on the site** | Visitors read "placeholder image" on almost every page. The heroes draw the brand mark on a flat brand colour, other frames keep the design's placeholders without the label. |
+| 149 | 2026-12-26 | **The contact bar stays in the flow, with no padding under the page** | Sticky, it already takes its own space at the end of the page, so padding would only add a gap. Its height is a token, and it hides while a text field has focus. |
+| 150 | 2026-12-26 | **An area shows only its own questions and its own section heading** | A shared set of six printed on 22 area pages was duplicate text, in the FAQ schema as well. |
+| 151 | 2026-12-26 | **A starting price is an `Offer` with a minimum, never a fixed `price`** | It is what the page says, and the quote that follows a visit may be higher. No price entered, no offer. |
+| 152 | 2026-12-26 | **New leads ring the panel's bell, through the queue** | Everyone the lead's policy lets open it, and only for leads a visitor sent. The notification carries the reference and the source, no name or number. |
+
 ## Hosting pivot — 2026-12-01
 
 The owner's hosting is a Hostinger **shared** plan (`cool-fix.com` and 3 other sites); there is

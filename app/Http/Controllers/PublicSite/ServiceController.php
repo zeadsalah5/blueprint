@@ -109,6 +109,8 @@ class ServiceController extends Controller
                         providerName: $this->brand($chrome),
                         areaNames: $areaNames,
                         image: $page->service->image->url,
+                        startingPrice: $service->starting_price,
+                        priceUnit: $service->price_unit?->publicAbbreviation($locale),
                     ),
                     PageSchema::faqPage($page->faqs),
                 ])),

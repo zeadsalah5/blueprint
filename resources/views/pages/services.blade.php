@@ -25,7 +25,7 @@
             </div>
 
             <div style="grid-column: 8 / span 5">
-                <x-ui.figure variant="v2" :ratio="1.1" style="height: 460px; border-radius: var(--radius-2xl)" />
+                <x-ui.figure brand="forest" :ratio="1.1" style="height: 460px; border-radius: var(--radius-2xl)" />
             </div>
         </div>
     </section>

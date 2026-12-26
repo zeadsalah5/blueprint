@@ -12,6 +12,7 @@ use Finishing\Content\Models\Post;
 use Finishing\Content\Models\PostCategory;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Portfolio\Models\ShowcaseProject;
+use Finishing\Seo\Actions\AllowIndexing;
 use Illuminate\Support\Facades\Cache;
 
 use function Pest\Laravel\get;
@@ -23,6 +24,7 @@ use function Pest\Laravel\seed;
  */
 it('has no dead link, and every page says what a search engine needs', function (): void {
     Cache::flush();
+    app(AllowIndexing::class)->handle(true);
     seed(CatalogSeeder::class);
     Service::query()->update(['status' => PublishStatus::Published, 'published_at' => now()]);
     ServiceCategory::query()->update(['status' => PublishStatus::Published]);

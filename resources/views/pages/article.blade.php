@@ -85,7 +85,7 @@
                            target="_blank" rel="noopener noreferrer">
                             <x-ui.icon name="msg" size="sm" />{{ __('ctaWa') }}
                         </a>
-                        <button type="button" data-copy-link="{{ $article->url }}"
+                        <button type="button" data-copy="{{ $article->url }}"
                                 data-copied="{{ __('article.copied') }}">
                             <x-ui.icon name="copy" size="sm" />{{ __('article.copy') }}
                         </button>

@@ -11,7 +11,10 @@ use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Finishing\Seo\Actions\AllowIndexing;
+use Finishing\Seo\Listeners\ClearSeoCaches;
 use Finishing\Seo\Settings\SeoSettings;
+use Finishing\Seo\Support\Robots;
 use Illuminate\Support\Facades\Gate;
 use UnitEnum;
 
@@ -36,6 +39,8 @@ class SeoSettingsPage extends SettingsPage
 
     protected static ?string $slug = 'seo-settings';
 
+    private bool $wantsIndexing = false;
+
     public static function canAccess(): bool
     {
         return Gate::allows('manage-crawlers');
@@ -54,6 +59,12 @@ class SeoSettingsPage extends SettingsPage
     public function form(Schema $schema): Schema
     {
         return $schema->components([
+            Section::make('الظهور في محركات البحث')->schema([
+                Toggle::make('allow_indexing')
+                    ->label('السماح بالفهرسة')
+                    ->helperText('مقفول: كل صفحة تطلب من محركات البحث عدم إظهارها. افتحه يوم الإطلاق على الدومين النهائي. الإذن يخص الدومين الحالي وحده ('.Robots::host().').'),
+            ]),
+
             Section::make('ملفات الزواحف')
                 ->description('يُولَّد robots.txt وllms.txt من قاعدة البيانات عند كل طلب، فأي تغيير هنا يسري فورًا.')
                 ->schema([
@@ -71,6 +82,35 @@ class SeoSettingsPage extends SettingsPage
                         ->helperText('تُضاف كما هي. اتركها فارغة إلا لو كنت تعرف ما تكتب.'),
                 ]),
         ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        return $data + ['allow_indexing' => Robots::allowsIndexing()];
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        $this->wantsIndexing = (bool) $data['allow_indexing'];
+        unset($data['allow_indexing']);
+
+        return $data;
+    }
+
+    protected function afterSave(): void
+    {
+        app(AllowIndexing::class)->handle($this->wantsIndexing);
+
+        // The other fields are in the cached files too.
+        app(ClearSeoCaches::class)->flush();
     }
 
     public function getSavedNotificationTitle(): ?string

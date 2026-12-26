@@ -31,10 +31,17 @@ final class BusinessSchema
         private readonly CompanySettings $company,
     ) {}
 
+    /** The one name every other graph uses to point at the company. */
+    public static function id(): string
+    {
+        return lroute('home').'#organization';
+    }
+
     /**
+     * @param  list<string>  $areasServed
      * @return array<string, mixed>
      */
-    public function organization(string $locale, string $homeUrl): array
+    public function organization(string $locale, string $homeUrl, array $areasServed = []): array
     {
         $name = $this->translated($this->company->name, $locale);
 
@@ -45,6 +52,7 @@ final class BusinessSchema
         }
 
         $organization = Schema::homeAndConstructionBusiness()
+            ->setProperty('@id', self::id())
             ->name($name)
             ->url($homeUrl);
 
@@ -63,7 +71,7 @@ final class BusinessSchema
             static fn (string $phone): bool => trim($phone) !== '',
         ));
         if ($phones !== []) {
-            $organization->telephone($phones[0]);
+            $organization->telephone(self::internationalPhone($phones[0]));
         }
 
         $emails = array_values(array_filter(
@@ -80,6 +88,10 @@ final class BusinessSchema
         ));
         if ($socials !== []) {
             $organization->sameAs($socials);
+        }
+
+        if ($areasServed !== []) {
+            $organization->areaServed(array_map(static fn (string $area) => Schema::place()->name($area), $areasServed));
         }
 
         if ($this->company->showsAddress()) {
@@ -106,7 +118,7 @@ final class BusinessSchema
         }
 
         if ($this->company->logo_path !== null && trim($this->company->logo_path) !== '') {
-            $organization->logo($this->company->logo_path);
+            $organization->logo(url(trim($this->company->logo_path)));
         }
 
         return $organization->toArray();
@@ -131,6 +143,14 @@ final class BusinessSchema
             ->url($homeUrl)
             ->inLanguage(Locales::tag($locale))
             ->toArray();
+    }
+
+    /** 01012345678 is +201012345678 to anyone outside Egypt. A short hotline has no such form and stays as it is. */
+    private static function internationalPhone(string $phone): string
+    {
+        $digits = (string) preg_replace('/[^0-9+]/', '', $phone);
+
+        return (string) preg_replace(['/^00/', '/^0(?=[1-9]\d{7,})/'], ['+', '+20'], $digits);
     }
 
     /**

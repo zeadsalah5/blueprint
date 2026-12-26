@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+use Finishing\Catalog\Filament\Resources\Pages\EditArea;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Models\Faq;
+use Finishing\Core\Settings\HomepageSettings;
+use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
@@ -140,4 +146,57 @@ it('offers the nearby areas of the same governorate and not the area itself', fu
 
     expect($content)->toContain('مدينة نصر')
         ->and($content)->toContain(__('areaDetail.nbT'));
+});
+
+it('prints a heading over the introduction only when the editor wrote one in that language', function (): void {
+    [, $maadi] = cairoWithDistrict();
+    $maadi->update(['intro' => ['ar' => "الأولى.\n\nالثانية.", 'en' => "First.\n\nSecond."]]);
+
+    $this->get('/areas/maadi')->assertOk()->assertSee('الثانية.')->assertDontSee(__('areaDetail.inE'));
+
+    $maadi->update(['intro_heading' => ['ar' => 'عنوان كتبه المحرر']]);
+
+    $this->get('/areas/maadi')->assertOk()->assertSee('عنوان كتبه المحرر')->assertSee(__('areaDetail.inE'));
+    $this->get('/en/areas/maadi')->assertOk()->assertSee('Second.')->assertDontSee('عنوان كتبه المحرر');
+});
+
+it('shows no questions and no FAQ schema on an area that has none of its own', function (): void {
+    cairoWithDistrict();
+    $shared = app(HomepageSettings::class)->faqs('ar');
+    expect($shared)->not->toBeEmpty();
+
+    $this->get('/areas/maadi')->assertOk()
+        ->assertDontSee($shared[0]->question)
+        ->assertDontSee('FAQPage', false)
+        ->assertDontSee(__('faqTitleS'));
+});
+
+it('saves the introduction heading from the admin form', function (): void {
+    Role::findOrCreate(StaffRole::Admin->value, 'web');
+    $this->actingAs(User::factory()->role(StaffRole::Admin)->create());
+    [, $maadi] = cairoWithDistrict();
+
+    Livewire::test(EditArea::class, ['record' => $maadi->getRouteKey()])
+        ->fillForm(['intro_heading' => ['ar' => 'عنوان كتبه المحرر']])
+        ->call('save')->assertHasNoFormErrors();
+
+    expect($maadi->refresh()->getTranslation('intro_heading', 'ar'))->toBe('عنوان كتبه المحرر');
+});
+
+it('saves the local notes from the admin form, keeps them on a later save, and clears them', function (): void {
+    Role::findOrCreate(StaffRole::Admin->value, 'web');
+    $this->actingAs(User::factory()->role(StaffRole::Admin)->create());
+    [, $maadi] = cairoWithDistrict();
+    $edit = static fn () => Livewire::test(EditArea::class, ['record' => $maadi->getRouteKey()]);
+
+    $edit()->fillForm(['notes' => [
+        ['icon' => 'clock', 'title_ar' => 'مواعيد الدخول', 'text_ar' => 'يحددها الكمبوند.'],
+    ]])->call('save')->assertHasNoFormErrors();
+    $this->get('/areas/maadi')->assertOk()->assertSee('مواعيد الدخول')->assertSee('يحددها الكمبوند.');
+
+    $edit()->fillForm(['sort' => 7])->call('save')->assertHasNoFormErrors();
+    expect($maadi->refresh()->localNotes('ar'))->toHaveCount(1);
+
+    $edit()->fillForm(['notes' => []])->call('save')->assertHasNoFormErrors();
+    expect($maadi->refresh()->localNotes('ar'))->toBe([]);
 });

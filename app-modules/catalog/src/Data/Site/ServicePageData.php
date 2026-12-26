@@ -47,6 +47,18 @@ class ServicePageData extends Data
         public array $facts,
     ) {}
 
+    /** Whether anything about the service itself is written beyond its name and summary. */
+    public function hasContent(): bool
+    {
+        return $this->overviewParagraphs !== []
+            || $this->checklist !== []
+            || $this->features !== []
+            || $this->stages !== []
+            || $this->materialRows !== []
+            || $this->levels !== []
+            || $this->faqs !== [];
+    }
+
     /**
      * The sub-navigation: only the sections that will actually render, so a
      * link can never scroll to nothing.
@@ -56,7 +68,7 @@ class ServicePageData extends Data
     public function sections(): array
     {
         $candidates = [
-            ['id' => 'overview', 'key' => 'serviceDetail.ovE', 'has' => $this->overviewParagraphs !== []],
+            ['id' => 'overview', 'key' => 'serviceDetail.ovE', 'has' => $this->overviewParagraphs !== [] || $this->checklist !== []],
             ['id' => 'included', 'key' => 'serviceDetail.incE', 'has' => $this->features !== []],
             ['id' => 'stages', 'key' => 'serviceDetail.stE', 'has' => $this->stages !== []],
             ['id' => 'materials', 'key' => 'serviceDetail.maE', 'has' => $this->materialRows !== []],
