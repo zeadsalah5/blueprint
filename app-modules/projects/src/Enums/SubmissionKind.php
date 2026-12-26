@@ -12,4 +12,7 @@ enum SubmissionKind: string
     case Photo = 'photo';
     case Issue = 'issue';
     case Material = 'material';
+    // Recorded by the aftercare module.
+    case Visit = 'visit';
+    case VisitPhoto = 'visit_photo';
 }
