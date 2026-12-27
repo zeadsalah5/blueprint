@@ -174,10 +174,14 @@ class ServiceResource extends Resource
                         // ContentPublished, so it stays behind the «نشر» button.
                         Select::make('status')
                             ->label('الحالة')
-                            ->options([
-                                PublishStatus::Draft->value => PublishStatus::Draft->label(),
-                                PublishStatus::Archived->value => PublishStatus::Archived->label(),
-                            ])
+                            // `published` is offered only to a service that already is: the
+                            // locked field is still validated against this list on every save.
+                            ->options(static fn (?Service $record): array => $record?->isPublished()
+                                ? [PublishStatus::Published->value => PublishStatus::Published->label()]
+                                : [
+                                    PublishStatus::Draft->value => PublishStatus::Draft->label(),
+                                    PublishStatus::Archived->value => PublishStatus::Archived->label(),
+                                ])
                             ->default(PublishStatus::Draft->value)
                             ->native(false)
                             ->disabled(static fn (?Service $record): bool => $record?->isPublished() ?? false)

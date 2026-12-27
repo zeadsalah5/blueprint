@@ -106,6 +106,25 @@ it('will not let the edit form publish a service behind the Action', function ()
     expect($service->fresh()?->status)->toBe(PublishStatus::Draft);
 });
 
+it('saves an edit to a published service and leaves it published', function (): void {
+    $service = Service::factory()->published()->create();
+    $publishedAt = $service->published_at;
+
+    Livewire::test(EditService::class, ['record' => $service->getRouteKey()])
+        ->assertFormFieldIsDisabled('status')
+        ->call('save')
+        ->assertHasNoFormErrors()
+        ->fillForm(['summary' => ['ar' => 'ملخص جديد']])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $saved = $service->refresh();
+
+    expect($saved->getTranslation('summary', 'ar'))->toBe('ملخص جديد')
+        ->and($saved->status)->toBe(PublishStatus::Published)
+        ->and($saved->published_at?->toDateTimeString())->toBe($publishedAt?->toDateTimeString());
+});
+
 it('saves a Builder block from the admin form', function (): void {
     $category = ServiceCategory::factory()->create();
 
