@@ -51,6 +51,16 @@ class HomepageSettings extends Settings
     public array $hero_text;
 
     /**
+     * What a search result shows, when it should not be the hero's own words.
+     *
+     * @var array<string, string>
+     */
+    public array $seo_title;
+
+    /** @var array<string, string> */
+    public array $seo_description;
+
+    /**
      * The caption under the hero image grid.
      *
      * @var array<string, string>
@@ -136,6 +146,29 @@ class HomepageSettings extends Settings
     public function heroText(string $locale): ?string
     {
         return LocalisedList::translated($this->hero_text, $locale);
+    }
+
+    public function seoTitle(string $locale): ?string
+    {
+        return self::override($this->seo_title, $locale);
+    }
+
+    public function seoDescription(string $locale): ?string
+    {
+        return self::override($this->seo_description, $locale);
+    }
+
+    /**
+     * No fallback to Arabic here, unlike the rest of this class: an English
+     * page without its own title uses its own H1, never the Arabic title.
+     *
+     * @param  array<string, string|null>  $values
+     */
+    private static function override(array $values, string $locale): ?string
+    {
+        $value = trim((string) ($values[$locale] ?? ''));
+
+        return $value === '' ? null : $value;
     }
 
     public function heroCaption(string $locale): ?string

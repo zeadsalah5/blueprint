@@ -31,6 +31,25 @@ it('shows the hero copy from HomepageSettings in the active locale', function ()
     $this->get('/en')->assertSee('Hero headline', false);
 });
 
+it('titles the search result from the SEO fields and leaves the H1 alone', function (): void {
+    $settings = app(HomepageSettings::class);
+    $settings->hero_title = ['ar' => 'عنوان الواجهة', 'en' => 'Hero headline'];
+    $settings->hero_text = ['ar' => 'نص الواجهة', 'en' => 'Hero text'];
+    $settings->seo_title = ['ar' => 'عنوان البحث', 'en' => ''];
+    $settings->seo_description = ['ar' => 'وصف البحث', 'en' => ''];
+    $settings->save();
+
+    expect($this->get('/')->getContent())
+        ->toContain('<title>عنوان البحث — ')
+        ->toContain('<meta name="description" content="وصف البحث"')
+        ->toMatch('/<h1[^>]*>\s*عنوان الواجهة/u');
+
+    // An empty field falls back to that language's own hero, not to Arabic.
+    expect($this->get('/en')->getContent())
+        ->toContain('<title>Hero headline — ')
+        ->toContain('<meta name="description" content="Hero text"');
+});
+
 it('hides the statistics band until a figure is verified', function (): void {
     $company = app(CompanySettings::class);
     $company->verified_stats = [];

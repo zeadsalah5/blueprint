@@ -10,6 +10,8 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Finishing\Core\Filament\Support\LocaleTabs;
@@ -137,6 +139,34 @@ class HomepageSettingsPage extends SettingsPage
                             ->reorderable()
                             ->collapsed()
                             ->itemLabel(fn (array $state): ?string => $state['question_ar'] ?? null),
+                    ]),
+
+                // The same two fields, limits and preview as the SEO tab of a
+                // service. That tab hangs off a record, and this page has none.
+                Section::make(__('seo.tab'))
+                    ->description(__('seo.sectionHelp'))
+                    ->columns(2)
+                    ->schema([
+                        LocaleTabs::make(fn (string $locale): array => [
+                            TextInput::make("seo_title.{$locale}")
+                                ->label(__('seo.field.title'))
+                                ->maxLength(120)
+                                ->live(onBlur: true)
+                                ->helperText(__('seo.field.titleHelp', ['min' => 30, 'max' => 60])),
+                            Textarea::make("seo_description.{$locale}")
+                                ->label(__('seo.field.description'))
+                                ->rows(3)
+                                ->maxLength(300)
+                                ->live(onBlur: true)
+                                ->helperText(__('seo.field.descriptionHelp', ['min' => 70, 'max' => 160])),
+                        ], 'seo-locales'),
+
+                        View::make('seo::filament.serp-preview')
+                            ->viewData(fn (Get $get): array => [
+                                'title' => $get('seo_title.'.LocaleTabs::PRIMARY),
+                                'description' => $get('seo_description.'.LocaleTabs::PRIMARY),
+                                'url' => (string) config('app.url'),
+                            ]),
                     ]),
             ]);
     }

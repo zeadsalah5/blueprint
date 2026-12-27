@@ -40,8 +40,8 @@ class HomeController extends Controller
             // The homepage is the one page that carries the full Organization
             // and WebSite graphs; every other page would only repeat them.
             'seo' => $seo->handle(SeoPageContext::forIndex(
-                title: $homepage->heroTitle($locale) ?? (string) __('brand'),
-                description: $homepage->heroText($locale),
+                title: $homepage->seoTitle($locale) ?? $homepage->heroTitle($locale) ?? (string) __('brand'),
+                description: $homepage->seoDescription($locale) ?? $homepage->heroText($locale),
                 alternates: Alternates::forRoute('home'),
                 graphs: array_filter([PageSchema::faqPage($faqs)]),
                 withBusiness: true,
