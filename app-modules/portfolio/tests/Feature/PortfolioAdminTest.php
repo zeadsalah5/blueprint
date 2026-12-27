@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+use Finishing\Content\Filament\Resources\Pages\EditPost;
+use Finishing\Content\Models\Post;
+use Finishing\Core\Enums\PublishStatus;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
+use Finishing\Portfolio\Filament\Resources\Pages\EditShowcaseProject;
+use Finishing\Portfolio\Models\ShowcaseProject;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
 
 use function Pest\Laravel\actingAs;
@@ -32,3 +38,38 @@ it('renders every content and portfolio screen on the admin panel', function (st
     '/admin/showcase-projects',
     '/admin/showcase-projects/create',
 ]);
+
+dataset('publishable', [
+    'article' => [EditPost::class, Post::class],
+    'project' => [EditShowcaseProject::class, ShowcaseProject::class],
+]);
+
+it('saves an edit to a published record, and can still archive it', function (string $page, string $model, int $days): void {
+    $record = $model::factory()->create(['status' => PublishStatus::Published, 'published_at' => now()->addDays($days)]);
+
+    Livewire::test($page, ['record' => $record->getRouteKey()])
+        ->fillForm(['title' => ['ar' => 'عنوان معدّل']])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($record->refresh()->getTranslation('title', 'ar'))->toBe('عنوان معدّل')
+        ->and($record->status)->toBe(PublishStatus::Published);
+
+    Livewire::test($page, ['record' => $record->getRouteKey()])
+        ->fillForm(['status' => PublishStatus::Archived->value])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($record->refresh()->status)->toBe(PublishStatus::Archived);
+})->with('publishable')->with(['live' => -1, 'scheduled' => 3]);
+
+it('will not let the edit form publish a draft', function (string $page, string $model): void {
+    $record = $model::factory()->create(['status' => PublishStatus::Draft]);
+
+    Livewire::test($page, ['record' => $record->getRouteKey()])
+        ->fillForm(['status' => PublishStatus::Published->value])
+        ->call('save')
+        ->assertHasFormErrors(['status']);
+
+    expect($record->refresh()->status)->toBe(PublishStatus::Draft);
+})->with('publishable');

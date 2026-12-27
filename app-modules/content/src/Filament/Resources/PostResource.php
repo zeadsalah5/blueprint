@@ -136,7 +136,13 @@ class PostResource extends Resource
                     Select::make('status')
                         ->label('الحالة')
                         // Publishing is an Action, not a dropdown (ADR 33).
-                        ->options([
+                        // `published` is offered only to a record that already is, or saving
+                        // an edit to it would be refused. The status, not isPublished():
+                        // a future date does not count as published there.
+                        ->options(static fn (?Post $record): array => [
+                            ...($record?->status === PublishStatus::Published
+                                ? [PublishStatus::Published->value => PublishStatus::Published->label()]
+                                : []),
                             PublishStatus::Draft->value => PublishStatus::Draft->label(),
                             PublishStatus::Archived->value => PublishStatus::Archived->label(),
                         ])
