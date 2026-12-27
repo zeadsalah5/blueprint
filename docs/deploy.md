@@ -118,25 +118,22 @@ MAIL_MAILER=log
 ## Keeping crawlers out
 
 The preview is a second copy of the same Arabic content, so it must never
-compete with the real site. The root `.htaccess` sends, on every response:
-
-```
-Header always set X-Robots-Tag "noindex, nofollow, noarchive"
-```
+compete with the real site. One switch decides: «السماح بالفهرسة» in the panel's
+crawler settings (ADR 147), off on every new deployment and tied to the domain it
+was turned on for. While it is off the application sends `X-Robots-Tag: noindex,
+nofollow` and the same meta tag on everything it serves.
 
 This is **not** done with `robots.txt: Disallow: /`, and that is deliberate. A
 disallowed URL is never fetched, so the crawler never reads the `noindex` and
 can still list the URL from a link elsewhere. Letting it fetch and read
 `noindex` is what actually keeps the page out of the index.
 
-The application says the same by itself (ADR 147): until «السماح بالفهرسة» is
-turned on in the panel's crawler settings, it sends `X-Robots-Tag` and a noindex
-meta tag on everything it serves. The `.htaccess` line also covers files it does
-not serve, such as images.
+The root `.htaccess` is not in the repository's root, so a deploy never touches it.
+Its text is `docs/hosting/public_html.htaccess`. An older copy on the server also
+carried an `X-Robots-Tag` line, which would have kept the site hidden after the switch
+was turned on. Check that it is gone: `grep -i robots .htaccess` prints only a comment.
 
-**At launch**, on the final domain and with `APP_URL` set to it: remove the
-`X-Robots-Tag` line from `.htaccess`, then turn the switch on. Either one left
-closed keeps the site out of search.
+**At launch**, on the final domain and with `APP_URL` set to it: turn the switch on.
 
 On this temporary domain Hostinger's CDN answers `/robots.txt` itself (`Disallow: /` for
 Googlebot), so the application's own file is not what visitors get. Check it again on the

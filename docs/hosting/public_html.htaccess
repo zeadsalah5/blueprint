@@ -1,0 +1,15 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Force HTTPS behind Hostinger's proxy.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# No X-Robots-Tag here. The application sends it, and stops sending it, from one
+# switch in the panel («السماح بالفهرسة»). A second one here would keep the site
+# hidden after that switch is turned on.
+
+# Only public/ is reachable; the application itself stays private.
+RewriteRule ^(.*)$ public/$1 [L]

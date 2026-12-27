@@ -13,10 +13,16 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
+    # One address per page: no trailing slash, and never /public in it. Read from
+    # THE_REQUEST, what the visitor asked for, because on shared hosting the root
+    # .htaccess has already put /public in front of REQUEST_URI by now. NE keeps
+    # an encoded path from being encoded twice.
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    RewriteCond %{THE_REQUEST} \s/+(?:public/+)?([^\s?\\]*[^\s?/\\])/+[?\s]
+    RewriteRule ^ /%1 [L,R=301,NE]
+
+    RewriteCond %{THE_REQUEST} \s/+public(?:/+([^\s?\\]*))?[?\s]
+    RewriteRule ^ /%1 [L,R=301,NE]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
