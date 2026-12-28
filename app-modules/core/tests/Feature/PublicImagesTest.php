@@ -89,6 +89,16 @@ it('edits and clears the description of an image already there', function (): vo
     expect($area->refresh()->getMedia(Area::MEDIA_COVER))->toHaveCount(1);
 });
 
+it('shows a phone the area photograph, but not the empty frame', function (): void {
+    $area = Area::factory()->active()->create(['slug' => 'maadi']);
+
+    get('/areas/maadi')->assertSee('place-media hide-m', false);
+
+    $area->addMedia(UploadedFile::fake()->image('a.jpg', 900, 600))->toMediaCollection(Area::MEDIA_COVER);
+
+    get('/areas/maadi')->assertSee('class="place-media"', false)->assertDontSee('place-media hide-m', false);
+});
+
 it('puts the homepage images in the hero, and draws the brand frame for a missing one', function (): void {
     get('/')->assertOk()->assertSee('ph-brand is-forest', false)->assertDontSee('fetchpriority="high"', false);
 

@@ -9,6 +9,7 @@
 <x-layouts.public :seo="$seo" active="areas">
 
     @php($area = $page->area)
+    @php($hasPhoto = ! $area->image->missing())
 
     <section class="place-hero">
         <div class="wrap" style="padding-block: 28px 0">
@@ -17,7 +18,7 @@
             </div>
 
             <div class="g g12 t-stack" style="gap: 48px; margin-top: 40px; align-items: end">
-                <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 22px; padding-bottom: 64px">
+                <div @class(['place-text', 'has-photo' => $hasPhoto])>
                     @if ($page->regionName)
                         <span class="badge-loc" style="align-self: flex-start">
                             <x-ui.icon name="pin" size="sm" />{{ $page->regionName }}
@@ -40,7 +41,8 @@
                     </div>
                 </div>
 
-                <div class="hide-m" style="grid-column: 8 / span 5; position: relative; align-self: stretch; min-height: 460px">
+                {{-- A phone gets the photograph, but not the empty brand frame. --}}
+                <div @class(['place-media', 'hide-m' => ! $hasPhoto])>
                     <x-ui.figure
                         brand="forest"
                         :image="$area->image"

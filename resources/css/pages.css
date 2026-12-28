@@ -260,6 +260,8 @@
   .place-hero { background: var(--color-ink); color: var(--color-canvas); }
   .place-name { font-size: 112px; line-height: .95; font-weight: 700; letter-spacing: -0.035em; }
   :lang(ar) .place-name { font-size: 96px; line-height: 1.2; }
+  .place-text { grid-column: span 7; display: flex; flex-direction: column; gap: 22px; padding-bottom: calc(var(--spacing) * 16); }
+  .place-media { grid-column: 8 / span 5; position: relative; align-self: stretch; min-height: 460px; }
   .mini-map { position: absolute; bottom: 20px; inset-inline-start: -40px; background: var(--color-canvas); border-radius: var(--radius-lg); padding: calc(var(--spacing) * 2.5); box-shadow: var(--shadow-xl); }
   .glance {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -398,6 +400,8 @@
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
   .glance > div { padding: calc(var(--spacing) * 4); }
   .mini-map { display: none; }
+  .place-text.has-photo { padding-bottom: 0; }
+  .place-media { min-height: 300px; }
   .srch input { height: 54px; }
   .cta-f { padding-block: 0 72px; }
   .cta-box { border-radius: var(--radius-2xl); }
