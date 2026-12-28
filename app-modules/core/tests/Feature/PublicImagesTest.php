@@ -6,7 +6,7 @@ use Finishing\Catalog\Filament\Resources\Pages\EditArea;
 use Finishing\Catalog\Filament\Resources\Pages\EditService;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
-use Finishing\Core\Actions\GetHeroImages;
+use Finishing\Core\Actions\GetHomeImages;
 use Finishing\Core\Actions\MovePublicImages;
 use Finishing\Core\Filament\Pages\HomepageSettingsPage;
 use Finishing\Core\Models\SiteImage;
@@ -89,6 +89,26 @@ it('edits and clears the description of an image already there', function (): vo
     expect($area->refresh()->getMedia(Area::MEDIA_COVER))->toHaveCount(1);
 });
 
+it('lays a small image over the service photograph only when there is one', function (): void {
+    $service = Service::factory()->published()->create(['slug' => 'kitchens', 'name' => ['ar' => 'مطابخ', 'en' => 'Kitchens']]);
+
+    get('/services/kitchens')->assertSee('is-forest', false)->assertSee('is-sand', false);
+
+    $service->addMedia(UploadedFile::fake()->image('a.jpg', 900, 600))->toMediaCollection(Service::MEDIA_CARD);
+
+    get('/services/kitchens')->assertDontSee('is-sand', false);
+
+    Livewire::test(EditService::class, ['record' => $service->getRouteKey()])
+        ->fillForm([
+            'detail' => [UploadedFile::fake()->image('handle.jpg', 900, 600)],
+            'image_alt' => [Service::MEDIA_DETAIL => ['ar' => 'مقبض ضلفة مطبخ']],
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    get('/services/kitchens')->assertSee('alt="مقبض ضلفة مطبخ"', false)->assertDontSee('is-sand', false);
+});
+
 it('shows a phone the area photograph, but not the empty frame', function (): void {
     $area = Area::factory()->active()->create(['slug' => 'maadi']);
 
@@ -116,7 +136,7 @@ it('puts the homepage images in the hero, and draws the brand frame for a missin
         ->assertDontSee('ph-brand is-forest', false)
         ->assertSee('ph-brand is-sand', false);
 
-    $images = app(GetHeroImages::class)->handle('en');
+    $images = app(GetHomeImages::class)->handle('en');
 
     // On the English page an undescribed image is decorative.
     expect($images->main->missing())->toBeFalse()

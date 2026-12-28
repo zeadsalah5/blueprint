@@ -6,6 +6,7 @@ namespace Finishing\Catalog\Data\Site;
 
 use Finishing\Core\Data\FaqData;
 use Finishing\Core\Data\IconItemData;
+use Finishing\Core\Data\ImageData;
 use Spatie\LaravelData\Data;
 
 /**
@@ -45,6 +46,7 @@ class ServicePageData extends Data
         public array $regions,
         public array $related,
         public array $facts,
+        public ImageData $detail,
     ) {}
 
     /** Whether anything about the service itself is written beyond its name and summary. */

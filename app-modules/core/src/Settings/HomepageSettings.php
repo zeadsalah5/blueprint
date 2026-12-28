@@ -137,6 +137,14 @@ class HomepageSettings extends Settings
     /** @var array<string, string> under the contact page's H1, and its meta description */
     public array $contact_text;
 
+    /**
+     * The headings and short lines around the homepage's sections. A map, not
+     * a list: the template fixes where each one goes.
+     *
+     * @phpstan-var array<string, array<string, string|null>> locale => key => text
+     */
+    public array $section_texts;
+
     public static function group(): string
     {
         return 'homepage';
@@ -207,6 +215,12 @@ class HomepageSettings extends Settings
     public function contactText(string $locale): ?string
     {
         return self::override($this->contact_text, $locale);
+    }
+
+    /** An empty line is not rendered, and English never borrows the Arabic. */
+    public function sectionText(string $key, string $locale): ?string
+    {
+        return self::override([$locale => $this->section_texts[$locale][$key] ?? null], $locale);
     }
 
     public function heroCaption(string $locale): ?string

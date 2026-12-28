@@ -10,19 +10,21 @@
     'text' => null,
     'quote' => null,
     'steps' => [],
+    'eyebrow' => null,
+    'images' => null,
 ])
 
 @if ($title || $text)
     <section class="sec bg-sand" id="about">
         <div class="wrap g g12 t-stack" style="gap: 56px; align-items: center">
             <div class="about-m" style="grid-column: span 6">
-                <x-ui.figure class="zoom" variant="v6" :ratio="0.78" style="height: 640px; border-radius: var(--radius-2xl)" />
-                <x-ui.figure class="about-s" variant="v9" :ratio="1.6" />
+                <x-ui.figure class="zoom" variant="v6" :image="$images?->aboutMain" :ratio="0.78" style="height: 640px; border-radius: var(--radius-2xl)" />
+                <x-ui.figure class="about-s" variant="v9" :image="$images?->aboutSide" :ratio="1.6" />
                 <div class="about-f hide-m" aria-hidden="true"></div>
             </div>
 
             <div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px">
-                <span class="eyebrow">{{ __('home.whoEyebrow') }}</span>
+                @if ($eyebrow)<span class="eyebrow">{{ $eyebrow }}</span>@endif
 
                 @if ($title)<h2 class="t-h1">{{ $title }}</h2>@endif
                 @if ($text)<p class="t-lead">{{ $text }}</p>@endif

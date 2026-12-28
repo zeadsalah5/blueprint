@@ -84,6 +84,9 @@ class Service extends Model implements HasPublicImages, HasSeoMeta, SearchableRe
     /** Square-ish image used on listing cards. */
     public const string MEDIA_CARD = 'card';
 
+    /** Small image laid over the corner of the main one on the service page. */
+    public const string MEDIA_DETAIL = 'detail';
+
     /** @var list<string> */
     protected $fillable = [
         'service_category_id', 'name', 'summary', 'slug', 'body',
@@ -122,6 +125,7 @@ class Service extends Model implements HasPublicImages, HasSeoMeta, SearchableRe
     {
         $this->addMediaCollection(self::MEDIA_HERO)->singleFile();
         $this->addMediaCollection(self::MEDIA_CARD)->singleFile();
+        $this->addMediaCollection(self::MEDIA_DETAIL)->singleFile();
     }
 
     /**

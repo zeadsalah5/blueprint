@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Support\Alternates;
 use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetHomeCatalog;
-use Finishing\Core\Actions\GetHeroImages;
+use Finishing\Core\Actions\GetHomeImages;
 use Finishing\Core\Data\StatData;
 use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
@@ -23,7 +23,7 @@ use Illuminate\Contracts\View\View;
  */
 class HomeController extends Controller
 {
-    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work, GetHeroImages $heroImages): View
+    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work, GetHomeImages $images): View
     {
         $locale = app()->getLocale();
         $homepage = $chrome->homepage();
@@ -53,7 +53,8 @@ class HomeController extends Controller
             'heroEyebrow' => $homepage->heroEyebrow($locale),
             'heroTitle' => $homepage->heroTitle($locale),
             'heroText' => $homepage->heroText($locale),
-            'heroImages' => $heroImages->handle($locale),
+            'images' => $images->handle($locale),
+            'line' => static fn (string $key): ?string => $homepage->sectionText($key, $locale),
             'heroCaption' => $homepage->heroCaption($locale),
             'scopeItems' => $homepage->scopeItems($locale),
             'aboutTitle' => $homepage->aboutTitle($locale),

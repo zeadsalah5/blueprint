@@ -17,7 +17,9 @@
             :title="$heroTitle"
             :text="$heroText"
             :caption="$heroCaption"
-            :images="$heroImages"
+            :images="$images"
+            :explore="$line('heroExplore')"
+            :visit="$line('heroVisit')"
         >
             <x-home.scope-strip :items="$scopeItems" />
         </x-home.hero>
@@ -30,9 +32,9 @@
             <div class="wrap">
                 <div class="between" style="margin-bottom: 48px">
                     <x-ui.section-heading
-                        :eyebrow="__('home.svcEyebrow')"
-                        :title="__('home.svcTitle')"
-                        :text="__('home.svcText')"
+                        :eyebrow="$line('svcEyebrow')"
+                        :title="$line('svcTitle')"
+                        :text="$line('svcText')"
                         style="max-width: 680px"
                     />
                     <a href="{{ lroute('services.index') }}" class="lnk">
@@ -50,6 +52,8 @@
         :text="$aboutText"
         :quote="$aboutQuote"
         :steps="$aboutSteps"
+        :eyebrow="$line('whoEyebrow')"
+        :images="$images"
     />
 
     @if ($projects !== [])
@@ -57,8 +61,8 @@
             <div class="wrap">
                 <div class="between" style="margin-bottom: 48px">
                     <x-ui.section-heading
-                        :eyebrow="__('home.projEyebrow')"
-                        :title="__('home.projTitle')"
+                        :eyebrow="$line('projEyebrow')"
+                        :title="$line('projTitle')"
                     />
                     <a class="btn btn-secondary" href="{{ lroute('projects.index') }}">
                         {{ __('viewAll') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
@@ -79,10 +83,10 @@
             <div class="wrap g g12 t-stack" style="gap: 48px">
                 <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
                     <x-ui.section-heading
-                        :eyebrow="__('home.whyEyebrow')"
-                        :title="__('home.whyTitle')"
+                        :eyebrow="$line('whyEyebrow')"
+                        :title="$line('whyTitle')"
                     >
-                        <p class="t-body">{{ __('home.whyText') }}</p>
+                        @if ($line('whyText'))<p class="t-body">{{ $line('whyText') }}</p>@endif
                     </x-ui.section-heading>
 
                     <div class="hide-t" style="margin-top: 32px; opacity: .5" aria-hidden="true">
@@ -104,9 +108,9 @@
             <div class="wrap">
                 <div class="between" style="margin-bottom: 48px">
                     <x-ui.section-heading
-                        :eyebrow="__('home.lvlEyebrow')"
-                        :title="__('home.lvlTitle')"
-                        :text="__('home.lvlText')"
+                        :eyebrow="$line('lvlEyebrow')"
+                        :title="$line('lvlTitle')"
+                        :text="$line('lvlText')"
                         style="max-width: 680px"
                     />
                 </div>
@@ -117,9 +121,11 @@
                     @endforeach
                 </div>
 
-                <p class="row t-small t-muted" style="gap: 10px; margin-top: 28px; justify-content: center">
-                    <x-ui.icon name="info" size="sm" />{{ __('home.lvlHelp') }}
-                </p>
+                @if ($line('lvlHelp'))
+                    <p class="row t-small t-muted" style="gap: 10px; margin-top: 28px; justify-content: center">
+                        <x-ui.icon name="info" size="sm" />{{ $line('lvlHelp') }}
+                    </p>
+                @endif
             </div>
         </section>
     @endif
@@ -128,8 +134,8 @@
         <section class="sec-m bg-white" id="process">
             <div class="wrap">
                 <x-ui.section-heading
-                    :eyebrow="__('home.procEyebrow')"
-                    :title="__('home.procTitle')"
+                    :eyebrow="$line('procEyebrow')"
+                    :title="$line('procTitle')"
                     style="max-width: 680px; margin-bottom: 64px"
                 />
 
@@ -150,9 +156,9 @@
             <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
                 <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 20px">
                     <x-ui.section-heading
-                        :eyebrow="__('home.areaEyebrow')"
-                        :title="__('home.areaTitle')"
-                        :text="__('home.areaText')"
+                        :eyebrow="$line('areaEyebrow')"
+                        :title="$line('areaTitle')"
+                        :text="$line('areaText')"
                     />
 
                     <div class="map hide-m" aria-hidden="true">
@@ -167,7 +173,7 @@
                     @endforeach
 
                     <div class="area-ask row m-col">
-                        <span class="t-bold">{{ __('home.areaAsk') }}</span>
+                        @if ($line('areaAsk'))<span class="t-bold">{{ $line('areaAsk') }}</span>@endif
                         <x-site.contact-buttons variant="quiet" size="sm" />
                     </div>
                 </div>
@@ -179,8 +185,8 @@
         <section class="sec bg-white" id="testimonials">
             <div class="wrap">
                 <x-ui.section-heading
-                    :eyebrow="__('home.testEyebrow')"
-                    :title="__('home.testTitle')"
+                    :eyebrow="$line('testEyebrow')"
+                    :title="$line('testTitle')"
                 />
 
                 <div class="g g3" style="gap: 24px; margin-top: 48px">
@@ -197,8 +203,8 @@
             <div class="wrap g g12 t-stack" style="gap: 48px">
                 <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px">
                     <x-ui.section-heading
-                        :eyebrow="__('home.faqEyebrow')"
-                        :title="__('home.faqTitle')"
+                        :eyebrow="$line('faqEyebrow')"
+                        :title="$line('faqTitle')"
                     >
                         @if ($faqText)
                             <p class="t-body">{{ $faqText }}</p>
@@ -213,8 +219,8 @@
     @endif
 
     <x-ui.cta-banner
-        :eyebrow="__('ctaVisit')"
-        :title="__('home.ctaTitle')"
-        :text="__('home.ctaText')"
+        :eyebrow="$line('ctaEyebrow')"
+        :title="$line('ctaTitle')"
+        :text="$line('ctaText')"
     />
 </x-layouts.public>

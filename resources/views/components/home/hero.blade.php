@@ -15,6 +15,8 @@
     'text' => null,
     'caption' => null,
     'images' => null,
+    'explore' => null,
+    'visit' => null,
 ])
 
 @php
@@ -35,7 +37,7 @@
                 <a href="#cta" class="btn btn-primary" data-event="cta_quote">
                     {{ __('ctaQuote') }} <x-ui.icon name="arrowR" size="sm" />
                 </a>
-                <a href="{{ lroute('services.index') }}" class="btn btn-secondary">{{ __('ctaExplore') }}</a>
+                @if ($explore)<a href="{{ lroute('services.index') }}" class="btn btn-secondary">{{ $explore }}</a>@endif
             </div>
 
             <div class="row row-wrap t-small t-muted" style="gap: 18px">
@@ -46,9 +48,11 @@
                         <bdi dir="ltr">{{ $company->primaryPhone() }}</bdi>
                     </a>
                 @endif
-                <span class="row" style="gap: 8px">
-                    <x-ui.icon name="cal" size="sm" />{{ __('home.heroVisit') }}
-                </span>
+                @if ($visit)
+                    <span class="row" style="gap: 8px">
+                        <x-ui.icon name="cal" size="sm" />{{ $visit }}
+                    </span>
+                @endif
             </div>
         </div>
 

@@ -10,6 +10,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
@@ -81,6 +82,8 @@ class HomepageSettingsPage extends SettingsPage
                                 ->maxLength(120),
                         ], 'hero-locales'),
 
+                        self::lines('hero', ['heroExplore' => 'زرار «استكشف»', 'heroVisit' => 'السطر تحت الأزرار']),
+
                         self::iconItems('scope_items', 'نطاق العمل', 'إضافة بند')
                             ->helperText('الشريط أسفل الواجهة. أربعة بنود في التصميم.'),
                     ]),
@@ -97,6 +100,15 @@ class HomepageSettingsPage extends SettingsPage
                         ImageUpload::make('hero_side_2', 'الصورة الجانبية السفلى', SiteImage::HERO_SIDE_TWO, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
                     ]),
 
+                Section::make('صور قسم «من نحن»')
+                    ->model(SiteImage::query()->firstOrCreate(['key' => SiteImage::HOMEPAGE]))
+                    ->columnSpanFull()
+                    ->columns(2)
+                    ->schema([
+                        ImageUpload::make('about_main', 'الصورة الكبيرة', SiteImage::ABOUT_MAIN, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                        ImageUpload::make('about_side', 'الصورة الصغيرة فوقها', SiteImage::ABOUT_SIDE, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                    ]),
+
                 Section::make('من نحن')
                     ->schema([
                         LocaleTabs::make(fn (string $locale): array => [
@@ -111,18 +123,22 @@ class HomepageSettingsPage extends SettingsPage
                                 ->rows(2),
                         ], 'about-locales'),
 
+                        self::lines('who', ['whoEyebrow' => 'السطر التمهيدي']),
+
                         self::textItems('about_steps', 'طريقتنا', 'إضافة خطوة')
                             ->helperText('الترقيم يأتي من الترتيب، فلا داعي لكتابته.'),
                     ]),
 
                 Section::make('لماذا نحن')
                     ->schema([
+                        self::lines('why', ['whyEyebrow' => 'السطر التمهيدي', 'whyTitle' => 'العنوان', 'whyText' => 'النص']),
                         self::iconItems('strengths', 'الالتزامات', 'إضافة التزام')
                             ->helperText('وعود قليلة وواضحة. لا أرقام ولا نسب غير موثّقة.'),
                     ]),
 
                 Section::make('طريقة العمل')
                     ->schema([
+                        self::lines('proc', ['procEyebrow' => 'السطر التمهيدي', 'procTitle' => 'العنوان']),
                         self::textItems('process_steps', 'الخطوات', 'إضافة خطوة')
                             ->helperText('تظهر في الصفحة الرئيسية وفي كل صفحة منطقة.'),
                     ]),
@@ -135,6 +151,7 @@ class HomepageSettingsPage extends SettingsPage
 
                 Section::make('أسئلة شائعة')
                     ->schema([
+                        self::lines('faq', ['faqEyebrow' => 'السطر التمهيدي', 'faqTitle' => 'العنوان']),
                         Repeater::make('faqs')
                             ->label('الأسئلة')
                             ->schema([
@@ -153,6 +170,29 @@ class HomepageSettingsPage extends SettingsPage
                             ->reorderable()
                             ->collapsed()
                             ->itemLabel(fn (array $state): ?string => $state['question_ar'] ?? null),
+                    ]),
+
+                Section::make('عناوين باقي الأقسام')
+                    ->description('السطر الفاضي لا يظهر. الخدمات والمناطق والمستويات والمشاريع والآراء نفسها تتعدل من صفحاتها، والقسم اللي مالوش محتوى مايظهرش.')
+                    ->schema([
+                        Section::make('الخدمات')->collapsed()->schema([
+                            self::lines('svc', ['svcEyebrow' => 'السطر التمهيدي', 'svcTitle' => 'العنوان', 'svcText' => 'النص']),
+                        ]),
+                        Section::make('المشاريع')->collapsed()->schema([
+                            self::lines('proj', ['projEyebrow' => 'السطر التمهيدي', 'projTitle' => 'العنوان']),
+                        ]),
+                        Section::make('مستويات التشطيب')->collapsed()->schema([
+                            self::lines('lvl', ['lvlEyebrow' => 'السطر التمهيدي', 'lvlTitle' => 'العنوان', 'lvlText' => 'النص', 'lvlHelp' => 'السطر تحت المستويات']),
+                        ]),
+                        Section::make('المناطق')->collapsed()->schema([
+                            self::lines('area', ['areaEyebrow' => 'السطر التمهيدي', 'areaTitle' => 'العنوان', 'areaText' => 'النص', 'areaAsk' => 'السؤال جنب أزرار التواصل']),
+                        ]),
+                        Section::make('آراء العملاء')->collapsed()->schema([
+                            self::lines('test', ['testEyebrow' => 'السطر التمهيدي', 'testTitle' => 'العنوان']),
+                        ]),
+                        Section::make('نموذج الطلب آخر الصفحة')->collapsed()->schema([
+                            self::lines('cta', ['ctaEyebrow' => 'السطر التمهيدي', 'ctaTitle' => 'العنوان', 'ctaText' => 'النص']),
+                        ]),
                     ]),
 
                 Section::make('نصوص الطلب والتواصل')
@@ -209,6 +249,22 @@ class HomepageSettingsPage extends SettingsPage
                             ]),
                     ]),
             ]);
+    }
+
+    /**
+     * The fixed lines around one section, in both languages.
+     *
+     * @param  array<string, string>  $fields  key in `section_texts` => label
+     */
+    private static function lines(string $section, array $fields): Tabs
+    {
+        return LocaleTabs::make(static fn (string $locale): array => array_map(
+            static fn (string $key, string $label): Textarea|TextInput => str_ends_with($key, 'Text')
+                ? Textarea::make("section_texts.{$locale}.{$key}")->label($label)->rows(3)->maxLength(400)
+                : TextInput::make("section_texts.{$locale}.{$key}")->label($label)->maxLength(160),
+            array_keys($fields),
+            array_values($fields),
+        ), "{$section}-lines-locales");
     }
 
     /** A reorderable list of icon + title + text, the shape the design reuses. */

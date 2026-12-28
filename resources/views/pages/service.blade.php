@@ -53,12 +53,16 @@
                     :eager="true"
                     style="height: 600px; border-radius: var(--radius-2xl)"
                 />
-                <x-ui.figure
-                    class="hide-m"
-                    brand="sand"
-                    :ratio="1.6"
-                    style="position: absolute; width: 38%; height: 220px; bottom: -32px; inset-inline-start: -32px; border: 8px solid var(--color-canvas); border-radius: var(--radius-2xl)"
-                />
+                {{-- An empty frame belongs beside another empty frame, not on top of a photograph. --}}
+                @if (! $page->detail->missing() || $service->image->missing())
+                    <x-ui.figure
+                        class="hide-m"
+                        brand="sand"
+                        :image="$page->detail"
+                        :ratio="1.6"
+                        style="position: absolute; width: 38%; height: 220px; bottom: -32px; inset-inline-start: -32px; border: 8px solid var(--color-canvas); border-radius: var(--radius-2xl)"
+                    />
+                @endif
             </div>
         </div>
     </section>

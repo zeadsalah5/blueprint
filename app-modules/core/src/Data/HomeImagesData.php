@@ -6,12 +6,14 @@ namespace Finishing\Core\Data;
 
 use Spatie\LaravelData\Data;
 
-/** The homepage hero's three frames. A missing one draws the brand frame. */
-class HeroImagesData extends Data
+/** The homepage's own images. A missing one draws its placeholder frame. */
+class HomeImagesData extends Data
 {
     public function __construct(
         public ImageData $main,
         public ImageData $side,
         public ImageData $sideTwo,
+        public ImageData $aboutMain,
+        public ImageData $aboutSide,
     ) {}
 }

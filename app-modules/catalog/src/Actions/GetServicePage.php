@@ -18,6 +18,7 @@ use Finishing\Catalog\Models\Material;
 use Finishing\Catalog\Models\Service;
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Data\IconItemData;
+use Finishing\Core\Data\ImageData;
 use Finishing\Core\Support\Icons;
 use Finishing\Core\Support\LocalisedList;
 use Illuminate\Database\Eloquent\Collection;
@@ -69,6 +70,7 @@ final class GetServicePage implements Action
             regions: $this->serviceRegions($service, $locale),
             related: [],
             facts: $this->facts($service, $stages, $levels, $locale),
+            detail: ImageData::forMedia($service, Service::MEDIA_DETAIL, (string) $service->getTranslation('name', $locale), $locale),
         );
 
         // A page with nothing of its own should not be a list of other pages.

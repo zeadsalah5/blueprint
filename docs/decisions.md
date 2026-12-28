@@ -203,6 +203,7 @@
 | 160 | 2026-12-26 | **One route may be framed by other sites, and it runs outside the `web` group** | No session means no cookie on somebody else's visitors. |
 | 161 | 2026-12-29 | **Panel image fields write to the `public` disk, set once in `core`; the default disk stays private** | Filament takes the application's default disk, not medialibrary's, so uploads landed where no visitor can read them. Making the default public would have exposed customers' files. |
 | 162 | 2026-12-29 | **An image's description lives on its media row, per language** | One place for every model, and it goes with the image. The homepage's images hang off `site_images`, because settings cannot own media. |
+| 163 | 2026-12-29 | Every homepage line around a section (eyebrows, headings, notes, the second hero button) lives in one settings property, `homepage.section_texts`, a map of locale to key to text. An empty line is not rendered and English never falls back to Arabic. The order of the sections stays in the template | The owner wants to edit the homepage without a deploy. One map keeps 28 lines from becoming 28 properties, and nothing visible depends on its key order, so the list rule of ADR 34 does not apply. Lines that other pages share (`home.faqEyebrow`, `home.projTitle`) stay in the language files for those pages. |
 
 ## Hosting pivot — 2026-12-01
 

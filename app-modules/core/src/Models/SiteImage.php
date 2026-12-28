@@ -31,12 +31,16 @@ class SiteImage extends Model implements HasPublicImages
 
     public const string HERO_SIDE_TWO = 'hero-side-2';
 
+    public const string ABOUT_MAIN = 'about-main';
+
+    public const string ABOUT_SIDE = 'about-side';
+
     /** @var list<string> */
     protected $fillable = ['key'];
 
     public function registerMediaCollections(): void
     {
-        foreach ([self::HERO_MAIN, self::HERO_SIDE, self::HERO_SIDE_TWO] as $collection) {
+        foreach ([self::HERO_MAIN, self::HERO_SIDE, self::HERO_SIDE_TWO, self::ABOUT_MAIN, self::ABOUT_SIDE] as $collection) {
             $this->addMediaCollection($collection)->singleFile();
         }
     }
