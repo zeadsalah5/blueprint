@@ -7,11 +7,13 @@ use Finishing\Crm\Data\LeadSubmission;
 use Finishing\Crm\Enums\LeadSource;
 use Finishing\Crm\Filament\Resources\LeadResource;
 use Finishing\Crm\Listeners\NotifyStaffOfLead;
+use Finishing\Crm\Mail\NewLeadForStaff;
 use Finishing\Crm\Models\Lead;
 use Finishing\Identity\Enums\StaffRole;
 use Finishing\Identity\Models\User;
 use Illuminate\Events\CallQueuedListener;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Spatie\Permission\Models\Role;
 
@@ -75,4 +77,37 @@ it('has a bell on the panel', function (): void {
     actingAs(User::factory()->role(StaffRole::Admin)->create());
 
     get('/admin')->assertOk()->assertSee('database-notifications', false);
+});
+
+it('emails the same people, without the visitor\'s name or number', function (): void {
+    Mail::fake();
+    $manager = User::factory()->role(StaffRole::SalesManager)->create();
+    $left = User::factory()->role(StaffRole::Admin)->create(['is_active' => false]);
+    $editor = User::factory()->role(StaffRole::ContentEditor)->create();
+    $agents = User::factory()->role(StaffRole::SalesAgent)->count(2)->create();
+
+    $lead = sendLead();
+
+    Mail::assertQueued(NewLeadForStaff::class, static fn (NewLeadForStaff $mail): bool => $mail->hasTo($manager->email));
+    Mail::assertNotQueued(NewLeadForStaff::class, static fn (NewLeadForStaff $mail): bool => $mail->hasTo($left->email) || $mail->hasTo($editor->email));
+
+    foreach ($agents as $agent) {
+        $sent = Mail::queued(NewLeadForStaff::class, static fn (NewLeadForStaff $mail): bool => $mail->hasTo($agent->email));
+        expect($sent)->toHaveCount($lead->assigned_to === $agent->id ? 1 : 0);
+    }
+
+    $mail = new NewLeadForStaff($lead);
+    $mail->assertHasSubject("طلب جديد {$lead->reference}");
+    $mail->assertSeeInHtml(LeadResource::getUrl('edit', ['record' => $lead], panel: 'admin'));
+    $mail->assertDontSeeInHtml('عميل تجربة');
+    $mail->assertDontSeeInHtml('01000000000');
+});
+
+it('emails nobody about a lead staff typed in themselves', function (): void {
+    Mail::fake();
+    User::factory()->role(StaffRole::Admin)->create();
+
+    sendLead(LeadSource::Manual);
+
+    Mail::assertNothingQueued();
 });

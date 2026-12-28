@@ -13,7 +13,7 @@ use Finishing\Notifications\Enums\MessageKind;
 use Finishing\Notifications\Enums\NotificationFeature;
 use Throwable;
 
-/** Tells the person who asked that we have it. NotifyStaffOfLead rings the staff's bell. */
+/** Tells the person who asked that we have it. NotifyStaffOfLead tells the staff. */
 final class AnswerNewLead
 {
     public function __construct(private readonly CustomerMessages $messages) {}
