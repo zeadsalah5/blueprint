@@ -229,6 +229,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-28 | `0ae2a75` (edits to published services, articles and projects save; homepage search title; root `.htaccess` replaced, noindex now only from the application) | `~/site-backups/blueprint-before-0ae2a75-20261228/` |
 | 2026-12-28 | `10d3115` (quote, FAQ and contact wording edited from the panel; `SESSION_LIFETIME=480` in the server `.env`) | `~/site-backups/blueprint-before-prelaunch-20261228/` |
 | 2026-12-28 | `b7ca603` (an email to the staff for each new lead; no mail leaves while `MAIL_MAILER=log`) | `~/site-backups/blueprint-before-b7ca603-20261228/` |
+| 2026-12-28 | `e710a99` (images on the public disk with a description, homepage hero images; the migration moved the 18 images already uploaded) | `~/site-backups/blueprint-before-e710a99-20261228/` |
 
 ## The app that was here before
 
