@@ -199,8 +199,10 @@
                         :eyebrow="__('home.faqEyebrow')"
                         :title="__('home.faqTitle')"
                     >
-                        <p class="t-body">{{ __('home.faqText') }}</p>
-                        <x-site.contact-buttons variant="quiet" size="sm" />
+                        @if ($faqText)
+                            <p class="t-body">{{ $faqText }}</p>
+                            <x-site.contact-buttons variant="quiet" size="sm" />
+                        @endif
                     </x-ui.section-heading>
                 </div>
 

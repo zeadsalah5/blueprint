@@ -61,6 +61,7 @@ class HomeController extends Controller
             'strengths' => $homepage->strengths($locale),
             'processSteps' => $homepage->processSteps($locale),
             'faqs' => $faqs,
+            'faqText' => $homepage->faqText($locale),
             // The two bands the board has and phase 03 could not draw. Both
             // render nothing while they are empty, which is the rule, not a
             // gap: placeholder cards under "مشاريعنا" would be invented proof.

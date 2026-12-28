@@ -391,11 +391,16 @@ final class PageSchema
     /**
      * @return array<string, mixed>
      */
-    public static function contactPage(string $name, string $url, string $description): array
+    public static function contactPage(string $name, string $url, ?string $description): array
     {
-        return Schema::contactPage()->name($name)->url($url)->description($description)
-            ->about(Schema::organization()->setProperty('@id', BusinessSchema::id()))
-            ->toArray();
+        $page = Schema::contactPage()->name($name)->url($url)
+            ->about(Schema::organization()->setProperty('@id', BusinessSchema::id()));
+
+        if ($description !== null) {
+            $page->description($description);
+        }
+
+        return $page->toArray();
     }
 
     /**

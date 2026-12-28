@@ -43,16 +43,18 @@ class PageController extends Controller
     public function contact(SiteChrome $chrome): View
     {
         $title = (string) __('contact.hT');
+        $text = $chrome->homepage()->contactText(app()->getLocale());
 
         return view('pages.contact', [
             'seo' => $this->seo->handle(SeoPageContext::forIndex(
                 title: $title,
-                description: (string) __('contact.hD'),
+                description: $text,
                 alternates: Alternates::forRoute('contact'),
                 crumbs: $this->crumbs((string) __('contact.hE')),
-                graphs: [PageSchema::contactPage($title, lroute('contact'), (string) __('contact.hD'))],
+                graphs: [PageSchema::contactPage($title, lroute('contact'), $text)],
                 canonical: lroute('contact'),
             )),
+            'text' => $text,
             'chrome' => $chrome,
             'company' => $chrome->company(),
             'hours' => $chrome->company()->openingHours(),

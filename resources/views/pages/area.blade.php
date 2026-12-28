@@ -215,12 +215,7 @@
 
     <section class="sec-m bg-sand" id="quote">
         <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
-            <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px">
-                <span class="eyebrow">{{ __('ctaQuote') }}</span>
-                <h2 class="t-h2">{{ __('areaDetail.qfTitle', ['area' => $area->name]) }}</h2>
-                <p class="t-lead">{{ __('qfText') }}</p>
-                <x-site.contact-buttons variant="quiet" />
-            </div>
+            <x-lead.intro :title="__('areaDetail.qfTitle', ['area' => $area->name])" />
 
             <div class="card" style="grid-column: 7 / span 6; padding: 36px">
                 <x-lead.form :columns="2" />

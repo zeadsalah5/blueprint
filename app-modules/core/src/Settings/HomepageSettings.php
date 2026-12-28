@@ -113,12 +113,29 @@ class HomepageSettings extends Settings
     public array $property_types;
 
     /**
-     * The site-wide FAQ. A service or an area with its own questions adds
-     * them to its own record; this is the fallback every page can show.
+     * The site-wide FAQ, on the homepage and the services and areas indexes.
+     * A service or an area shows only the questions linked to its own record.
      *
      * @phpstan-var list<array<string, string>> each: question_ar, question_en, answer_ar, answer_en
      */
     public array $faqs;
+
+    /**
+     * Four lines that promise a visitor something: a free quote, a reply
+     * within a day. The owner words them, and an empty one is not rendered.
+     *
+     * @var array<string, string> the quote form's title on the service pages
+     */
+    public array $quote_title;
+
+    /** @var array<string, string> beside the quote form, on every page that has one */
+    public array $quote_text;
+
+    /** @var array<string, string> beside the homepage FAQ, above the contact buttons */
+    public array $faq_text;
+
+    /** @var array<string, string> under the contact page's H1, and its meta description */
+    public array $contact_text;
 
     public static function group(): string
     {
@@ -160,7 +177,8 @@ class HomepageSettings extends Settings
 
     /**
      * No fallback to Arabic here, unlike the rest of this class: an English
-     * page without its own title uses its own H1, never the Arabic title.
+     * page without its own title uses its own H1, never the Arabic title, and
+     * a promise removed from the English page stays removed.
      *
      * @param  array<string, string|null>  $values
      */
@@ -169,6 +187,26 @@ class HomepageSettings extends Settings
         $value = trim((string) ($values[$locale] ?? ''));
 
         return $value === '' ? null : $value;
+    }
+
+    public function quoteTitle(string $locale): ?string
+    {
+        return self::override($this->quote_title, $locale);
+    }
+
+    public function quoteText(string $locale): ?string
+    {
+        return self::override($this->quote_text, $locale);
+    }
+
+    public function faqText(string $locale): ?string
+    {
+        return self::override($this->faq_text, $locale);
+    }
+
+    public function contactText(string $locale): ?string
+    {
+        return self::override($this->contact_text, $locale);
     }
 
     public function heroCaption(string $locale): ?string

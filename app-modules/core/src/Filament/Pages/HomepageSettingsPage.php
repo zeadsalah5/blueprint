@@ -141,6 +141,32 @@ class HomepageSettingsPage extends SettingsPage
                             ->itemLabel(fn (array $state): ?string => $state['question_ar'] ?? null),
                     ]),
 
+                Section::make('نصوص الطلب والتواصل')
+                    ->description('جمل بتوعد الزائر بحاجة، زي مدة الرد. الجملة الفاضية لا تظهر، والنموذج نفسه يفضل ظاهر.')
+                    ->schema([
+                        LocaleTabs::make(fn (string $locale): array => [
+                            TextInput::make("quote_title.{$locale}")
+                                ->label('عنوان نموذج الطلب')
+                                ->maxLength(140)
+                                ->helperText('في صفحة الخدمات وصفحة كل خدمة.'),
+                            Textarea::make("quote_text.{$locale}")
+                                ->label('النص بجانب نموذج الطلب')
+                                ->rows(2)
+                                ->maxLength(300)
+                                ->helperText('في صفحات الخدمات والمناطق.'),
+                            Textarea::make("faq_text.{$locale}")
+                                ->label('النص بجانب الأسئلة الشائعة')
+                                ->rows(2)
+                                ->maxLength(300)
+                                ->helperText('في الصفحة الرئيسية. لو فاضي، أزرار التواصل اللي تحته تختفي معه.'),
+                            Textarea::make("contact_text.{$locale}")
+                                ->label('مقدمة صفحة التواصل')
+                                ->rows(3)
+                                ->maxLength(300)
+                                ->helperText('وهي كمان وصف الصفحة في نتائج البحث.'),
+                        ], 'promise-locales'),
+                    ]),
+
                 // The same two fields, limits and preview as the SEO tab of a
                 // service. That tab hangs off a record, and this page has none.
                 Section::make(__('seo.tab'))

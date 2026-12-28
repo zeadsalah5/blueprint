@@ -20,7 +20,7 @@
             <div class="col" style="grid-column: span 5; gap: 18px">
                 <span class="eyebrow">{{ __('contact.hE') }}</span>
                 <h1 class="t-h1">{{ __('contact.hT') }}</h1>
-                <p class="t-lead">{{ __('contact.hD') }}</p>
+                @if ($text)<p class="t-lead">{{ $text }}</p>@endif
 
                 @foreach ($cards as [$icon, $key, $value, $href, $event])
                     <a class="cc" href="{{ $href }}" data-event="{{ $event }}" @if ($key === 'whats') target="_blank" rel="noopener" @endif>
