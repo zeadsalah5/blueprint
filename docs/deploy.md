@@ -225,6 +225,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-26 | `f978c21` (phase 13, new customer messages and price index still off) | `~/site-backups/blueprint-before-phase-13-20261226/` |
 | 2026-12-26 | `6bb7fc4` (a request keeps every service it asked for) | `~/site-backups/blueprint-before-6bb7fc4-20261226/` |
 | 2026-12-26 | `8ed99a1` (forms refuse an incomplete email) | `~/site-backups/blueprint-before-8ed99a1-20261226/` |
+| 2026-12-28 | `0ae2a75` (edits to published services, articles and projects save; homepage search title; root `.htaccess` replaced, noindex now only from the application) | `~/site-backups/blueprint-before-0ae2a75-20261228/` |
 
 ## The app that was here before
 
