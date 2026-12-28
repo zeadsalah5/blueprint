@@ -114,6 +114,8 @@ it('saves an edit to a published service and leaves it published', function (): 
         ->assertFormFieldIsDisabled('status')
         ->call('save')
         ->assertHasNoFormErrors()
+        ->assertSee('الخدمة منشورة بالفعل')
+        ->assertDontSee('النشر من زر «نشر»')
         ->fillForm(['summary' => ['ar' => 'ملخص جديد']])
         ->call('save')
         ->assertHasNoFormErrors();

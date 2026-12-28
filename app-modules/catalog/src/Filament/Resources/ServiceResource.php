@@ -186,7 +186,9 @@ class ServiceResource extends Resource
                             ->native(false)
                             ->disabled(static fn (?Service $record): bool => $record?->isPublished() ?? false)
                             ->dehydrated(static fn (?Service $record): bool => ! ($record?->isPublished() ?? false))
-                            ->helperText('النشر من زر «نشر» في قائمة الخدمات، حتى تُسجَّل العملية وتُحدَّث خريطة الموقع'),
+                            ->helperText(static fn (?Service $record): string => $record?->isPublished()
+                                ? 'الخدمة منشورة بالفعل، وأي تعديل تحفظه يظهر على الموقع.'
+                                : 'النشر من زر «نشر» في قائمة الخدمات، حتى تُسجَّل العملية وتُحدَّث خريطة الموقع'),
                     ]),
 
                 SeoFields::section()->collapsed(),
