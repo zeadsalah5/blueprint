@@ -17,6 +17,7 @@
             :title="$heroTitle"
             :text="$heroText"
             :caption="$heroCaption"
+            :images="$heroImages"
         >
             <x-home.scope-strip :items="$scopeItems" />
         </x-home.hero>

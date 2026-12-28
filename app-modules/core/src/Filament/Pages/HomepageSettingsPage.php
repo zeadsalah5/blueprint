@@ -14,7 +14,9 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Finishing\Core\Filament\Support\ImageUpload;
 use Finishing\Core\Filament\Support\LocaleTabs;
+use Finishing\Core\Models\SiteImage;
 use Finishing\Core\Settings\HomepageSettings;
 use Finishing\Core\Support\Icons;
 use Illuminate\Support\Facades\Gate;
@@ -81,6 +83,18 @@ class HomepageSettingsPage extends SettingsPage
 
                         self::iconItems('scope_items', 'نطاق العمل', 'إضافة بند')
                             ->helperText('الشريط أسفل الواجهة. أربعة بنود في التصميم.'),
+                    ]),
+
+                // The images hang off a record of their own, saved with the page.
+                Section::make('صور الواجهة')
+                    ->description('الإطار الفاضي يظهر بلون العلامة وشعارها. اكتب «تعليق صورة الواجهة» بما يطابق الصورة الرئيسية.')
+                    ->model(SiteImage::query()->firstOrCreate(['key' => SiteImage::HOMEPAGE]))
+                    ->columnSpanFull()
+                    ->columns(3)
+                    ->schema([
+                        ImageUpload::make('hero_main', 'الصورة الرئيسية', SiteImage::HERO_MAIN, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                        ImageUpload::make('hero_side', 'الصورة الجانبية العليا', SiteImage::HERO_SIDE, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                        ImageUpload::make('hero_side_2', 'الصورة الجانبية السفلى', SiteImage::HERO_SIDE_TWO, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
                     ]),
 
                 Section::make('من نحن')

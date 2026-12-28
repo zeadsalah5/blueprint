@@ -55,7 +55,7 @@ class ServiceCardData extends Data
             categorySlug: $category?->slug,
             isFeatured: $service->is_featured,
             variant: $service->card_variant,
-            image: ImageData::forMedia($service, Service::MEDIA_CARD, (string) $service->getTranslation('name', $locale)),
+            image: ImageData::forMedia($service, Service::MEDIA_CARD, (string) $service->getTranslation('name', $locale), $locale),
             placeholder: Placeholder::forSlug($service->slug),
             startingPrice: $service->starting_price?->format(),
         );

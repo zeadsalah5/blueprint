@@ -6,6 +6,7 @@ namespace Finishing\Seo\Actions;
 
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Contracts\HasPublicImages;
+use Finishing\Core\Data\ImageData;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Support\Locales;
 use Finishing\Seo\Contracts\HasSeoMeta;
@@ -64,6 +65,7 @@ final class BuildSeoData implements Action
             alternates: $indexable ? $context->alternates : [],
             image: $this->image($context, $meta),
             graphs: $this->graphs($context, $locale, $meta),
+            imageAlt: $this->imageAlt($context, $locale, $meta),
         );
     }
 
@@ -144,6 +146,19 @@ final class BuildSeoData implements Action
         }
 
         return null;
+    }
+
+    /** The editor's description of the record's own image; an override image has none. */
+    private function imageAlt(SeoPageContext $context, string $locale, ?SeoMeta $meta): ?string
+    {
+        $record = $context->record;
+        $collection = $record?->seoImageCollection();
+
+        if ($meta?->ogImageUrl() !== null || ! $record instanceof HasPublicImages || $collection === null) {
+            return null;
+        }
+
+        return ImageData::forMedia($record, $collection, locale: $locale)->alt;
     }
 
     /**

@@ -49,7 +49,7 @@ final class GetArticle
             faqs: $post->faqList($locale),
             services: $this->services($post, $locale),
             related: $this->related($post, $locale),
-            cover: ImageData::forMedia($post, Post::MEDIA_COVER, (string) $post->getTranslation('title', $locale)),
+            cover: ImageData::forMedia($post, Post::MEDIA_COVER, (string) $post->getTranslation('title', $locale), $locale),
             placeholder: Placeholder::forSlug($post->slug),
             url: lroute('blog.show', $post->slug, $locale),
             authorUrl: $author?->is_active ? lroute('authors.show', $author->slug, $locale) : null,

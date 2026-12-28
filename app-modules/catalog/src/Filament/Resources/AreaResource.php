@@ -11,7 +11,6 @@ use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\PageRegistration;
@@ -30,6 +29,7 @@ use Finishing\Catalog\Enums\AreaLevel;
 use Finishing\Catalog\Filament\Support\CatalogOptions;
 use Finishing\Catalog\Models\Area;
 use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
+use Finishing\Core\Filament\Support\ImageUpload;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Filament\Support\PhotoColumn;
 use Finishing\Core\Support\Icons;
@@ -170,13 +170,7 @@ class AreaResource extends Resource
                             ->minValue(-180)
                             ->maxValue(180),
 
-                        SpatieMediaLibraryFileUpload::make('cover')
-                            ->label('صورة المنطقة')
-                            ->collection(Area::MEDIA_COVER)
-                            ->image()
-                            ->imageEditor()
-                            ->maxSize(5120)
-                            ->columnSpanFull(),
+                        ImageUpload::make('cover', 'صورة المنطقة', Area::MEDIA_COVER, 5120)->columnSpanFull(),
                     ]),
 
                 SeoFields::section()->collapsed(),

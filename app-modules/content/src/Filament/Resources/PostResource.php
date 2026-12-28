@@ -10,7 +10,6 @@ use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -28,6 +27,7 @@ use Finishing\Content\Filament\Support\ArticleBodyBlocks;
 use Finishing\Content\Models\Post;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
+use Finishing\Core\Filament\Support\ImageUpload;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Seo\Filament\Support\SeoFields;
 use Illuminate\Support\Str;
@@ -122,12 +122,7 @@ class PostResource extends Resource
 
             Section::make('الصورة')
                 ->schema([
-                    SpatieMediaLibraryFileUpload::make('cover')
-                        ->label('صورة الغلاف')
-                        ->collection(Post::MEDIA_COVER)
-                        ->image()
-                        ->imageEditor()
-                        ->maxSize(6144),
+                    ImageUpload::make('cover', 'صورة الغلاف', Post::MEDIA_COVER, 6144),
                 ]),
 
             Section::make('النشر')

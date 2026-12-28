@@ -10,7 +10,6 @@ use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -26,6 +25,7 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Finishing\Catalog\Enums\PropertyType;
 use Finishing\Core\Enums\PublishStatus;
+use Finishing\Core\Filament\Support\ImageUpload;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Portfolio\Filament\RelationManagers\ImagesRelationManager;
 use Finishing\Portfolio\Filament\RelationManagers\TestimonialsRelationManager;
@@ -129,10 +129,7 @@ class ShowcaseProjectResource extends Resource
 
             Section::make('الصورة الرئيسية')
                 ->schema([
-                    SpatieMediaLibraryFileUpload::make('cover')
-                        ->label('صورة الغلاف')
-                        ->collection(ShowcaseProject::MEDIA_COVER)
-                        ->image()->imageEditor()->maxSize(8192),
+                    ImageUpload::make('cover', 'صورة الغلاف', ShowcaseProject::MEDIA_COVER, 8192),
                 ]),
 
             Section::make('النشر')

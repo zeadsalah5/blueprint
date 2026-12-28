@@ -42,6 +42,7 @@ final class GetProjectPage
                 $project,
                 ShowcaseProject::MEDIA_COVER,
                 (string) $project->getTranslation('title', $locale),
+                $locale,
             ),
             placeholder: Placeholder::forSlug($project->slug),
         );

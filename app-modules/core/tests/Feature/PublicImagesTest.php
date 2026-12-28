@@ -1,0 +1,140 @@
+<?php
+
+declare(strict_types=1);
+
+use Finishing\Catalog\Filament\Resources\Pages\EditArea;
+use Finishing\Catalog\Filament\Resources\Pages\EditService;
+use Finishing\Catalog\Models\Area;
+use Finishing\Catalog\Models\Service;
+use Finishing\Core\Actions\GetHeroImages;
+use Finishing\Core\Actions\MovePublicImages;
+use Finishing\Core\Filament\Pages\HomepageSettingsPage;
+use Finishing\Core\Models\SiteImage;
+use Finishing\Crm\Models\Lead;
+use Finishing\Identity\Enums\StaffRole;
+use Finishing\Identity\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\get;
+
+uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    // As in production: the default disk is private.
+    config(['filesystems.default' => 'local', 'filament.default_filesystem_disk' => 'local']);
+    Storage::fake('local');
+    Storage::fake('public');
+    Queue::fake();
+
+    Role::findOrCreate(StaffRole::Admin->value, 'web');
+    actingAs(User::factory()->role(StaffRole::Admin)->create());
+});
+
+it('uploads from the panel to the disk a visitor can read, with its description', function (): void {
+    $service = Service::factory()->published()->create(['slug' => 'paint', 'name' => ['ar' => 'دهانات', 'en' => 'Painting']]);
+
+    Livewire::test(EditService::class, ['record' => $service->getRouteKey()])
+        ->fillForm([
+            'card' => [UploadedFile::fake()->image('wall.jpg', 900, 600)],
+            'image_alt' => [Service::MEDIA_CARD => ['ar' => 'عامل يدهن حائطًا أبيض']],
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $media = $service->refresh()->getFirstMedia(Service::MEDIA_CARD);
+
+    expect($media?->disk)->toBe('public')
+        ->and($media?->conversions_disk)->toBe('public')
+        ->and($media?->getCustomProperty('alt.ar'))->toBe('عامل يدهن حائطًا أبيض');
+    Storage::disk('public')->assertExists((string) $media?->getPathRelativeToRoot());
+
+    get('/services/paint')->assertSee('alt="عامل يدهن حائطًا أبيض"', false);
+    // No English description yet: the English name, never the Arabic text.
+    get('/en/services/paint')->assertSee('alt="Painting"', false)->assertDontSee('عامل يدهن');
+});
+
+it('describes the shared image with the cover, which no page draws', function (): void {
+    $service = Service::factory()->published()->create(['slug' => 'paint', 'name' => ['ar' => 'دهانات', 'en' => 'Painting']]);
+    $service->addMedia(UploadedFile::fake()->image('a.jpg', 900, 600))
+        ->withCustomProperties(['alt' => ['ar' => 'صالة بعد الدهان']])->toMediaCollection(Service::MEDIA_HERO);
+
+    get('/services/paint')->assertSee('property="og:image:alt" content="صالة بعد الدهان"', false);
+    get('/en/services/paint')->assertSee('og:image"', false)->assertDontSee('og:image:alt', false);
+});
+
+it('edits and clears the description of an image already there', function (): void {
+    $area = Area::factory()->active()->create(['slug' => 'maadi', 'name' => ['ar' => 'المعادي', 'en' => 'Maadi']]);
+    $area->addMedia(UploadedFile::fake()->image('a.jpg', 900, 600))
+        ->withCustomProperties(['alt' => ['ar' => 'شارع في المعادي']])->toMediaCollection(Area::MEDIA_COVER);
+
+    Livewire::test(EditArea::class, ['record' => $area->getRouteKey()])
+        ->assertFormSet(['image_alt.'.Area::MEDIA_COVER.'.ar' => 'شارع في المعادي'])
+        ->fillForm(['image_alt' => [Area::MEDIA_COVER => ['ar' => 'عمارة على شارع 9', 'en' => 'A building on Road 9']]])
+        ->call('save')->assertHasNoFormErrors();
+
+    get('/areas/maadi')->assertSee('alt="عمارة على شارع 9"', false);
+    get('/en/areas/maadi')->assertSee('alt="A building on Road 9"', false);
+
+    Livewire::test(EditArea::class, ['record' => $area->getRouteKey()])
+        ->fillForm(['image_alt' => [Area::MEDIA_COVER => ['ar' => null]]])
+        ->call('save')->assertHasNoFormErrors();
+
+    get('/areas/maadi')->assertSee('alt="المعادي"', false);
+    expect($area->refresh()->getMedia(Area::MEDIA_COVER))->toHaveCount(1);
+});
+
+it('puts the homepage images in the hero, and draws the brand frame for a missing one', function (): void {
+    get('/')->assertOk()->assertSee('ph-brand is-forest', false)->assertDontSee('fetchpriority="high"', false);
+
+    Livewire::test(HomepageSettingsPage::class)
+        ->fillForm([
+            'hero_main' => [UploadedFile::fake()->image('living.jpg', 1600, 1400)],
+            'image_alt' => [SiteImage::HERO_MAIN => ['ar' => 'غرفة معيشة بأرضية خشب']],
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    get('/')->assertOk()
+        ->assertSee('fetchpriority="high"', false)
+        ->assertSee('alt="غرفة معيشة بأرضية خشب"', false)
+        ->assertDontSee('ph-brand is-forest', false)
+        ->assertSee('ph-brand is-sand', false);
+
+    $images = app(GetHeroImages::class)->handle('en');
+
+    // On the English page an undescribed image is decorative.
+    expect($images->main->missing())->toBeFalse()
+        ->and($images->main->alt)->toBeNull()
+        ->and($images->side->missing())->toBeTrue();
+
+    // Saving the page again keeps the image.
+    Livewire::test(HomepageSettingsPage::class)->call('save')->assertHasNoFormErrors();
+    expect(SiteImage::query()->firstOrFail()->getMedia(SiteImage::HERO_MAIN))->toHaveCount(1);
+});
+
+it('moves public images off the private disk and leaves customers\' files alone', function (): void {
+    $service = Service::factory()->create();
+    $media = $service->addMedia(UploadedFile::fake()->image('a.jpg', 900, 600))->toMediaCollection(Service::MEDIA_CARD, 'local');
+    $private = Lead::factory()->create()->addMedia(UploadedFile::fake()->image('plan.jpg'))->toMediaCollection(Lead::ATTACHMENTS);
+
+    $path = $media->getPathRelativeToRoot();
+    $thumb = $media->getPathRelativeToRoot('thumb');
+    Storage::disk('local')->assertExists([$path, $thumb]);
+
+    expect(app(MovePublicImages::class)->handle())->toBe(1)
+        ->and($media->refresh()->disk)->toBe('public')
+        ->and($media->conversions_disk)->toBe('public')
+        ->and($private->refresh()->disk)->toBe('local');
+
+    Storage::disk('public')->assertExists([$path, $thumb]);
+    Storage::disk('local')->assertMissing([$path, $thumb]);
+    Storage::disk('local')->assertExists($private->getPathRelativeToRoot());
+
+    expect(app(MovePublicImages::class)->handle())->toBe(0);
+});

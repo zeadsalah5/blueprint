@@ -14,6 +14,7 @@
     'title',
     'text' => null,
     'caption' => null,
+    'images' => null,
 ])
 
 @php
@@ -54,9 +55,9 @@
         <div class="hero-media">
             <div class="hm-frame" aria-hidden="true"></div>
 
-            <x-ui.figure class="hm-main zoom" brand="forest" :ratio="1.1" :eager="true" />
-            <x-ui.figure class="hm-side" brand="sand" :ratio="1.4" />
-            <x-ui.figure class="hm-side2" brand="clay" :ratio="1.4" />
+            <x-ui.figure class="hm-main zoom" brand="forest" :image="$images?->main" :ratio="1.1" :eager="true" />
+            <x-ui.figure class="hm-side" brand="sand" :image="$images?->side" :ratio="1.4" />
+            <x-ui.figure class="hm-side2" brand="clay" :image="$images?->sideTwo" :ratio="1.4" />
 
             @if ($caption)
                 <p class="hm-cap t-caption t-muted">{{ $caption }}</p>

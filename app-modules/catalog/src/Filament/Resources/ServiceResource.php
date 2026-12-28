@@ -10,7 +10,6 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -33,6 +32,7 @@ use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Filament\RelationManagers\FaqsRelationManager;
+use Finishing\Core\Filament\Support\ImageUpload;
 use Finishing\Core\Filament\Support\LocaleTabs;
 use Finishing\Core\Filament\Support\PhotoColumn;
 use Finishing\Seo\Filament\Support\SeoFields;
@@ -111,19 +111,9 @@ class ServiceResource extends Resource
                 Section::make('الصور')
                     ->columns(2)
                     ->schema([
-                        SpatieMediaLibraryFileUpload::make('hero')
-                            ->label('صورة الغلاف')
-                            ->collection(Service::MEDIA_HERO)
-                            ->image()
-                            ->imageEditor()
-                            ->maxSize(5120),
+                        ImageUpload::make('hero', 'صورة الغلاف', Service::MEDIA_HERO, 5120),
 
-                        SpatieMediaLibraryFileUpload::make('card')
-                            ->label('صورة الكارت')
-                            ->collection(Service::MEDIA_CARD)
-                            ->image()
-                            ->imageEditor()
-                            ->maxSize(5120),
+                        ImageUpload::make('card', 'صورة الكارت', Service::MEDIA_CARD, 5120),
                     ]),
 
                 Section::make('المحتوى')

@@ -46,7 +46,7 @@ class ArticleCardData extends Data
             // Cairo time, as everything the visitor reads is (CLAUDE.md).
             publishedOn: $post->published_at?->timezone('Africa/Cairo')->translatedFormat('j F Y'),
             readingMinutes: $post->reading_minutes,
-            image: ImageData::forMedia($post, Post::MEDIA_COVER, (string) $post->getTranslation('title', $locale)),
+            image: ImageData::forMedia($post, Post::MEDIA_COVER, (string) $post->getTranslation('title', $locale), $locale),
             placeholder: Placeholder::forSlug($post->slug),
         );
     }

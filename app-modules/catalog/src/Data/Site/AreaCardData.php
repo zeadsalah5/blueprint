@@ -35,7 +35,7 @@ class AreaCardData extends Data
             levelLabel: $area->level->publicLabel($locale),
             regionName: $regionName,
             servicesCount: $servicesCount ?? 0,
-            image: ImageData::forMedia($area, Area::MEDIA_COVER, (string) $area->getTranslation('name', $locale)),
+            image: ImageData::forMedia($area, Area::MEDIA_COVER, (string) $area->getTranslation('name', $locale), $locale),
             placeholder: Placeholder::forSlug($area->slug),
         );
     }

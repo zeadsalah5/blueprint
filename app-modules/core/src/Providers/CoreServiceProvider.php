@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Core\Providers;
 
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Finishing\Core\Backup\DiskBackupStore;
 use Finishing\Core\Console\BackupCommands;
 use Finishing\Core\Console\PruneRealtimeEvents;
@@ -57,6 +58,12 @@ class CoreServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([...BackupCommands::all(), PruneRealtimeEvents::class]);
         }
+
+        // Every image field in the panel is for the public site. The default
+        // disk is private, for customers' files, and a visitor cannot read it.
+        SpatieMediaLibraryFileUpload::configureUsing(
+            static fn (SpatieMediaLibraryFileUpload $upload): SpatieMediaLibraryFileUpload => $upload->disk('public')->visibility('public'),
+        );
 
         // Scout's own database engine would match a translatable JSON column
         // across both languages; this one keeps a plain row per locale.

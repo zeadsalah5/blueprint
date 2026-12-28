@@ -201,6 +201,8 @@
 | 158 | 2026-12-26 | **A price index figure needs 10 offers after outliers go; under that nothing but the shortage is stored** | The owner's number. What is not stored cannot be shown by mistake. |
 | 159 | 2026-12-26 | **`pricing` asks `AcceptedOffers`, and `sales` answers** | `sales` already depends on `pricing`. |
 | 160 | 2026-12-26 | **One route may be framed by other sites, and it runs outside the `web` group** | No session means no cookie on somebody else's visitors. |
+| 161 | 2026-12-29 | **Panel image fields write to the `public` disk, set once in `core`; the default disk stays private** | Filament takes the application's default disk, not medialibrary's, so uploads landed where no visitor can read them. Making the default public would have exposed customers' files. |
+| 162 | 2026-12-29 | **An image's description lives on its media row, per language** | One place for every model, and it goes with the image. The homepage's images hang off `site_images`, because settings cannot own media. |
 
 ## Hosting pivot — 2026-12-01
 

@@ -52,6 +52,7 @@ class ProjectCardData extends Data
                 $project,
                 ShowcaseProject::MEDIA_COVER,
                 (string) $project->getTranslation('title', $locale),
+                $locale,
             ),
             placeholder: Placeholder::forSlug($project->slug),
         );

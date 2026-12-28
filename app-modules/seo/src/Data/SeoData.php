@@ -34,6 +34,8 @@ class SeoData extends Data
         public array $alternates,
         public ?string $image,
         public array $graphs,
+        /** What the image shows, when an editor described it. */
+        public ?string $imageAlt = null,
     ) {}
 
     public function isIndexable(): bool

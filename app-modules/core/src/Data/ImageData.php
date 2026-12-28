@@ -25,7 +25,7 @@ class ImageData extends Data
         public ?string $alt = null,
     ) {}
 
-    public static function forMedia(HasPublicImages $model, string $collection, ?string $alt = null): self
+    public static function forMedia(HasPublicImages $model, string $collection, ?string $alt = null, ?string $locale = null): self
     {
         $media = $model->getFirstMedia($collection);
 
@@ -38,8 +38,9 @@ class ImageData extends Data
 
         // The media's own alt text wins; a caller's fallback is used only when
         // the editor left it blank. An image with neither stays decorative
-        // rather than getting a made-up description.
-        $own = $media->getCustomProperty('alt');
+        // rather than getting a made-up description. One language's text never
+        // stands in for the other's.
+        $own = $media->getCustomProperty('alt.'.($locale ?? app()->getLocale()));
 
         return new self(
             url: $media->getUrl(),

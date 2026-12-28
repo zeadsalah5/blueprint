@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Finishing\Core\Models;
+
+use Finishing\Core\Concerns\HasImageConversions;
+use Finishing\Core\Concerns\HasUlid;
+use Finishing\Core\Contracts\HasPublicImages;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Holds the images of a page that is settings and not a record. A settings
+ * class cannot own media, and without media there is no AVIF, no srcset and
+ * nowhere to describe the image.
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property string $key
+ */
+class SiteImage extends Model implements HasPublicImages
+{
+    use HasImageConversions;
+    use HasUlid;
+
+    public const string HOMEPAGE = 'homepage';
+
+    public const string HERO_MAIN = 'hero-main';
+
+    public const string HERO_SIDE = 'hero-side';
+
+    public const string HERO_SIDE_TWO = 'hero-side-2';
+
+    /** @var list<string> */
+    protected $fillable = ['key'];
+
+    public function registerMediaCollections(): void
+    {
+        foreach ([self::HERO_MAIN, self::HERO_SIDE, self::HERO_SIDE_TWO] as $collection) {
+            $this->addMediaCollection($collection)->singleFile();
+        }
+    }
+}

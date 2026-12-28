@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Support\Alternates;
 use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetHomeCatalog;
+use Finishing\Core\Actions\GetHeroImages;
 use Finishing\Core\Data\StatData;
 use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
@@ -16,13 +17,13 @@ use Finishing\Seo\Schema\PageSchema;
 use Illuminate\Contracts\View\View;
 
 /**
- * The homepage. It calls one Action and hands the result to the view; there is
+ * The homepage. It calls Actions and hands the results to the view; there is
  * no logic here, which is the rule from CLAUDE.md and also the reason this
  * page is testable without a browser.
  */
 class HomeController extends Controller
 {
-    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work): View
+    public function __invoke(GetHomeCatalog $catalog, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work, GetHeroImages $heroImages): View
     {
         $locale = app()->getLocale();
         $homepage = $chrome->homepage();
@@ -52,6 +53,7 @@ class HomeController extends Controller
             'heroEyebrow' => $homepage->heroEyebrow($locale),
             'heroTitle' => $homepage->heroTitle($locale),
             'heroText' => $homepage->heroText($locale),
+            'heroImages' => $heroImages->handle($locale),
             'heroCaption' => $homepage->heroCaption($locale),
             'scopeItems' => $homepage->scopeItems($locale),
             'aboutTitle' => $homepage->aboutTitle($locale),

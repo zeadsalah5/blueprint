@@ -41,6 +41,9 @@
 @endif
 @if ($seo->image)
     <meta property="og:image" content="{{ $seo->image }}">
+    @if ($seo->imageAlt)
+        <meta property="og:image:alt" content="{{ $seo->imageAlt }}">
+    @endif
     <meta name="twitter:card" content="summary_large_image">
 @else
     <meta name="twitter:card" content="summary">
