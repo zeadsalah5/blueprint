@@ -46,6 +46,10 @@ final class GetAreaPage implements Action
             introHeading: trim((string) $area->getTranslation('intro_heading', $locale, false)) ?: null,
             notes: $area->localNotes($locale),
             services: $services,
+            // On purpose: the questions linked to this area in the panel, and
+            // nothing else. Linking one question shows that question alone; an
+            // area with none shows no FAQ section and emits no FAQPage. There
+            // is no shared set behind it, which would repeat on every area.
             faqs: $area->faqList($locale),
             nearby: $this->nearby($area, $region, $locale),
             glance: $this->glance($area, $regionName, $activeCount, $locale),
