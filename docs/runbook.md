@@ -129,6 +129,7 @@ first.
 ## Production settings
 
 `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`,
+`SESSION_LIFETIME=480` (minutes: a long form left open for a while still saves),
 `HEALTH_CHECK_JOBS=true`, and values for `BACKUP_KEY`, `ALERT_EMAIL` and the
 mailer. Search engines are let in from the panel, not from here: see "Keeping
 crawlers out" in `deploy.md`.
