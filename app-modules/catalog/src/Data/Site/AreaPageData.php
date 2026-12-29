@@ -19,7 +19,8 @@ use Spatie\LaravelData\Data;
 class AreaPageData extends Data
 {
     /**
-     * @param  list<string>  $introParagraphs
+     * @param  string|null  $lead  the introduction's first sentence, under the place name
+     * @param  list<string>  $introParagraphs  the rest of it, for its own section
      * @param  list<IconItemData>  $notes
      * @param  list<ServiceCardData>  $services
      * @param  list<FaqData>  $faqs  only those linked to this area, and that is intended: no shared set fills in for them
@@ -30,6 +31,7 @@ class AreaPageData extends Data
     public function __construct(
         public AreaCardData $area,
         public ?string $regionName,
+        public ?string $lead,
         public array $introParagraphs,
         public ?string $introHeading,
         public array $notes,

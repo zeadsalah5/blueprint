@@ -117,11 +117,12 @@ class AreaResource extends Resource
                                 ->maxLength(160),
                             Textarea::make("intro.{$locale}")
                                 ->label('مقدمة الصفحة')
-                                ->rows(3),
+                                ->rows(8)
+                                ->helperText('أول جملة تظهر تحت اسم المنطقة، والباقي في قسم مستقل تحتها. كل سطر جديد فقرة.'),
                             TextInput::make("intro_heading.{$locale}")
                                 ->label('عنوان قسم المقدمة')
                                 ->maxLength(160)
-                                ->helperText('يظهر فوق باقي المقدمة، من الفقرة الثانية. لو فاضي، القسم يظهر من غير عنوان.'),
+                                ->helperText('يظهر فوق باقي المقدمة. لو فاضي، العنوان «عن المنطقة».'),
                         ]),
                     ]),
 

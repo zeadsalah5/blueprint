@@ -27,9 +27,9 @@
 
                     <h1 class="place-name">{{ $area->name }}</h1>
 
-                    @if ($page->introParagraphs !== [])
+                    @if ($page->lead)
                         <p class="t-lead" style="color: var(--color-on-dark-muted); max-width: 600px">
-                            {{ $page->introParagraphs[0] }}
+                            {{ $page->lead }}
                         </p>
                     @endif
 
@@ -68,17 +68,29 @@
         </section>
     @endif
 
-    @if (count($page->introParagraphs) > 1 || $page->notes !== [])
+    @if ($page->introParagraphs !== [] || $page->notes !== [])
         <section class="sec-m">
             <div class="wrap g g12 t-stack" style="gap: 48px; align-items: start">
-                @if (count($page->introParagraphs) > 1)
-                    <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 20px">
-                        @if ($page->introHeading)
-                            <x-ui.section-heading :eyebrow="__('areaDetail.inE')" :title="$page->introHeading" />
-                        @endif
+                @if ($page->introParagraphs !== [])
+                    {{-- The local notes take the side column when there are any; without them the heading does. --}}
+                    @php($aside = $page->notes === [])
 
-                        @foreach (array_slice($page->introParagraphs, 1) as $paragraph)
-                            <p class="t-body" style="font-size: 17px; color: var(--color-stone-800)">{{ $paragraph }}</p>
+                    <div style="grid-column: span {{ $aside ? 4 : 7 }}">
+                        <x-ui.section-heading
+                            :eyebrow="$page->introHeading ? __('areaDetail.inE') : null"
+                            :title="$page->introHeading ?? __('areaDetail.inE')"
+                        />
+                    @if ($aside)
+                    </div>
+                    <div style="grid-column: 6 / span 7">
+                    @endif
+                        @foreach ($page->introParagraphs as $paragraph)
+                            <p class="t-body" @style([
+                                'font-size: 17px; line-height: 1.9; color: var(--color-stone-800); padding-block: 22px',
+                                'border-top: 1px solid var(--color-stone-400)' => ! $loop->first,
+                                'padding-top: 0' => $loop->first && $aside,
+                                'padding-bottom: 0' => $loop->last,
+                            ])>{{ $paragraph }}</p>
                         @endforeach
                     </div>
                 @endif

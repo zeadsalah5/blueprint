@@ -38,11 +38,13 @@ final class GetAreaPage implements Action
         $regionName = $region === null ? null : (string) $region->getTranslation('name', $locale);
         $services = $this->services($area, $locale);
         $activeCount = $this->countActive($services);
+        [$lead, $paragraphs] = $this->intro((string) $area->getTranslation('intro', $locale));
 
         return new AreaPageData(
             area: AreaCardData::forArea($area, $locale, $regionName, $activeCount),
             regionName: $regionName,
-            introParagraphs: $this->paragraphs((string) $area->getTranslation('intro', $locale)),
+            lead: $lead,
+            introParagraphs: $paragraphs,
             introHeading: trim((string) $area->getTranslation('intro_heading', $locale, false)) ?: null,
             notes: $area->localNotes($locale),
             services: $services,
@@ -202,20 +204,23 @@ final class GetAreaPage implements Action
     }
 
     /**
-     * @return list<string>
+     * The hero carries one sentence; everything after it is read further down.
+     * Editors press Enter once between paragraphs, so one line break is enough
+     * to start a new one.
+     *
+     * @return array{string|null, list<string>}
      */
-    private function paragraphs(string $text): array
+    private function intro(string $text): array
     {
-        $out = [];
+        $paragraphs = array_values(array_filter(array_map(trim(...), preg_split('/\R+/u', $text) ?: []), static fn (string $line): bool => $line !== ''));
 
-        foreach (preg_split('/\R{2,}/', trim($text)) ?: [] as $chunk) {
-            $chunk = trim($chunk);
-
-            if ($chunk !== '') {
-                $out[] = $chunk;
-            }
+        if ($paragraphs === []) {
+            return [null, []];
         }
 
-        return $out;
+        $first = preg_split('/(?<=[.!?؟])\s+/u', $paragraphs[0], 2) ?: [$paragraphs[0]];
+        $rest = array_slice($paragraphs, 1);
+
+        return [$first[0], isset($first[1]) ? [$first[1], ...$rest] : $rest];
     }
 }

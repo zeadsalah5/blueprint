@@ -259,7 +259,8 @@ it('splits an area intro into paragraphs on blank lines', function (): void {
 
     $page = app(GetAreaPage::class)->handle($areas['maadi'], 'ar');
 
-    expect($page->introParagraphs)->toBe(['أولى', 'ثانية', 'ثالثة']);
+    expect($page->lead)->toBe('أولى')
+        ->and($page->introParagraphs)->toBe(['ثانية', 'ثالثة']);
 });
 
 it('keeps a record on the same placeholder frame between requests', function (): void {

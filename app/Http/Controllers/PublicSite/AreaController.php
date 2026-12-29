@@ -103,7 +103,7 @@ class AreaController extends Controller
                     PageSchema::place(
                         name: $page->area->name,
                         url: lroute('areas.show', $area->slug),
-                        description: $page->introParagraphs[0] ?? null,
+                        description: $page->lead === null ? null : implode(' ', [$page->lead, ...$page->introParagraphs]),
                         latitude: $area->latitude,
                         longitude: $area->longitude,
                     ),

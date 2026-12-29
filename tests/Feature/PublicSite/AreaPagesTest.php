@@ -148,15 +148,29 @@ it('offers the nearby areas of the same governorate and not the area itself', fu
         ->and($content)->toContain(__('areaDetail.nbT'));
 });
 
-it('prints a heading over the introduction only when the editor wrote one in that language', function (): void {
+it('keeps one sentence in the hero and moves the rest to its own section', function (): void {
+    [, $maadi] = cairoWithDistrict();
+    $maadi->update(['intro' => ['ar' => "جملة الواجهة. باقي الفقرة 2.5 متر.\nفقرة تانية.\n\nفقرة تالتة."]]);
+
+    $html = $this->get('/areas/maadi')->assertOk()->getContent();
+    $hero = substr($html, (int) strpos($html, 'place-hero'), (int) strpos($html, '</section>') - (int) strpos($html, 'place-hero'));
+
+    expect($hero)->toContain('جملة الواجهة.')->not->toContain('باقي الفقرة')
+        ->and($html)->toMatch('/<p[^>]*>باقي الفقرة 2\.5 متر\.<\/p>/u')
+        ->toMatch('/<p[^>]*>فقرة تانية\.<\/p>/u')
+        ->toMatch('/<p[^>]*>فقرة تالتة\.<\/p>/u')
+        ->toContain('<meta name="description" content="جملة الواجهة. باقي الفقرة');
+});
+
+it('uses the plain heading over the introduction until the editor writes one in that language', function (): void {
     [, $maadi] = cairoWithDistrict();
     $maadi->update(['intro' => ['ar' => "الأولى.\n\nالثانية.", 'en' => "First.\n\nSecond."]]);
 
-    $this->get('/areas/maadi')->assertOk()->assertSee('الثانية.')->assertDontSee(__('areaDetail.inE'));
+    $this->get('/areas/maadi')->assertOk()->assertSee('الثانية.')->assertSee('>'.__('areaDetail.inE').'</h2>', false);
 
     $maadi->update(['intro_heading' => ['ar' => 'عنوان كتبه المحرر']]);
 
-    $this->get('/areas/maadi')->assertOk()->assertSee('عنوان كتبه المحرر')->assertSee(__('areaDetail.inE'));
+    $this->get('/areas/maadi')->assertOk()->assertSee('عنوان كتبه المحرر</h2>', false)->assertSee(__('areaDetail.inE'));
     $this->get('/en/areas/maadi')->assertOk()->assertSee('Second.')->assertDontSee('عنوان كتبه المحرر');
 });
 
