@@ -71,6 +71,14 @@ it('renders an area page in both locales', function (): void {
     $this->get('/en/areas/maadi')->assertOk()->assertSee('Maadi', false);
 });
 
+it('follows the work through to the handover it promises', function (): void {
+    cairoWithDistrict();
+
+    $this->get('/areas/maadi')->assertSee('من أول مكالمة حتى التسليم', false)
+        ->assertSee('فحص الجودة', false)
+        ->assertSee('التسليم النهائي', false);
+});
+
 it('puts the governorate in the breadcrumb and the glance strip', function (): void {
     cairoWithDistrict();
 

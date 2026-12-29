@@ -41,7 +41,7 @@ it('lets the owner reword a section and drop a line', function (): void {
         ->assertHasNoFormErrors();
 
     get('/')->assertSee('شغلنا خطوة بخطوة', false)
-        ->assertDontSee('استكشف أعمالنا', false)
+        ->assertDontSee('استكشف خدماتنا', false)
         ->assertDontSee('احكيلنا عن مشروعك ودعنا', false)
         // The rest of the wording survives the save.
         ->assertSee('مشروعك يبدأ بخطوة', false);
