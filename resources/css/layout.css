@@ -39,6 +39,9 @@
   .between { display: flex; justify-content: space-between; align-items: flex-end; gap: calc(var(--spacing) * 8); }
   .rule    { height: 1px; background: var(--color-border); border: 0; margin: 0; }
 
+  /* Two columns with an odd number of cards: the last one takes the row. */
+  .g-fill > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
   .show-m { display: none; }
 }
 

@@ -392,6 +392,17 @@
   .tl-n { width: 40px; height: 40px; }
   .tl-i::before { inset-inline-start: 19px; top: 40px; }
   .area-c { padding: calc(var(--spacing) * 5); }
+  /* Areas index: the introduction under the name, then small cards in pairs.
+     Twenty-two full-width cards made the page seventeen screens long. */
+  .reg-h { flex-direction: column; align-items: flex-start; gap: calc(var(--spacing) * 4); margin-bottom: calc(var(--spacing) * 6); }
+  .reg-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 3) !important; }
+  .reg-g > .locc { grid-column: auto !important; }
+  .reg-g > .locc:first-child, .reg-g > .locc:last-child:nth-child(even) { grid-column: 1 / -1 !important; }
+  .reg-g > .locc .ph { height: 96px !important; }
+  .reg-g > .locc:first-child .ph { height: auto !important; min-height: 200px !important; }
+  .reg-g > .locc:not(:first-child) .lb { padding: calc(var(--spacing) * 3); }
+  .reg-g > .locc:not(:first-child) .arr { display: none; }
+  .reg-g > .locc:not(:first-child) .t-h4 { font-size: 17px; }
   .inc-t { padding: 22px; }
   .mtbl { min-width: 640px; }
   .car-t > * { flex: 0 0 84%; }

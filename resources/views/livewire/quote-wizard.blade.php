@@ -13,7 +13,7 @@
 
     <div class="wz-h col" style="gap: 18px">
         <p class="t-caption t-muted" style="margin: 0">
-            {{ __('quote.stepOf', ['n' => array_search($current, $steps, true) + 1, 'total' => count($steps)]) }}
+            {{ __('quote.stepOf', ['n' => array_search($current, $steps, true) + 1, 'total' => count($steps)]) }}<span class="wz-now" aria-hidden="true"> · {{ $current->label() }}</span>
         </p>
 
         <nav class="wsteps" style="--wz-steps: {{ count($steps) }}" aria-label="{{ __('quote.progress') }}">

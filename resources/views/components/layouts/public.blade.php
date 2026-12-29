@@ -51,6 +51,8 @@
     </main>
 
     <x-site.footer :alternates="$seo->alternates" />
-    <x-site.contact-bar />
+    @if ($contactBar ?? true)
+        <x-site.contact-bar />
+    @endif
 </body>
 </html>

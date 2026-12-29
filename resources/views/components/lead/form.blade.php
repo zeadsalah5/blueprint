@@ -113,7 +113,7 @@
         <input id="{{ $formKey }}-{{ $honeypot }}" name="{{ $honeypot }}" type="text" tabindex="-1" autocomplete="off">
     </div>
 
-    <div @if ($columns === 2) style="grid-column: 1 / -1" @endif class="col" style="gap: 14px">
+    <div class="col" style="gap: 14px{{ $columns === 2 ? '; grid-column: 1 / -1' : '' }}">
         <label class="chk">
             <input type="checkbox" name="consent" value="1" @checked($old('consent')) required>
             <span class="t-caption">{{ __('qfConsent') }}</span>

@@ -114,7 +114,7 @@
                     />
                 </div>
 
-                <x-process.timeline :steps="array_slice($processSteps, 0, 4)" />
+                <x-process.timeline :steps="$processSteps" />
             </div>
         </section>
     @endif

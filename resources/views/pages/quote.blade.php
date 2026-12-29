@@ -6,7 +6,9 @@
     change, and so a visitor whose script fails still sees what the page is
     for and can reach the short form instead.
 --}}
-<x-layouts.public :seo="$seo">
+{{-- No contact bar: on a phone the wizard's own footer is the sticky element
+     here (docs/design/README.md), and "get a quote" would link to this page. --}}
+<x-layouts.public :seo="$seo" :contact-bar="false">
 
     <section class="wrap" style="padding-block: 28px 0">
         <x-ui.breadcrumb :items="[

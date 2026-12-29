@@ -230,6 +230,7 @@
   .tag-green { background: var(--color-forest-100); color: var(--color-brand-hover); }
   .tag-line  { background: transparent; border: 1px solid var(--color-border); }
   .tag-xs    { height: 22px; font-size: 11px; }
+  .bg-dark .tag-line { color: var(--color-canvas); border-color: rgb(from var(--color-canvas) r g b / .4); }
   .lv-dark .tag { background: rgb(from var(--color-canvas) r g b / .12); color: var(--color-canvas); }
 
   .ph {
@@ -1060,6 +1061,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .ws.cur > span:last-child { color: var(--color-ink); }
+  .wz-now { display: none; }
 
   .wq { font-size: 28px; font-weight: 700; line-height: 1.5; margin: 0; color: var(--color-ink); }
 
@@ -1279,9 +1281,15 @@
     .aud-counts { grid-template-columns: minmax(0, 1fr); }
     .aud-card, .aud-hook { padding: 20px 16px; }
     .aud-num { font-size: 20px; }
-    /* Seven labels do not fit a phone: the bars stay as the progress
-       indicator and only the current step is named, which is the board's
-       mobile composition. */
-    .ws > span:last-child { display: none; }
-    .ws.cur > span:last-child { display: block; }
+    /* A bar is a sixth of a phone wide, too narrow even for the current
+       step's name. The bars stay as the progress indicator, the name moves to
+       the "step n of m" line, and each button keeps its label for a screen
+       reader. */
+    .ws { position: relative; }
+    .ws > span:last-child { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .wz-now { display: inline; color: var(--color-ink); font-weight: 600; }
+    /* The sticky element on this page. `clip`, because `hidden` would make the
+       card a scroll container and the footer would stick to that instead. */
+    .wz { overflow: clip; }
+    .wz-f { position: sticky; bottom: 0; z-index: 20; padding-block: 12px; }
   }

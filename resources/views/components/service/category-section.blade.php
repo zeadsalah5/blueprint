@@ -19,6 +19,10 @@
     $layout = $layouts[($position - 1) % count($layouts)];
     $counter = str_pad((string) $position, 2, '0', STR_PAD_LEFT).' / '.str_pad((string) $total, 2, '0', STR_PAD_LEFT);
 
+    // Three services in a two- or four-column band leave one card alone, or a
+    // hole beside it, so the band takes three columns instead.
+    $isTrio = count($group->services) === 3;
+
     $background = match ($layout) {
         'rows' => ' bg-white',
         'dark' => ' bg-dark',
@@ -68,9 +72,9 @@
                     <x-service.category-heading :group="$group" :counter="$counter" />
                 </div>
             </div>
-            <div class="g g4" style="gap: 24px">
+            <div class="g {{ $isTrio ? 'g3' : 'g4' }}" style="gap: 24px">
                 @foreach ($group->services as $service)
-                    <x-service.plain-card :service="$service" :ratio="0.8" tone="dark" :arrow="false" />
+                    <x-service.plain-card :service="$service" :ratio="$isTrio ? 1 : 0.8" tone="dark" :arrow="false" />
                 @endforeach
             </div>
         </div>
@@ -81,7 +85,7 @@
                 <x-service.category-heading :group="$group" :counter="$counter" />
                 <x-ui.figure variant="v7" :ratio="1.6" style="height: 300px" />
             </div>
-            <div class="g g2" style="grid-column: 7 / span 6; gap: 16px">
+            <div class="g g2 g-fill" style="grid-column: 7 / span 6; gap: 16px">
                 @foreach ($group->services as $service)
                     <x-service.tile :service="$service" style="min-height: 220px" />
                 @endforeach
@@ -93,7 +97,7 @@
             <div style="grid-column: span 4">
                 <x-service.category-heading :group="$group" :counter="$counter" />
             </div>
-            <div class="g g2" style="grid-column: 5 / span 8; gap: 40px 24px">
+            <div class="g {{ $isTrio ? 'g3' : 'g2' }}" style="grid-column: 5 / span 8; gap: 40px 24px">
                 @foreach ($group->services as $service)
                     <x-service.plain-card
                         :service="$service"

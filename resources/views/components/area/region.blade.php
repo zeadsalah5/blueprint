@@ -27,7 +27,7 @@
                 @endif
             </div>
 
-            <div class="g g12" style="gap: 20px">
+            <div class="g g12 reg-g" style="gap: 20px">
                 @php($first = $region->first())
 
                 @if ($first)
