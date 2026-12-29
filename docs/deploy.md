@@ -233,6 +233,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-29 | `6009dd7` (the area photograph on a phone; new `app-CWM0Ol_C.css`) | `~/site-backups/blueprint-before-6009dd7-20261229/` |
 | 2026-12-29 | `5f493b9` (homepage lines and about images in the panel, a service's small image; no new assets) | `~/site-backups/blueprint-before-5f493b9-20261229/` |
 | 2026-12-29 | `f15b34f` (area introduction in its own section, all steps on area pages, what seven service quotes include; two content migrations, no new assets) | `~/site-backups/blueprint-before-quote-wording-20261229/` |
+| 2026-12-29 | `055e76f` (one company id in the schema, links from three whole-unit services and to the cost auditor, international call links; one content migration, no new assets) | `~/site-backups/blueprint-before-service-links-20261229/` |
 
 ## The app that was here before
 
