@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Finishing\Catalog\Actions;
 
+use Finishing\Catalog\Data\Site\ChecklistLineData;
 use Finishing\Catalog\Data\Site\FactData;
 use Finishing\Catalog\Data\Site\LevelCardData;
 use Finishing\Catalog\Data\Site\MaterialRowData;
@@ -60,7 +61,7 @@ final class GetServicePage implements Action
             service: ServiceCardData::forService($service, $locale),
             overviewHeading: $heading,
             overviewParagraphs: $this->paragraphs($overview, $locale),
-            checklist: $this->checklist($blocks, $locale),
+            checklist: $this->checklist($service, $blocks, $locale),
             features: $this->features($service, $locale),
             stages: $stages,
             materialTiers: $materialRows === [] ? [] : $this->tierLabels($locale),
@@ -71,6 +72,7 @@ final class GetServicePage implements Action
             related: [],
             facts: $this->facts($service, $stages, $levels, $locale),
             detail: ImageData::forMedia($service, Service::MEDIA_DETAIL, (string) $service->getTranslation('name', $locale), $locale),
+            showsAuditor: ($this->firstBlock($blocks, 'checklist')['show_auditor'] ?? false) === true,
         );
 
         // A page with nothing of its own should not be a list of other pages.
@@ -151,20 +153,33 @@ final class GetServicePage implements Action
     }
 
     /**
+     * A line links to a service only while that service is published, and never
+     * to the page it is already on.
+     *
      * @param  list<array<string, mixed>>  $blocks
-     * @return list<string>
+     * @return list<ChecklistLineData>
      */
-    private function checklist(array $blocks, string $locale): array
+    private function checklist(Service $service, array $blocks, string $locale): array
     {
+        $items = $this->items($this->firstBlock($blocks, 'checklist'));
+        $ulids = array_values(array_filter(array_column($items, 'service_ulid'), 'is_string'));
+
+        $slugs = $ulids === [] ? [] : Service::query()
+            ->published()
+            ->whereKeyNot($service->getKey())
+            ->whereIn('ulid', $ulids)
+            ->pluck('slug', 'ulid')
+            ->all();
+
         $out = [];
 
-        foreach ($this->items($this->firstBlock($blocks, 'checklist')) as $item) {
+        foreach ($items as $item) {
             $text = is_array($item['text'] ?? null)
                 ? LocalisedList::translated($item['text'], $locale)
                 : null;
 
             if ($text !== null) {
-                $out[] = $text;
+                $out[] = new ChecklistLineData($text, $slugs[$item['service_ulid'] ?? ''] ?? null);
             }
         }
 

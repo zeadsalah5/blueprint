@@ -100,9 +100,11 @@ class AreaController extends Controller
                 ),
                 crumbs: $schemaCrumbs,
                 graphs: array_values(array_filter([
-                    PageSchema::place(
+                    PageSchema::areaPage(
                         name: $page->area->name,
                         url: lroute('areas.show', $area->slug),
+                        companyName: $chrome->companyName(),
+                        locale: $locale,
                         description: $page->lead === null ? null : implode(' ', [$page->lead, ...$page->introParagraphs]),
                         latitude: $area->latitude,
                         longitude: $area->longitude,

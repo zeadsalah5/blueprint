@@ -7,6 +7,7 @@ namespace App\Http\Controllers\PublicSite;
 use App\Http\Controllers\Controller;
 use App\Support\Alternates;
 use App\Support\SiteChrome;
+use Closure;
 use Finishing\Content\Actions\GetPage;
 use Finishing\Content\Data\ArticleCardData;
 use Finishing\Content\Enums\PageKey;
@@ -25,9 +26,11 @@ class PageController extends Controller
 {
     public function __construct(private readonly BuildSeoData $seo) {}
 
-    public function about(GetPage $action): View
+    public function about(GetPage $action, SiteChrome $chrome): View
     {
-        return $this->show(PageKey::About, $action);
+        return $this->show(PageKey::About, $action, static fn (string $title, string $locale): array => [
+            PageSchema::aboutPage($title, lroute('about'), $chrome->companyName(), $locale),
+        ]);
     }
 
     public function privacy(GetPage $action): View
@@ -51,7 +54,7 @@ class PageController extends Controller
                 description: $text,
                 alternates: Alternates::forRoute('contact'),
                 crumbs: $this->crumbs((string) __('contact.hE')),
-                graphs: [PageSchema::contactPage($title, lroute('contact'), $text)],
+                graphs: [PageSchema::contactPage($title, lroute('contact'), $text, $chrome->companyName())],
                 canonical: lroute('contact'),
             )),
             'text' => $text,
@@ -92,7 +95,8 @@ class PageController extends Controller
         ]);
     }
 
-    private function show(PageKey $key, GetPage $action): View
+    /** @param  (Closure(string, string): list<array<string, mixed>>)|null  $graphs */
+    private function show(PageKey $key, GetPage $action, ?Closure $graphs = null): View
     {
         $locale = app()->getLocale();
         $page = Page::query()->published()->where('key', $key)->first();
@@ -112,6 +116,7 @@ class PageController extends Controller
                     $page->seoTranslations(),
                 )),
                 crumbs: $this->crumbs($data->title),
+                graphs: $graphs === null ? [] : $graphs($data->title, $locale),
             )),
             'page' => $data,
             'isLegal' => $key->isLegal(),

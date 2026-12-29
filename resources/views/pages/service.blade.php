@@ -112,10 +112,24 @@
                                     <li class="row t-small" style="gap: 10px; align-items: flex-start">
                                         <span style="color: var(--color-success); margin-top: 2px">
                                             <x-ui.icon name="check" size="sm" />
-                                        </span>{{ $line }}
+                                        </span>
+                                        <span>
+                                            @if ($line->serviceSlug)
+                                                <a style="color: var(--color-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 4px" href="{{ lroute('services.show', $line->serviceSlug) }}">{{ $line->title() }}</a>{{ $line->rest() }}
+                                            @else
+                                                {{ $line->text }}
+                                            @endif
+                                        </span>
                                     </li>
                                 @endforeach
                             </ul>
+                        </div>
+                    @endif
+
+                    @if ($page->showsAuditor && app(\Finishing\Pricing\Support\AuditorVisibility::class)->isPublic())
+                        <div class="col" style="gap: 8px; align-items: flex-start">
+                            <p class="t-body">{{ __('auditor.hD') }}</p>
+                            <a class="lnk" href="{{ lroute('auditor') }}">{{ __('nAuditor') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" /></a>
                         </div>
                     @endif
 

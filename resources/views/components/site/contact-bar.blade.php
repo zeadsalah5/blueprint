@@ -20,8 +20,8 @@
         @endif
 
         @if ($chrome->whatsappHref())
-            <a href="{{ $chrome->whatsappHref() }}" data-event="click_whatsapp" rel="noopener" target="_blank">
-                <x-ui.icon name="msg" size="sm" />{{ __('ctaWa') }}
+            <a href="{{ $chrome->whatsappHref() }}" data-event="click_whatsapp" rel="noopener" target="_blank" aria-label="{{ __('ctaWa') }}">
+                <x-ui.icon name="msg" size="sm" />{{ __('contact.whatsK') }}
             </a>
         @endif
 

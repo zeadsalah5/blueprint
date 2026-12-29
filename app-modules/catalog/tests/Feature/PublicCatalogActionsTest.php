@@ -143,7 +143,7 @@ it('reads a service page out of its Builder blocks', function (): void {
 
     expect($page->overviewHeading)->toBe('عنوان')
         ->and($page->overviewParagraphs)->toBe(['أولى', 'ثانية'])
-        ->and($page->checklist)->toBe(['بند'])
+        ->and(array_column($page->checklist, 'text'))->toBe(['بند'])
         ->and($page->stages)->toHaveCount(2)
         ->and($page->stages[0]->durationDays)->toBe(4)
         ->and($page->stages[1]->durationDays)->toBeNull()

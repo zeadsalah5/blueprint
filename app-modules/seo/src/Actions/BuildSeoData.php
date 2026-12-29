@@ -170,7 +170,7 @@ final class BuildSeoData implements Action
 
         if ($context->withBusiness) {
             $home = lroute('home');
-            $graphs[] = $this->business->organization($locale, $home, $context->areasServed);
+            $graphs[] = $this->business->organization($locale, $context->areasServed);
             $graphs[] = $this->business->website($locale, $home);
         }
 

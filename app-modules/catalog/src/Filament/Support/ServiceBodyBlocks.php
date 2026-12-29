@@ -11,8 +11,10 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Finishing\Catalog\Models\FinishingLevel;
 use Finishing\Catalog\Models\Material;
+use Finishing\Catalog\Models\Service;
 use Finishing\Core\Filament\Support\LocaleTabs;
 
 /**
@@ -79,10 +81,18 @@ final class ServiceBodyBlocks
                                 ->required(LocaleTabs::isRequired($locale))
                                 ->maxLength(160),
                         ], 'checklist-locales'),
+                        Select::make('service_ulid')
+                            ->label('صفحة الخدمة المرتبطة')
+                            ->searchable()
+                            ->options(fn (): array => CatalogOptions::labelled(Service::class, 'ulid'))
+                            ->helperText('اختياري: يحوّل اسم البند إلى رابط لصفحة الخدمة'),
                     ])
                     ->addActionLabel('إضافة بند')
                     ->reorderable()
                     ->collapsed(),
+                Toggle::make('show_auditor')
+                    ->label('إظهار رابط كاشف المقايسات')
+                    ->helperText('يناسب صفحات التشطيب الكامل، ويظهر فقط ما دام الكاشف مفعّلًا على الموقع'),
             ]);
     }
 

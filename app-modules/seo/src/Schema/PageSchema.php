@@ -6,6 +6,7 @@ namespace Finishing\Seo\Schema;
 
 use DateTimeInterface;
 use Finishing\Core\Data\FaqData;
+use Finishing\Core\Support\Locales;
 use Finishing\Core\ValueObjects\Money;
 use Spatie\SchemaOrg\Schema;
 
@@ -104,7 +105,7 @@ final class PageSchema
         }
 
         if ($providerName !== null) {
-            $service->provider(Schema::homeAndConstructionBusiness()->setProperty('@id', BusinessSchema::id())->name($providerName));
+            $service->provider(BusinessSchema::reference($providerName));
         }
 
         if ($image !== null) {
@@ -134,17 +135,20 @@ final class PageSchema
     }
 
     /**
-     * A place the company works in.
+     * The page of a place the company works in: a page about the company whose
+     * subject is the place. A `Place` on its own says nothing about who works there.
      *
-     * Deliberately a `Place` with a name and nothing more unless the area
+     * The place is deliberately a name and nothing more unless the area
      * carries real coordinates. A geo block guessed from the area's name
      * would put a pin on a map that the company never agreed to.
      *
      * @return array<string, mixed>
      */
-    public static function place(
+    public static function areaPage(
         string $name,
         string $url,
+        string $companyName,
+        string $locale,
         ?string $description = null,
         ?string $latitude = null,
         ?string $longitude = null,
@@ -159,7 +163,13 @@ final class PageSchema
             $place->geo(Schema::geoCoordinates()->latitude($latitude)->longitude($longitude));
         }
 
-        return $place->toArray();
+        return Schema::webPage()
+            ->name($name)
+            ->url($url)
+            ->inLanguage(Locales::tag($locale))
+            ->about(BusinessSchema::reference($companyName))
+            ->mainEntity($place)
+            ->toArray();
     }
 
     /**
@@ -292,7 +302,7 @@ final class PageSchema
         }
 
         if ($publisherName !== null && $publisherName !== '') {
-            $post->publisher(Schema::organization()->name($publisherName));
+            $post->publisher(BusinessSchema::reference($publisherName));
         }
 
         if ($image !== null && $image !== '') {
@@ -371,7 +381,7 @@ final class PageSchema
             ->description($description)
             ->inLanguage($locale)
             ->isAccessibleForFree(true)
-            ->creator(Schema::organization()->setProperty('@id', BusinessSchema::id()))
+            ->creator(BusinessSchema::reference())
             ->variableMeasured(array_map(
                 static fn (array $measure) => Schema::propertyValue()
                     ->name($measure['name'])
@@ -391,16 +401,29 @@ final class PageSchema
     /**
      * @return array<string, mixed>
      */
-    public static function contactPage(string $name, string $url, ?string $description): array
+    public static function contactPage(string $name, string $url, ?string $description, string $companyName): array
     {
         $page = Schema::contactPage()->name($name)->url($url)
-            ->about(Schema::organization()->setProperty('@id', BusinessSchema::id()));
+            ->about(BusinessSchema::reference($companyName));
 
         if ($description !== null) {
             $page->description($description);
         }
 
         return $page->toArray();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function aboutPage(string $name, string $url, string $companyName, string $locale): array
+    {
+        return Schema::aboutPage()
+            ->name($name)
+            ->url($url)
+            ->inLanguage(Locales::tag($locale))
+            ->about(BusinessSchema::reference($companyName))
+            ->toArray();
     }
 
     /**

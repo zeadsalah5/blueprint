@@ -106,7 +106,7 @@ class ServiceController extends Controller
                         name: $page->service->name,
                         description: $page->service->summary,
                         url: lroute('services.show', $service->slug),
-                        providerName: $this->brand($chrome),
+                        providerName: $chrome->companyName(),
                         areaNames: $areaNames,
                         image: $page->service->image->url,
                         startingPrice: $service->starting_price,
@@ -126,12 +126,5 @@ class ServiceController extends Controller
             // absent until then.
             'projects' => $work->ofService($service->id, $locale),
         ]);
-    }
-
-    private function brand(SiteChrome $chrome): string
-    {
-        $name = trim((string) ($chrome->company()->name[app()->getLocale()] ?? ''));
-
-        return $name !== '' ? $name : (string) __('brand');
     }
 }

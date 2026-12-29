@@ -21,7 +21,7 @@ class ServicePageData extends Data
 {
     /**
      * @param  list<string>  $overviewParagraphs
-     * @param  list<string>  $checklist  "what you receive"
+     * @param  list<ChecklistLineData>  $checklist  "what you receive"
      * @param  list<IconItemData>  $features  the "what's included" grid
      * @param  list<StageData>  $stages
      * @param  list<string>  $materialTiers  the comparison table's column heads
@@ -47,6 +47,8 @@ class ServicePageData extends Data
         public array $related,
         public array $facts,
         public ImageData $detail,
+        /** The editor's choice on the checklist block; the auditor's own switch still decides. */
+        public bool $showsAuditor = false,
     ) {}
 
     /** Whether anything about the service itself is written beyond its name and summary. */

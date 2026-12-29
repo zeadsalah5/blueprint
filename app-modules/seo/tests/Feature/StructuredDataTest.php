@@ -6,11 +6,17 @@ use Finishing\Catalog\Enums\PriceUnit;
 use Finishing\Catalog\Models\Area;
 use Finishing\Catalog\Models\Service;
 use Finishing\Catalog\Models\ServiceCategory;
+use Finishing\Content\Database\Seeders\PageSeeder;
+use Finishing\Content\Enums\BlockType;
+use Finishing\Content\Enums\PageKey;
+use Finishing\Content\Models\Page;
+use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\ValueObjects\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\get;
+use function Pest\Laravel\seed;
 
 uses(RefreshDatabase::class);
 
@@ -95,7 +101,7 @@ it('puts the blueprint\'s types on the pages the blueprint names', function (): 
         ->and(graphOfType(graphsOn('/services'), 'ItemList'))->not->toBeNull()
         ->and(graphOfType(graphsOn('/services/apartment-finishing'), 'Service'))->not->toBeNull()
         ->and(graphOfType(graphsOn('/services/apartment-finishing'), 'BreadcrumbList'))->not->toBeNull()
-        ->and(graphOfType(graphsOn('/areas/maadi'), 'Place'))->not->toBeNull();
+        ->and(data_get(graphOfType(graphsOn('/areas/maadi'), 'WebPage'), 'mainEntity.@type'))->toBe('Place');
 });
 
 it('numbers breadcrumbs from one and leaves the last without a URL', function (): void {
@@ -179,4 +185,31 @@ it('offers a price on a service only when one was entered, as a minimum', functi
         ->and($offer)->toHaveKey('priceSpecification.minPrice', '1500.00')
         ->and($offer)->toHaveKey('priceSpecification.priceCurrency', 'EGP')
         ->and($offer)->toHaveKey('priceSpecification.unitText', __('priceUnit.square_metre'));
+});
+
+it('points every page at one company, in both languages', function (): void {
+    Service::factory()->published()->create(['slug' => 'painting', 'name' => ['ar' => 'دهانات', 'en' => 'Painting']]);
+    Area::factory()->active()->create(['slug' => 'maadi', 'name' => ['ar' => 'المعادي', 'en' => 'Maadi']]);
+    seed(PageSeeder::class);
+    Page::query()->where('key', PageKey::About)->sole()->update([
+        'title' => ['ar' => 'من نحن', 'en' => 'About us'],
+        'body' => [['type' => BlockType::Paragraph->value, 'data' => ['text' => ['ar' => 'نص', 'en' => 'Text']]]],
+        'status' => PublishStatus::Published,
+        'published_at' => now(),
+    ]);
+
+    $company = url('/').'#organization';
+
+    foreach (['' => 'شركة التشطيبات', '/en' => 'The Finishing Company'] as $prefix => $name) {
+        $home = graphsOn($prefix === '' ? '/' : $prefix);
+
+        expect(data_get(graphOfType($home, 'HomeAndConstructionBusiness'), '@id'))->toBe($company)
+            ->and(data_get(graphOfType($home, 'WebSite'), 'publisher.@id'))->toBe($company)
+            ->and(data_get(graphOfType(graphsOn($prefix.'/services/painting'), 'Service'), 'provider.@id'))->toBe($company);
+
+        foreach (['/areas/maadi' => 'WebPage', '/contact' => 'ContactPage', '/about' => 'AboutPage'] as $path => $type) {
+            expect(data_get(graphOfType(graphsOn($prefix.$path), $type), 'about'))
+                ->toBe(['@type' => 'HomeAndConstructionBusiness', '@id' => $company, 'name' => $name], $prefix.$path);
+        }
+    }
 });

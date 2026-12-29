@@ -6,6 +6,8 @@ namespace Finishing\Seo\Schema;
 
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Support\Locales;
+use Finishing\Core\Support\PhoneNumber;
+use Spatie\SchemaOrg\HomeAndConstructionBusiness;
 use Spatie\SchemaOrg\OpeningHoursSpecification;
 use Spatie\SchemaOrg\Schema;
 
@@ -31,17 +33,25 @@ final class BusinessSchema
         private readonly CompanySettings $company,
     ) {}
 
-    /** The one name every other graph uses to point at the company. */
+    /** One company, so one id: the Arabic home page's, whatever language the page is in. */
     public static function id(): string
     {
-        return lroute('home').'#organization';
+        return lroute('home', [], Locales::DEFAULT).'#organization';
+    }
+
+    /** The company as another graph points at it: the same type and id the homepage describes in full. */
+    public static function reference(?string $name = null): HomeAndConstructionBusiness
+    {
+        $company = Schema::homeAndConstructionBusiness()->setProperty('@id', self::id());
+
+        return $name === null ? $company : $company->name($name);
     }
 
     /**
      * @param  list<string>  $areasServed
      * @return array<string, mixed>
      */
-    public function organization(string $locale, string $homeUrl, array $areasServed = []): array
+    public function organization(string $locale, array $areasServed = []): array
     {
         $name = $this->translated($this->company->name, $locale);
 
@@ -54,7 +64,7 @@ final class BusinessSchema
         $organization = Schema::homeAndConstructionBusiness()
             ->setProperty('@id', self::id())
             ->name($name)
-            ->url($homeUrl);
+            ->url(lroute('home', [], Locales::DEFAULT));
 
         $legal = $this->translated($this->company->legal_name, $locale);
         if ($legal !== null && $legal !== $name) {
@@ -71,7 +81,7 @@ final class BusinessSchema
             static fn (string $phone): bool => trim($phone) !== '',
         ));
         if ($phones !== []) {
-            $organization->telephone(self::internationalPhone($phones[0]));
+            $organization->telephone(PhoneNumber::international($phones[0]));
         }
 
         $emails = array_values(array_filter(
@@ -139,18 +149,12 @@ final class BusinessSchema
         }
 
         return Schema::webSite()
+            ->setProperty('@id', $homeUrl.'#website')
             ->name($name)
             ->url($homeUrl)
             ->inLanguage(Locales::tag($locale))
+            ->publisher(self::reference($name))
             ->toArray();
-    }
-
-    /** 01012345678 is +201012345678 to anyone outside Egypt. A short hotline has no such form and stays as it is. */
-    private static function internationalPhone(string $phone): string
-    {
-        $digits = (string) preg_replace('/[^0-9+]/', '', $phone);
-
-        return (string) preg_replace(['/^00/', '/^0(?=[1-9]\d{7,})/'], ['+', '+20'], $digits);
     }
 
     /**

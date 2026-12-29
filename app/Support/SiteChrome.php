@@ -13,6 +13,7 @@ use Finishing\Content\Models\Page;
 use Finishing\Content\Models\Post;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Settings\HomepageSettings;
+use Finishing\Core\Support\PhoneNumber;
 use Finishing\Portfolio\Models\ShowcaseProject;
 
 /**
@@ -151,6 +152,14 @@ final class SiteChrome
         return $out;
     }
 
+    /** The company's name in this language, for the graphs that point at it. */
+    public function companyName(): string
+    {
+        $name = trim((string) ($this->company->name[app()->getLocale()] ?? ''));
+
+        return $name !== '' ? $name : (string) __('brand');
+    }
+
     /**
      * A `tel:` href, or null when the owner has not entered a number — in
      * which case every call button disappears rather than linking to nothing.
@@ -163,7 +172,7 @@ final class SiteChrome
             return null;
         }
 
-        return 'tel:'.preg_replace('/[^0-9+]/', '', $phone);
+        return 'tel:'.PhoneNumber::international($phone);
     }
 
     public function whatsappHref(): ?string
