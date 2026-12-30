@@ -25,7 +25,10 @@
                         </span>
                     @endif
 
-                    <h1 class="place-name">{{ $area->name }}</h1>
+                    <h1>
+                        <span class="place-what">{{ __('areaDetail.what') }}</span>
+                        <span class="place-name">{{ $area->name }}</span>
+                    </h1>
 
                     @if ($page->lead)
                         <p class="t-lead" style="color: var(--color-on-dark-muted); max-width: 600px">

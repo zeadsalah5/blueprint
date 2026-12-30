@@ -93,6 +93,7 @@ class AreaController extends Controller
         return view('pages.area', [
             'seo' => $seo->handle(SeoPageContext::forRecord(
                 record: $area,
+                title: (string) __('areaDetail.title', ['area' => $page->area->name]),
                 alternates: Alternates::forTranslatable(
                     'areas.show',
                     $area->slug,

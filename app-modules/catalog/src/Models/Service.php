@@ -16,6 +16,7 @@ use Finishing\Core\Contracts\SearchableRecord;
 use Finishing\Core\Enums\PublishStatus;
 use Finishing\Core\Search\SearchType;
 use Finishing\Core\Support\Locales;
+use Finishing\Core\Support\LocalisedList;
 use Finishing\Core\ValueObjects\Money;
 use Finishing\Seo\Concerns\InteractsWithSeo;
 use Finishing\Seo\Contracts\HasSeoMeta;
@@ -197,11 +198,29 @@ class Service extends Model implements HasPublicImages, HasSeoMeta, SearchableRe
     }
 
     /**
+     * The name, in each language the whole page is written in. A service with
+     * an English name over an Arabic body has no English page to index.
+     *
      * @return array<string, string|null>
      */
     public function seoTranslations(): array
     {
-        return $this->seoNameTranslations();
+        $this->loadMissing('features');
+
+        $texts = [$this->getTranslations('summary'), $this->body ?? []];
+
+        foreach ($this->features as $feature) {
+            $texts[] = [$feature->getTranslations('title'), $feature->getTranslations('description')];
+        }
+
+        $out = [];
+
+        foreach (Locales::SUPPORTED as $locale) {
+            $name = trim((string) $this->getTranslation('name', $locale, false));
+            $out[$locale] = $name === '' || ! LocalisedList::speaks($texts, $locale) ? null : $name;
+        }
+
+        return $out;
     }
 
     public function seoFallbackTitle(string $locale): string
@@ -224,21 +243,6 @@ class Service extends Model implements HasPublicImages, HasSeoMeta, SearchableRe
     public function seoLastModified(): ?\DateTimeInterface
     {
         return $this->updated_at;
-    }
-
-    /**
-     * @return array<string, string|null>
-     */
-    private function seoNameTranslations(): array
-    {
-        $out = [];
-
-        foreach (Locales::SUPPORTED as $locale) {
-            $name = trim((string) $this->getTranslation('name', $locale, false));
-            $out[$locale] = $name === '' ? null : $name;
-        }
-
-        return $out;
     }
 
     public function getActivitylogOptions(): LogOptions

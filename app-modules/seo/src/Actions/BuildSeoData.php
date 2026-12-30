@@ -51,8 +51,16 @@ final class BuildSeoData implements Action
         $canonical = $context->canonical ?? $meta->canonical ?? url()->current();
 
         $indexable = $context->indexable && ($record === null || $record->isSeoIndexable());
-        // A closed site wins over what an editor chose for one page.
-        $robots = Robots::allowsIndexing() ? ($meta->robots ?? Robots::for($indexable)) : Robots::BLOCKED;
+        $alternates = $this->translated($context, $context->alternates);
+
+        // A closed site wins over what an editor chose for one page, and so
+        // does a page still in the other language: the choice is made once
+        // per record, and it cannot vouch for a translation nobody wrote.
+        $robots = match (true) {
+            ! Robots::allowsIndexing() => Robots::BLOCKED,
+            $this->translated($context, [$locale => $canonical]) === [] => Robots::NOINDEX,
+            default => $meta->robots ?? Robots::for($indexable),
+        };
 
         return new SeoData(
             title: $title,
@@ -62,11 +70,32 @@ final class BuildSeoData implements Action
             // A page nobody should index should not advertise alternates
             // either: it would invite a crawler to the versions of a page it
             // has just been told to leave alone.
-            alternates: $indexable ? $context->alternates : [],
+            // One language is not a pair.
+            alternates: $indexable && count($alternates) > 1 ? $alternates : [],
+            languages: $context->alternates,
             image: $this->image($context, $meta),
             graphs: $this->graphs($context, $locale, $meta),
             imageAlt: $this->imageAlt($context, $locale, $meta),
         );
+    }
+
+    /**
+     * The URLs whose language the record is really written in. A page that is
+     * not a record exists in every language by definition.
+     *
+     * @param  array<string, string>  $urls  keyed by locale
+     * @return array<string, string>
+     */
+    private function translated(SeoPageContext $context, array $urls): array
+    {
+        if ($context->record === null) {
+            return $urls;
+        }
+
+        return array_intersect_key($urls, array_filter(
+            $context->record->seoTranslations(),
+            static fn (?string $text): bool => $text !== null && trim($text) !== '',
+        ));
     }
 
     private function metaFor(SeoPageContext $context): ?SeoMeta

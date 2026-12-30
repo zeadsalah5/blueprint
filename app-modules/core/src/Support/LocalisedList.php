@@ -63,6 +63,46 @@ final class LocalisedList
     }
 
     /**
+     * Whether every Arabic text in the data also has its text in `$locale`.
+     *
+     * The readers above fall back to Arabic, so one missing line is Arabic on
+     * a page that says it is English. Reads both shapes: nested `{ar, en}`
+     * maps and flat `title_ar` keys. Data with no Arabic text passes.
+     *
+     * @param  array<int|string, mixed>  $data
+     */
+    public static function speaks(array $data, string $locale): bool
+    {
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                if (! self::speaks($value, $locale)) {
+                    return false;
+                }
+
+                continue;
+            }
+
+            $twin = match (true) {
+                $key === Locales::DEFAULT => $locale,
+                is_string($key) && str_ends_with($key, '_'.Locales::DEFAULT) => substr($key, 0, -strlen(Locales::DEFAULT)).$locale,
+                default => null,
+            };
+
+            if ($twin !== null && self::hasText($value) && ! self::hasText($data[$twin] ?? null)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /** An emptied rich editor leaves `<p></p>` behind, which says nothing. */
+    private static function hasText(mixed $value): bool
+    {
+        return is_string($value) && trim(strip_tags($value)) !== '';
+    }
+
+    /**
      * @param  array<int|string, mixed>  $rows
      * @return list<IconItemData>
      */

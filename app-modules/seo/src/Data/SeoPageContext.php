@@ -52,9 +52,11 @@ final class SeoPageContext
         array $crumbs = [],
         array $graphs = [],
         ?bool $indexable = null,
+        ?string $title = null,
     ): self {
         return new self(
             record: $record,
+            title: $title,
             alternates: $alternates,
             crumbs: $crumbs,
             graphs: $graphs,

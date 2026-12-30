@@ -44,13 +44,13 @@
 <body data-contact-track="{{ route('track.contact', absolute: false) }}" data-token="{{ csrf_token() }}">
     <a class="skip" href="#main">{{ __('skip') }}</a>
 
-    <x-site.header :active="$active ?? null" :alternates="$seo->alternates" />
+    <x-site.header :active="$active ?? null" :alternates="$seo->languages" />
 
     <main id="main">
         {{ $slot }}
     </main>
 
-    <x-site.footer :alternates="$seo->alternates" />
+    <x-site.footer :alternates="$seo->languages" />
     @if ($contactBar ?? true)
         <x-site.contact-bar />
     @endif

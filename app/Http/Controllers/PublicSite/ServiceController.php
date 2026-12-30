@@ -91,10 +91,8 @@ class ServiceController extends Controller
         return view('pages.service', [
             'seo' => $seo->handle(SeoPageContext::forRecord(
                 record: $service,
-                // The pair is published only when the record really has both
-                // translations: a page that exists in one language must not
-                // claim an alternate that would render the Arabic text under
-                // an English hreflang.
+                // Where the page opens. BuildSeoData publishes hreflang only
+                // for the languages it is really written in.
                 alternates: Alternates::forTranslatable(
                     'services.show',
                     $service->slug,

@@ -268,15 +268,19 @@ class Area extends Model implements HasPublicImages, HasSeoMeta, SearchableRecor
     }
 
     /**
+     * The name, in each language the area's own text is written in. Without
+     * its intro a page differs from the next area's by the name alone.
+     *
      * @return array<string, string|null>
      */
     public function seoTranslations(): array
     {
+        $texts = [$this->getTranslations('intro'), $this->notes ?? []];
         $out = [];
 
         foreach (Locales::SUPPORTED as $locale) {
             $name = trim((string) $this->getTranslation('name', $locale, false));
-            $out[$locale] = $name === '' ? null : $name;
+            $out[$locale] = $name === '' || ! LocalisedList::speaks($texts, $locale) ? null : $name;
         }
 
         return $out;

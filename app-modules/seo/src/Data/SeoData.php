@@ -36,6 +36,8 @@ class SeoData extends Data
         public array $graphs,
         /** What the image shows, when an editor described it. */
         public ?string $imageAlt = null,
+        /** @var array<string, string> where the language switch goes: every language the page opens in, translated or not */
+        public array $languages = [],
     ) {}
 
     public function isIndexable(): bool
