@@ -26,7 +26,7 @@ final class LeadReference
 {
     public static function next(?int $year = null): string
     {
-        $year ??= (int) now()->format('Y');
+        $year ??= (int) now('Africa/Cairo')->format('Y');
         $suffix = substr((string) $year, -2);
 
         $used = Lead::withTrashed()

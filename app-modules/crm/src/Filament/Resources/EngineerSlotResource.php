@@ -134,7 +134,7 @@ class EngineerSlotResource extends Resource
                 Filter::make('upcoming')
                     ->label('القادم')
                     ->default()
-                    ->query(fn (Builder $query): Builder => $query->where('starts_at', '>=', now()->startOfDay())),
+                    ->query(fn (Builder $query): Builder => $query->where('starts_at', '>=', now('Africa/Cairo')->startOfDay()->utc())),
             ])
             ->recordActions([
                 EditAction::make(),

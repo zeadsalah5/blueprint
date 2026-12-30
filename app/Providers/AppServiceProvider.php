@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Listeners\CheckHealth;
 use App\Support\SiteChrome;
+use Filament\Support\Facades\FilamentTimezone;
 use Finishing\Seo\Support\StaticPages;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Support\Facades\Event;
@@ -25,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Event::listen(DiagnosingHealth::class, CheckHealth::class);
+
+        // Every time in the panels is read and typed in Cairo. The database
+        // stays on UTC, and a plain date (a due day) is not moved.
+        FilamentTimezone::set('Africa/Cairo');
 
         $this->callAfterResolving(StaticPages::class, static function (StaticPages $pages): void {
             $pages->register('quote', static fn (): bool => true);

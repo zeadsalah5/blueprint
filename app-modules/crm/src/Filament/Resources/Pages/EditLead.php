@@ -196,7 +196,7 @@ class EditLead extends EditRecord
     {
         return EngineerSlot::query()
             ->where('lead_id', $this->getRecord()->getKey())
-            ->where('starts_at', '>=', now()->startOfDay())
+            ->where('starts_at', '>=', now('Africa/Cairo')->startOfDay()->utc())
             ->orderBy('starts_at')
             ->first();
     }
