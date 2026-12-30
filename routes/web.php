@@ -23,6 +23,8 @@ use App\Http\Controllers\PublicSite\StopRemindersController;
 use App\Http\Controllers\PublicSite\ThankYouController;
 use App\Http\Controllers\PublicSite\WarrantyController;
 use App\Http\Controllers\RealtimeController;
+use App\Http\Controllers\TrackContactClickController;
+use App\Http\Middleware\LogVisit;
 use App\Http\Middleware\SetLocale;
 use Finishing\Aftercare\Support\MaintenanceFiles;
 use Finishing\Core\Support\Locales;
@@ -93,7 +95,7 @@ $public = static function (): void {
     // 404 until it is published and there are enough accepted offers.
     Route::get('/price-index', [PriceIndexController::class, 'show'])->name('price-index');
     // Inside other people's pages, so no session and no cookie.
-    Route::get('/embed/price-index', [PriceIndexController::class, 'embed'])->withoutMiddleware('web')->middleware('throttle:120,1')->name('price-index.embed');
+    Route::get('/embed/price-index', [PriceIndexController::class, 'embed'])->withoutMiddleware(['web', LogVisit::class])->middleware('throttle:120,1')->name('price-index.embed');
 
     // Published on its own switch, separately from the two above.
     Route::get('/cost-auditor', CostAuditorController::class)->name('auditor');
@@ -115,16 +117,20 @@ $public = static function (): void {
 
     // One customer's quotation. The link they are sent is the only way in.
     Route::get('/q/{quotation}', QuotationController::class)
+        ->withoutMiddleware(LogVisit::class)
         ->middleware(['signed', 'throttle:60,1'])
         ->name('quotation');
 
     // Printed on paper as a QR code: this address never changes.
-    Route::get('/warranty/{warranty}', WarrantyController::class)->middleware('throttle:60,1')->name('warranty');
+    Route::get('/warranty/{warranty}', WarrantyController::class)->withoutMiddleware(LogVisit::class)->middleware('throttle:60,1')->name('warranty');
 
     Route::match(['get', 'post'], '/reminders/{customer}/stop', StopRemindersController::class)
+        ->withoutMiddleware(LogVisit::class)
         ->middleware(['signed', 'throttle:20,1'])
         ->name('stop-reminders');
 };
+
+Route::post('/track/contact', TrackContactClickController::class)->middleware('throttle:30,1')->name('track.contact');
 
 // Both guards are read by the channel's own rule, so there is no auth middleware.
 Route::get('/live/{channel}', RealtimeController::class)->middleware('throttle:60,1')->name('live');
@@ -136,7 +142,7 @@ Route::get('/maintenance-photo/{photo:ulid}/{size}', MaintenancePhotoController:
     ->whereIn('size', MaintenanceFiles::SIZES)->name('maintenance-photo');
 
 foreach (Locales::SUPPORTED as $locale) {
-    Route::middleware(SetLocale::class.':'.$locale)
+    Route::middleware([SetLocale::class.':'.$locale, LogVisit::class])
         ->prefix(Locales::prefix($locale))
         ->name($locale.'.')
         ->group($public);

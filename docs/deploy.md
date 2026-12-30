@@ -185,6 +185,10 @@ job still waiting for one of them would fail. Its migration also moves `reminder
 no cron of their own: `projects:send-report-digests` (19:00), `notifications:prune` (03:50) and
 `pricing:build-index` (04:10, works once a month).
 
+**Visit log (ADR 167):** ships switched off. Turn it on with the `visit-log` flag only after the
+privacy page says that addresses and visited pages are kept for 90 days. `analytics:prune-visits`
+(03:40) needs no cron of its own.
+
 Rebuild and re-upload `public/build` whenever CSS or JS changed. `git pull`
 leaves `.env` and `public/build` alone — both are ignored by the repository.
 

@@ -38,6 +38,27 @@ function initTracking() {
     });
 }
 
+/* ------------------------------------------------------- calls and WhatsApp
+ * Every phone and WhatsApp link, wherever it was drawn. The beacon leaves on
+ * its own, so the call never waits for it.
+ */
+function initContactClicks() {
+    const { contactTrack: url, token } = document.body.dataset;
+
+    if (!url) {
+        return;
+    }
+
+    document.addEventListener('click', (event) => {
+        const link = event.target instanceof Element ? event.target.closest('a[href^="tel:"], a[href*="//wa.me/"]') : null;
+
+        if (link) {
+            const type = link.protocol === 'tel:' ? 'phone' : 'whatsapp';
+            navigator.sendBeacon?.(url, new URLSearchParams({ _token: token, type, path: location.pathname }));
+        }
+    });
+}
+
 /* ------------------------------------------------------------- cost auditor
  * Delegated, because Livewire draws the result after this file has run. The
  * click must never wait for tracking, so the beacon leaves on its own.
@@ -797,6 +818,7 @@ function initSignaturePad() {
 initTracking();
 initQuotationTime();
 initSignaturePad();
+initContactClicks();
 initCostAuditor();
 initHeader();
 initDropdowns();

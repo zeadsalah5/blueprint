@@ -37,6 +37,9 @@ Schedule::command('crm:prune-draft-files')->dailyAt('03:30')->timezone('Africa/C
 // Dead links nobody has asked for in 90 days.
 Schedule::command('seo:prune-not-found')->weekly()->timezone('Africa/Cairo');
 
+// Visitors' addresses are not kept past 90 days.
+Schedule::command('analytics:prune-visits')->dailyAt('03:40')->timezone('Africa/Cairo');
+
 Schedule::command('notifications:prune')->dailyAt('03:50')->timezone('Africa/Cairo');
 Schedule::command('realtime:prune')->dailyAt('03:45')->timezone('Africa/Cairo');
 
