@@ -35,6 +35,18 @@ class SiteImage extends Model implements HasPublicImages
 
     public const string ABOUT_SIDE = 'about-side';
 
+    /** The hero of the services index. */
+    public const string SERVICES_MAIN = 'services-main';
+
+    /** Beside the second group of services on that page. */
+    public const string SERVICES_ROWS = 'services-rows';
+
+    /** Under the heading of its fifth group. */
+    public const string SERVICES_SPLIT = 'services-split';
+
+    /** Beside the stages of the work, on every service with no image of its own there. */
+    public const string STAGES = 'stages';
+
     /** @var list<string> */
     protected $fillable = ['key'];
 
@@ -46,7 +58,14 @@ class SiteImage extends Model implements HasPublicImages
 
     public function registerMediaCollections(): void
     {
-        foreach ([self::HERO_MAIN, self::HERO_SIDE, self::HERO_SIDE_TWO, self::ABOUT_MAIN, self::ABOUT_SIDE] as $collection) {
+        $collections = [
+            self::HERO_MAIN, self::HERO_SIDE, self::HERO_SIDE_TWO,
+            self::ABOUT_MAIN, self::ABOUT_SIDE,
+            self::SERVICES_MAIN, self::SERVICES_ROWS, self::SERVICES_SPLIT,
+            self::STAGES,
+        ];
+
+        foreach ($collections as $collection) {
             $this->addMediaCollection($collection)->singleFile();
         }
     }

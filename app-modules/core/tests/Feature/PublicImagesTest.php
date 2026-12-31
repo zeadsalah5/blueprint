@@ -148,6 +148,55 @@ it('puts the homepage images in the hero, and draws the brand frame for a missin
     expect(SiteImage::query()->firstOrFail()->getMedia(SiteImage::HERO_MAIN))->toHaveCount(1);
 });
 
+it('puts an image in the hero of the services index, and the brand frame without one', function (): void {
+    get('/services')->assertOk()->assertSee('ph-brand is-forest', false);
+
+    Livewire::test(HomepageSettingsPage::class)
+        ->fillForm([
+            'services_main' => [UploadedFile::fake()->image('hall.jpg', 1200, 1100)],
+            'image_alt' => [SiteImage::SERVICES_MAIN => ['ar' => 'صالة بأرضية رخام']],
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    get('/services')->assertOk()
+        ->assertSee('alt="صالة بأرضية رخام"', false)
+        ->assertSee('fetchpriority="high"', false)
+        ->assertDontSee('ph-brand is-forest', false);
+
+    // English has no description yet, and the homepage's own frames stay as they were.
+    get('/en/services')->assertOk()->assertSee('fetchpriority="high"', false)->assertDontSee('صالة بأرضية رخام');
+    get('/')->assertOk()->assertSee('ph-brand is-forest', false);
+});
+
+it('shows the shared stages image until a service has its own, and no frame without either', function (): void {
+    $service = Service::factory()->published()->create([
+        'slug' => 'kitchens',
+        'body' => [['type' => 'stages', 'data' => ['items' => [['title' => ['ar' => 'معاينة', 'en' => 'Visit']]]]]],
+    ]);
+    $shared = 'alt="عمال في شقة"';
+
+    get('/services/kitchens')->assertOk()->assertSee('id="stages"', false)->assertDontSee('ph v9', false);
+
+    Livewire::test(HomepageSettingsPage::class)
+        ->fillForm([
+            'stages' => [UploadedFile::fake()->image('work.jpg', 900, 600)],
+            'image_alt' => [SiteImage::STAGES => ['ar' => 'عمال في شقة']],
+        ])
+        ->call('save')->assertHasNoFormErrors();
+
+    get('/services/kitchens')->assertSee($shared, false);
+
+    Livewire::test(EditService::class, ['record' => $service->getRouteKey()])
+        ->fillForm([
+            'stages' => [UploadedFile::fake()->image('fit.jpg', 900, 600)],
+            'image_alt' => [Service::MEDIA_STAGES => ['ar' => 'تركيب ضلفة مطبخ']],
+        ])
+        ->call('save')->assertHasNoFormErrors();
+
+    get('/services/kitchens')->assertSee('alt="تركيب ضلفة مطبخ"', false)->assertDontSee($shared, false);
+});
+
 it('moves public images off the private disk and leaves customers\' files alone', function (): void {
     $service = Service::factory()->create();
     $media = $service->addMedia(UploadedFile::fake()->image('a.jpg', 900, 600))->toMediaCollection(Service::MEDIA_CARD, 'local');

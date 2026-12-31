@@ -176,9 +176,11 @@
                         <p class="t-body">{{ __('serviceDetail.stD') }}</p>
                     </x-ui.section-heading>
 
-                    <div class="hide-m">
-                        <x-ui.figure variant="v9" :ratio="1.5" style="height: 340px; margin-top: 12px" />
-                    </div>
+                    @unless ($stagesImage->missing())
+                        <div class="hide-m">
+                            <x-ui.figure :image="$stagesImage" :ratio="1.42" width="484" style="height: 340px; margin-top: 12px" />
+                        </div>
+                    @endunless
                 </div>
 
                 <x-service.timeline :stages="$page->stages" style="grid-column: 7 / span 6" />

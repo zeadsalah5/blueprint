@@ -9,6 +9,7 @@ use App\Support\Alternates;
 use App\Support\SiteChrome;
 use Finishing\Catalog\Actions\GetServicePage;
 use Finishing\Catalog\Models\Service;
+use Finishing\Core\Actions\GetHomeImages;
 use Finishing\Portfolio\Actions\GetFeaturedWork;
 use Finishing\Seo\Actions\BuildSeoData;
 use Finishing\Seo\Data\SeoPageContext;
@@ -25,7 +26,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 class ServiceController extends Controller
 {
-    public function index(SiteChrome $chrome, BuildSeoData $seo): View
+    public function index(SiteChrome $chrome, BuildSeoData $seo, GetHomeImages $images): View
     {
         $locale = app()->getLocale();
         $homepage = $chrome->homepage();
@@ -54,12 +55,13 @@ class ServiceController extends Controller
                 ]),
             )),
             'index' => $index,
+            'images' => $images->handle($locale),
             'processSteps' => $homepage->processSteps($locale),
             'faqs' => $homepage->faqs($locale),
         ]);
     }
 
-    public function show(string $slug, GetServicePage $action, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work): View
+    public function show(string $slug, GetServicePage $action, SiteChrome $chrome, BuildSeoData $seo, GetFeaturedWork $work, GetHomeImages $images): View
     {
         $locale = app()->getLocale();
 
@@ -118,6 +120,7 @@ class ServiceController extends Controller
                 ['label' => $page->service->name, 'current' => true],
             ],
             'page' => $page,
+            'stagesImage' => $page->stagesImage->missing() ? $images->handle($locale)->stages : $page->stagesImage,
             'propertyTypes' => $chrome->homepage()->propertyTypes($locale),
             // Work this service has actually done, wherever it was done.
             // Empty until a case study is published, and the band is simply

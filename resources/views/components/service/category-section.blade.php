@@ -10,6 +10,7 @@
 --}}
 @props([
     'group',
+    'images' => null,
     'position' => 1,
     'total' => 1,
 ])
@@ -47,7 +48,7 @@
             </div>
 
             <div class="hide-m stick-col" style="grid-column: 9 / span 4; top: 160px">
-                <x-ui.figure variant="v5" :ratio="0.65" style="height: 620px; border-radius: var(--radius-2xl)" />
+                <x-ui.figure brand="forest" :image="$images?->servicesRows" :ratio="0.61" width="381" style="height: 620px; border-radius: var(--radius-2xl)" />
             </div>
         </div>
 
@@ -83,7 +84,7 @@
         <div class="wrap g g12 t-stack" style="gap: 40px; align-items: center">
             <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 28px">
                 <x-service.category-heading :group="$group" :counter="$counter" />
-                <x-ui.figure variant="v7" :ratio="1.6" style="height: 300px" />
+                <x-ui.figure brand="sand" :image="$images?->servicesSplit" :ratio="1.64" width="493" style="height: 300px" />
             </div>
             <div class="g g2 g-fill" style="grid-column: 7 / span 6; gap: 16px">
                 @foreach ($group->services as $service)

@@ -47,6 +47,7 @@ class ServicePageData extends Data
         public array $related,
         public array $facts,
         public ImageData $detail,
+        public ImageData $stagesImage,
         /** The editor's choice on the checklist block; the auditor's own switch still decides. */
         public bool $showsAuditor = false,
     ) {}

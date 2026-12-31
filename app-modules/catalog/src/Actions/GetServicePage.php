@@ -72,6 +72,7 @@ final class GetServicePage implements Action
             related: [],
             facts: $this->facts($service, $stages, $levels, $locale),
             detail: ImageData::forMedia($service, Service::MEDIA_DETAIL, (string) $service->getTranslation('name', $locale), $locale),
+            stagesImage: ImageData::forMedia($service, Service::MEDIA_STAGES, (string) $service->getTranslation('name', $locale), $locale),
             showsAuditor: ($this->firstBlock($blocks, 'checklist')['show_auditor'] ?? false) === true,
         );
 

@@ -110,13 +110,15 @@ class ServiceResource extends Resource
 
                 Section::make('الصور')
                     ->columnSpanFull()
-                    ->columns(3)
+                    ->columns(2)
                     ->schema([
                         ImageUpload::make('hero', 'صورة الغلاف', Service::MEDIA_HERO, 5120),
 
                         ImageUpload::make('card', 'صورة الكارت', Service::MEDIA_CARD, 5120),
 
                         ImageUpload::make('detail', 'الصورة الصغيرة في صفحة الخدمة', Service::MEDIA_DETAIL, 5120),
+
+                        ImageUpload::make('stages', 'الصورة جنب مراحل التنفيذ', Service::MEDIA_STAGES, 5120, 'لو فاضي، يُستخدم اسم الخدمة. ومن غير صورة هنا، تظهر الصورة المشتركة من «محتوى الصفحة الرئيسية».'),
                     ]),
 
                 Section::make('المحتوى')

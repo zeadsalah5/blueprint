@@ -25,7 +25,7 @@
             </div>
 
             <div style="grid-column: 8 / span 5">
-                <x-ui.figure brand="forest" :ratio="1.1" style="height: 460px; border-radius: var(--radius-2xl)" />
+                <x-ui.figure brand="forest" :image="$images->services" :ratio="1.03" :eager="true" width="475" style="height: 460px; border-radius: var(--radius-2xl)" />
             </div>
         </div>
     </section>
@@ -98,6 +98,7 @@
     @foreach ($index->groups as $group)
         <x-service.category-section
             :group="$group"
+            :images="$images"
             :position="$loop->iteration"
             :total="count($index->groups)"
         />

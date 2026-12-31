@@ -109,6 +109,18 @@ class HomepageSettingsPage extends SettingsPage
                         ImageUpload::make('about_side', 'الصورة الصغيرة فوقها', SiteImage::ABOUT_SIDE, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
                     ]),
 
+                Section::make('صور صفحات الخدمات')
+                    ->description('الإطار الفاضي في صفحة «الخدمات» يظهر بلون العلامة وشعارها. ومن غير صورة للمراحل، مكانها مايظهرش.')
+                    ->model(SiteImage::query()->firstOrCreate(['key' => SiteImage::HOMEPAGE]))
+                    ->columnSpanFull()
+                    ->columns(2)
+                    ->schema([
+                        ImageUpload::make('services_main', 'الصورة الكبيرة أول صفحة «الخدمات»', SiteImage::SERVICES_MAIN, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                        ImageUpload::make('services_rows', 'صورة طولية جنب المجموعة التانية', SiteImage::SERVICES_ROWS, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                        ImageUpload::make('services_split', 'صورة عرضية تحت عنوان المجموعة الخامسة', SiteImage::SERVICES_SPLIT, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                        ImageUpload::make('stages', 'جنب «مراحل التنفيذ» في كل خدمة مالهاش صورة خاصة', SiteImage::STAGES, 5120, 'لو فاضي، الصورة تفضل من غير وصف.'),
+                    ]),
+
                 Section::make('من نحن')
                     ->schema([
                         LocaleTabs::make(fn (string $locale): array => [

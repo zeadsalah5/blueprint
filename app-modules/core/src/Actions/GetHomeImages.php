@@ -25,6 +25,10 @@ final class GetHomeImages implements Action
             sideTwo: $of(SiteImage::HERO_SIDE_TWO),
             aboutMain: $of(SiteImage::ABOUT_MAIN),
             aboutSide: $of(SiteImage::ABOUT_SIDE),
+            services: $of(SiteImage::SERVICES_MAIN),
+            servicesRows: $of(SiteImage::SERVICES_ROWS),
+            servicesSplit: $of(SiteImage::SERVICES_SPLIT),
+            stages: $of(SiteImage::STAGES),
         );
     }
 }
