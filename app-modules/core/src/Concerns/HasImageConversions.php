@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Finishing\Core\Concerns;
 
 use Finishing\Core\Contracts\HasPublicImages;
+use Finishing\Core\Contracts\HasSeo;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
@@ -41,6 +43,9 @@ trait HasImageConversions
     /** Modern formats only; the original is kept as the fallback. */
     public const array IMAGE_FORMATS = ['webp', 'avif'];
 
+    /** The landscape crop a shared link shows. */
+    public const string SHARE = 'share';
+
     public function registerMediaConversions(?Media $media = null): void
     {
         // Shown in Filament tables and pickers. Small and immediate.
@@ -57,9 +62,9 @@ trait HasImageConversions
             ->quality(80);
 
         foreach (self::IMAGE_FORMATS as $format) {
-            foreach (self::IMAGE_WIDTHS as $width) {
+            foreach ($this->imageWidths($media) as $width) {
                 $this->addMediaConversion("{$format}-{$width}")
-                    ->width($width)
+                    ->fit(Fit::Max, $width)
                     ->format($format)
                     // AVIF holds up at a lower quality than WebP for the same
                     // perceived result, which is most of why it is worth the
@@ -67,6 +72,35 @@ trait HasImageConversions
                     ->quality($format === 'avif' ? 55 : 78);
             }
         }
+
+        $shared = $this->shareImageCollection();
+
+        if ($shared !== null) {
+            [$width, $height] = $this->shareSize($media);
+
+            // A link preview is a landscape card. JPEG, because not every app
+            // that draws one reads WebP.
+            $this->addMediaConversion(self::SHARE)
+                ->performOnCollections($shared)
+                ->fit(Fit::Crop, $width, $height)
+                ->format('jpg')
+                ->quality(82);
+        }
+    }
+
+    /** The collection whose image stands for this record when its page is shared, if any. */
+    public function shareImageCollection(): ?string
+    {
+        return $this instanceof HasSeo ? $this->seoImageCollection() : null;
+    }
+
+    /** The landscape crop once it exists, the original until then. */
+    public function shareImageUrl(): ?string
+    {
+        $collection = $this->shareImageCollection();
+        $media = $collection === null ? null : $this->getFirstMedia($collection);
+
+        return $media?->getFullUrl($media->hasGeneratedConversion(self::SHARE) ? self::SHARE : '');
     }
 
     /**
@@ -82,13 +116,56 @@ trait HasImageConversions
         }
 
         $parts = [];
-        foreach (self::IMAGE_WIDTHS as $width) {
+        foreach ($this->imageWidths($media) as $width) {
             $conversion = "{$format}-{$width}";
             if ($media->hasGeneratedConversion($conversion)) {
-                $parts[] = $media->getUrl($conversion)." {$width}w";
+                $real = min($width, $this->sourceSide($media, 'width') ?? $width);
+                $parts[] = $media->getUrl($conversion)." {$real}w";
             }
         }
 
         return implode(', ', $parts);
+    }
+
+    /**
+     * The widths worth making for one image: up to the first that holds all of
+     * it. Anything wider is the same picture in a bigger file.
+     *
+     * @return list<int>
+     */
+    private function imageWidths(?Media $media): array
+    {
+        $source = $this->sourceSide($media, 'width');
+        $widths = [];
+
+        foreach (self::IMAGE_WIDTHS as $width) {
+            $widths[] = $width;
+
+            if ($source !== null && $width >= $source) {
+                break;
+            }
+        }
+
+        return $widths;
+    }
+
+    /** @return array{int, int} the largest 1200 x 630 shape the image holds, never enlarged */
+    private function shareSize(?Media $media): array
+    {
+        $width = (int) min(
+            1200,
+            $this->sourceSide($media, 'width') ?? 1200,
+            ($this->sourceSide($media, 'height') ?? 630) * 1200 / 630,
+        );
+
+        return [$width, (int) round($width * 630 / 1200)];
+    }
+
+    /** One side of the original in pixels, noted by `MeasureImage` when it was added. */
+    private function sourceSide(?Media $media, string $side): ?int
+    {
+        $pixels = $media?->getCustomProperty($side);
+
+        return is_int($pixels) && $pixels > 0 ? $pixels : null;
     }
 }

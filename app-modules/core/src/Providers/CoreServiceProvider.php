@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Finishing\Core\Providers;
 
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Finishing\Core\Actions\MeasureImage;
 use Finishing\Core\Backup\DiskBackupStore;
 use Finishing\Core\Console\BackupCommands;
 use Finishing\Core\Console\PruneRealtimeEvents;
@@ -21,8 +22,10 @@ use Finishing\Core\Search\Engines\SearchDocumentEngine;
 use Finishing\Core\Support\MpdfRenderer;
 use Finishing\Core\Support\NoFileScanning;
 use Finishing\Core\Support\NoLocalProjects;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Scout\EngineManager;
+use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAddedEvent;
 
 class CoreServiceProvider extends ServiceProvider
 {
@@ -64,6 +67,11 @@ class CoreServiceProvider extends ServiceProvider
         SpatieMediaLibraryFileUpload::configureUsing(
             static fn (SpatieMediaLibraryFileUpload $upload): SpatieMediaLibraryFileUpload => $upload->disk('public')->visibility('public'),
         );
+
+        // Before the conversions are queued: they depend on the size.
+        Event::listen(MediaHasBeenAddedEvent::class, static function (MediaHasBeenAddedEvent $event): void {
+            resolve(MeasureImage::class)->handle($event->media);
+        });
 
         // Scout's own database engine would match a translatable JSON column
         // across both languages; this one keeps a plain row per locale.

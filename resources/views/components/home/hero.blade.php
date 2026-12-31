@@ -59,9 +59,9 @@
         <div class="hero-media">
             <div class="hm-frame" aria-hidden="true"></div>
 
-            <x-ui.figure class="hm-main zoom" brand="forest" :image="$images?->main" :ratio="1.1" :eager="true" />
-            <x-ui.figure class="hm-side" brand="sand" :image="$images?->side" :ratio="1.4" />
-            <x-ui.figure class="hm-side2" brand="clay" :image="$images?->sideTwo" :ratio="1.4" />
+            <x-ui.figure class="hm-main zoom" brand="forest" :image="$images?->main" :ratio="1.1" :eager="true" width="395" />
+            <x-ui.figure class="hm-side" brand="sand" :image="$images?->side" :ratio="1.4" width="189" phone="50vw" />
+            <x-ui.figure class="hm-side2" brand="clay" :image="$images?->sideTwo" :ratio="1.4" width="189" phone="50vw" />
 
             @if ($caption)
                 <p class="hm-cap t-caption t-muted">{{ $caption }}</p>

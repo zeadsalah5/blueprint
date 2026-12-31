@@ -11,7 +11,7 @@
     @if ($icon)
         <span class="chipi"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
     @else
-        <x-ui.figure :variant="$service->placeholder" :image="$service->image" :ratio="1.4" />
+        <x-ui.figure :variant="$service->placeholder" :image="$service->image" :ratio="1.4" width="132" phone="84px" />
     @endif
 
     <div>

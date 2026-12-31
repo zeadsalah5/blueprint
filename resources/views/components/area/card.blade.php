@@ -12,6 +12,8 @@
         :variant="$area->placeholder"
         :image="$area->image"
         :ratio="$featured ? 1.2 : 2.4"
+        :width="$featured ? 608 : 293"
+        :phone="$featured ? '100vw' : '50vw'"
         :label="$featured ? null : false"
         :style="$featured ? 'flex: 1; min-height: 420px' : 'height: 150px'"
     />

@@ -50,6 +50,7 @@
                     brand="forest"
                     :image="$service->image"
                     :ratio="1.05"
+                    width="596"
                     :eager="true"
                     style="height: 600px; border-radius: var(--radius-2xl)"
                 />
@@ -60,6 +61,7 @@
                         brand="sand"
                         :image="$page->detail"
                         :ratio="1.6"
+                        width="220"
                         style="position: absolute; width: 38%; height: 220px; bottom: -32px; inset-inline-start: -32px; border: 8px solid var(--color-canvas); border-radius: var(--radius-2xl)"
                     />
                 @endif

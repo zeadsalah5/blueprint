@@ -5,8 +5,10 @@
     admin tables do.
 
     Real images carry both srcsets from `HasImageConversions`, so a phone
-    downloads the 400px AVIF and a desktop the 1600px one. `width` and `height`
-    are always emitted: the frame's own aspect ratio, which is what keeps CLS
+    downloads a small AVIF and a desktop a larger one. `width` is how wide the
+    frame is drawn on a desktop, in CSS pixels, and `phone` how wide on a phone:
+    the browser picks its file from them, so a small frame must say it is small.
+    The `width` and `height` attributes are always emitted: the frame's own aspect ratio, which is what keeps CLS
     at zero before the bytes arrive.
 
     The hero image is the only one that is eager with fetchpriority="high";
@@ -18,13 +20,17 @@
     'variant' => 'v1',
     'ratio' => 1.5,
     'eager' => false,
+    'width' => 640,
+    'phone' => '100vw',
     'brand' => null,
     'badge' => null,
 ])
 
 @php
-    $width = 1600;
-    $height = (int) round($width / max($ratio, 0.1));
+    // The image covers its frame, so one flatter than the frame is drawn wider than it.
+    $drawn = (int) ceil($width * max(1, ($image?->ratio ?? 0) / max($ratio, 0.1)));
+    $sizes = "(max-width: 760px) {$phone}, {$drawn}px";
+    $height = (int) round(1600 / max($ratio, 0.1));
     $hasImage = $image !== null && ! $image->missing();
 
     // The frame carries its own aspect ratio, so it reserves exactly the right
@@ -38,15 +44,15 @@
     @if ($hasImage)
         <picture>
             @if ($image->avif)
-                <source type="image/avif" srcset="{{ $image->avif }}" sizes="(max-width: 760px) 100vw, 50vw">
+                <source type="image/avif" srcset="{{ $image->avif }}" sizes="{{ $sizes }}">
             @endif
             @if ($image->webp)
-                <source type="image/webp" srcset="{{ $image->webp }}" sizes="(max-width: 760px) 100vw, 50vw">
+                <source type="image/webp" srcset="{{ $image->webp }}" sizes="{{ $sizes }}">
             @endif
             <img
                 src="{{ $image->url }}"
                 alt="{{ $image->alt ?? '' }}"
-                width="{{ $width }}"
+                width="1600"
                 height="{{ $height }}"
                 @class(['ph-in'])
                 @if ($eager)

@@ -18,8 +18,8 @@
     <section class="sec bg-sand" id="about">
         <div class="wrap g g12 t-stack" style="gap: 56px; align-items: center">
             <div class="about-m" style="grid-column: span 6">
-                <x-ui.figure class="zoom" variant="v6" :image="$images?->aboutMain" :ratio="0.78" style="height: 640px; border-radius: var(--radius-2xl)" />
-                <x-ui.figure class="about-s" variant="v9" :image="$images?->aboutSide" :ratio="1.6" />
+                <x-ui.figure class="zoom" variant="v6" :image="$images?->aboutMain" :ratio="0.78" width="592" style="height: 640px; border-radius: var(--radius-2xl)" />
+                <x-ui.figure class="about-s" variant="v9" :image="$images?->aboutSide" :ratio="1.6" width="233" />
                 <div class="about-f hide-m" aria-hidden="true"></div>
             </div>
 

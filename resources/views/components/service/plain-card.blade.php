@@ -13,7 +13,7 @@
 
 <a href="{{ lroute('services.show', $service->slug) }}" {{ $attributes->class('sc') }}
    @if ($tone === 'dark') style="color: var(--color-canvas)" @endif>
-    <x-ui.figure :variant="$service->placeholder" :image="$service->image" :ratio="$ratio" />
+    <x-ui.figure :variant="$service->placeholder" :image="$service->image" :ratio="$ratio" width="400" />
 
     <div class="between" style="align-items: flex-start; gap: 12px">
         <div>

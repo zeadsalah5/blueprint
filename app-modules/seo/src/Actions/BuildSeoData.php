@@ -7,6 +7,7 @@ namespace Finishing\Seo\Actions;
 use Finishing\Core\Actions\Action;
 use Finishing\Core\Contracts\HasPublicImages;
 use Finishing\Core\Data\ImageData;
+use Finishing\Core\Models\SiteImage;
 use Finishing\Core\Settings\CompanySettings;
 use Finishing\Core\Support\Locales;
 use Finishing\Seo\Contracts\HasSeoMeta;
@@ -171,10 +172,14 @@ final class BuildSeoData implements Action
         $collection = $record?->seoImageCollection();
 
         if ($record instanceof HasPublicImages && $collection !== null) {
-            return $record->getFirstMedia($collection)?->getFullUrl();
+            $own = $record->shareImageUrl();
+
+            if ($own !== null) {
+                return $own;
+            }
         }
 
-        return null;
+        return $this->siteImage()?->shareImageUrl();
     }
 
     /** The editor's description of the record's own image; an override image has none. */
@@ -183,11 +188,23 @@ final class BuildSeoData implements Action
         $record = $context->record;
         $collection = $record?->seoImageCollection();
 
-        if ($meta?->ogImageUrl() !== null || ! $record instanceof HasPublicImages || $collection === null) {
+        if ($meta?->ogImageUrl() !== null) {
             return null;
         }
 
-        return ImageData::forMedia($record, $collection, locale: $locale)->alt;
+        if ($record instanceof HasPublicImages && $collection !== null && $record->hasMedia($collection)) {
+            return ImageData::forMedia($record, $collection, locale: $locale)->alt;
+        }
+
+        $site = $this->siteImage();
+
+        return $site === null ? null : ImageData::forMedia($site, SiteImage::HERO_MAIN, locale: $locale)->alt;
+    }
+
+    /** The homepage's picture, for a page that has none of its own. */
+    private function siteImage(): ?SiteImage
+    {
+        return once(static fn (): ?SiteImage => SiteImage::query()->with('media')->where('key', SiteImage::HOMEPAGE)->first());
     }
 
     /**

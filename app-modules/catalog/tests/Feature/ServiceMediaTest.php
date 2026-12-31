@@ -62,9 +62,8 @@ it('declares the AVIF and WebP widths CLAUDE.md requires', function (): void {
         }
     }
 
-    // One thumb plus 2 formats x 4 widths. The set is fixed so every public
-    // image ships the same srcset.
-    expect($names)->toHaveCount(9);
+    // One thumb, the card a shared link shows, and 2 formats x 4 widths.
+    expect($names)->toContain('share')->toHaveCount(10);
 });
 
 it('keeps the hero and card collections to a single file each', function (): void {

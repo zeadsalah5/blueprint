@@ -33,7 +33,7 @@
 
 @elseif ($shape === 'dark')
     <a href="{{ $href }}" {{ $attributes->class('svc-dark zoom') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1" width="304" />
         <div class="svc-b" style="padding: 32px; justify-content: flex-end">
             <span class="chipi chipi-dark"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
             <h3 class="t-h3">{{ $service->name }}</h3>
@@ -44,7 +44,7 @@
 
 @elseif ($shape === 'wide')
     <a href="{{ $href }}" {{ $attributes->class('card zoom svc-wide') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="2.2" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="2.2" width="320" />
         <div class="svc-b" style="padding: 32px; flex-direction: row; align-items: center; gap: 32px; flex-wrap: wrap">
             <span class="chipi"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
             <div style="flex: 1; min-width: 240px">
@@ -62,6 +62,7 @@
             :variant="$service->placeholder"
             :image="$service->image"
             :ratio="1.8"
+            width="712"
             :badge="$service->isFeatured ? __('home.featured') : null"
         />
         <div class="svc-b">
@@ -76,7 +77,7 @@
 
 @elseif ($shape === 'tall')
     <a href="{{ $href }}" {{ $attributes->class('card zoom svc-tall') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1.1" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1.1" width="502" />
         <div class="svc-b">
             <div class="row" style="gap: 14px">
                 <span class="chipi"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
@@ -89,7 +90,7 @@
 
 @else
     <a href="{{ $href }}" {{ $attributes->class('card zoom svc-compact') }}>
-        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1.9" />
+        <x-ui.figure class="ph-flat" :variant="$service->placeholder" :image="$service->image" :ratio="1.9" width="396" phone="112px" />
         <div class="svc-b">
             @if ($index)<span class="t-caption t-bold t-muted">{{ $index }}</span>@endif
             <h3 class="t-h4">{{ $service->name }}</h3>

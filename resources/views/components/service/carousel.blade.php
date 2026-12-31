@@ -16,7 +16,7 @@
         <div class="car-t">
             @foreach ($services as $service)
                 <a href="{{ lroute('services.show', $service->slug) }}" class="sc">
-                    <x-ui.figure :variant="$service->placeholder" :image="$service->image" :ratio="1.6" />
+                    <x-ui.figure :variant="$service->placeholder" :image="$service->image" :ratio="1.6" width="296" />
                     <div class="row" style="gap: 12px; align-items: flex-start">
                         <span class="chipi chipi-sm"><x-ui.icon :name="$service->icon ?? 'layers'" /></span>
                         <div>

@@ -38,6 +38,12 @@ class SiteImage extends Model implements HasPublicImages
     /** @var list<string> */
     protected $fillable = ['key'];
 
+    /** The homepage's picture also stands for the pages that have none of their own. */
+    public function shareImageCollection(): string
+    {
+        return self::HERO_MAIN;
+    }
+
     public function registerMediaCollections(): void
     {
         foreach ([self::HERO_MAIN, self::HERO_SIDE, self::HERO_SIDE_TWO, self::ABOUT_MAIN, self::ABOUT_SIDE] as $collection) {

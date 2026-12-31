@@ -50,6 +50,7 @@
                         brand="forest"
                         :image="$area->image"
                         :ratio="1.1"
+                        width="489"
                         :eager="true"
                         style="position: absolute; inset: 0; height: 100%; border-radius: var(--radius-2xl) var(--radius-2xl) 0 0"
                     />

@@ -21,4 +21,7 @@ interface HasPublicImages extends HasMedia
      * "…/webp-400.webp 400w, …/webp-800.webp 800w" for one collection.
      */
     public function srcset(string $collection = 'default', string $format = 'webp'): string;
+
+    /** The absolute URL of the image a shared link to this record shows. */
+    public function shareImageUrl(): ?string;
 }
