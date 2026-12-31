@@ -242,6 +242,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2026-12-30 | `a40fea3` (visits and contact clicks, panel times in Cairo; new `app-spbZxpQF.js`; one migration; privacy text updated by the owner's approval, then `visit-log` switched on) | `~/site-backups/blueprint-before-visits-20261230/` |
 | 2026-12-30 | `2eb58bc` (untranslated English pages closed to search, the work named in area titles; new `app-DxHw0NiI.css`; no migration) | `~/site-backups/blueprint-before-area-titles-20261230/` |
 | 2026-12-31 | `3024746` (no enlarged photos, image sizes per frame, landscape share crop; one migration, no new assets), then 30 illustrative photos on the homepage, 10 services and 7 areas, and English descriptions for the rest | `~/site-backups/blueprint-before-photos-20261231/` |
+| 2026-12-31 | `51d0022` (image slots for the services index and the stages of the work; no migration, no new assets), then photographs already on the site in those 14 slots | `~/site-backups/blueprint-before-service-frames-20261231/` |
 
 ## The app that was here before
 
