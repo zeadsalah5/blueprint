@@ -41,6 +41,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string $ulid
  * @property int $post_category_id
  * @property int|null $author_id
+ * @property string|null $byline
  * @property string $slug
  * @property int $reading_minutes
  * @property PublishStatus $status
@@ -71,7 +72,7 @@ class Post extends Model implements HasPublicImages, HasSeoMeta, SearchableRecor
 
     /** @var list<string> */
     protected $fillable = [
-        'post_category_id', 'author_id', 'title', 'excerpt', 'body',
+        'post_category_id', 'author_id', 'byline', 'title', 'excerpt', 'body',
         'slug', 'reading_minutes', 'status', 'published_at', 'is_featured',
     ];
 
@@ -116,7 +117,7 @@ class Post extends Model implements HasPublicImages, HasSeoMeta, SearchableRecor
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['title', 'slug', 'status', 'published_at', 'post_category_id', 'author_id'])
+            ->logOnly(['title', 'slug', 'status', 'published_at', 'post_category_id', 'author_id', 'byline'])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
     }
@@ -135,6 +136,15 @@ class Post extends Model implements HasPublicImages, HasSeoMeta, SearchableRecor
     public function author(): BelongsTo
     {
         return $this->belongsTo(Author::class);
+    }
+
+    /** The saved author, or the name typed on the article when there is none. */
+    public function authorName(string $locale): ?string
+    {
+        $name = $this->author === null ? $this->byline : $this->author->getTranslation('name', $locale);
+        $name = trim((string) $name);
+
+        return $name === '' ? null : $name;
     }
 
     /**

@@ -32,7 +32,7 @@ final class GetArticle
             excerpt: $this->text($post, 'excerpt', $locale) ?? ArticleBody::lead($body, $locale),
             categoryName: (string) $post->category?->getTranslation('name', $locale),
             categoryUrl: $post->category === null ? '' : lroute('blog.category', $post->category->slug, $locale),
-            authorName: $author === null ? null : (string) $author->getTranslation('name', $locale),
+            authorName: $post->authorName($locale),
             authorRole: $author === null ? null : $this->text($author, 'role', $locale),
             authorBio: $author === null ? null : $this->text($author, 'bio', $locale),
             authorCredentials: $author?->credentialList($locale) ?? [],

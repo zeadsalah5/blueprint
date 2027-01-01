@@ -42,7 +42,7 @@ class ArticleCardData extends Data
             excerpt: $excerpt === '' ? null : $excerpt,
             categoryName: (string) $post->category?->getTranslation('name', $locale),
             categoryUrl: $post->category === null ? '' : lroute('blog.category', $post->category->slug, $locale),
-            authorName: $post->author === null ? null : (string) $post->author->getTranslation('name', $locale),
+            authorName: $post->authorName($locale),
             // Cairo time, as everything the visitor reads is (CLAUDE.md).
             publishedOn: $post->published_at?->timezone('Africa/Cairo')->translatedFormat('j F Y'),
             readingMinutes: $post->reading_minutes,

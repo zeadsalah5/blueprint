@@ -141,7 +141,8 @@ class BlogController extends Controller
                         description: $article->excerpt,
                         published: $post->published_at,
                         modified: $post->updated_at,
-                        authorName: $article->authorName,
+                        // The company's name typed as a byline is not a person.
+                        authorName: in_array($article->authorName, $chrome->company()->name, true) ? null : $article->authorName,
                         authorUrl: $article->authorUrl,
                         publisherName: trim((string) ($chrome->company()->name[$locale] ?? '')) ?: null,
                         image: $article->cover->url,

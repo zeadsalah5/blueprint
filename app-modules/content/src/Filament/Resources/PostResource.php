@@ -16,6 +16,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -36,10 +37,9 @@ use UnitEnum;
 /**
  * Articles on the staff panel.
  *
- * The status select offers draft and archived only, the same rule the service
- * resource follows (ADR 33): publishing sets a date and refreshes the
- * sitemap, so it goes through its own action rather than a dropdown an editor
- * can change by accident.
+ * The status select offers all three states. Choosing «منشور» runs the same
+ * action as the button above the form, which sets the date and refreshes the
+ * sitemap (ADR 172).
  */
 class PostResource extends Resource
 {
@@ -85,7 +85,15 @@ class PostResource extends Resource
                         ->searchable()
                         ->preload()
                         ->native(false)
+                        ->live()
+                        ->placeholder('اختر كاتبًا محفوظًا')
                         ->helperText('مقال بلا كاتب لا يصدر بيانات Person، وهو ما يضعف مؤشرات الخبرة.'),
+
+                    TextInput::make('byline')
+                        ->label('أو اكتب اسم الكاتب')
+                        ->maxLength(120)
+                        ->visible(static fn (Get $get): bool => blank($get('author_id')))
+                        ->helperText('يظهر كما هو في المقال، من غير صفحة للكاتب. اكتب اسم شخص حقيقي.'),
 
                     // One shared Latin slug for both locales (ADR 26).
                     TextInput::make('slug')
@@ -130,17 +138,7 @@ class PostResource extends Resource
                 ->schema([
                     Select::make('status')
                         ->label('الحالة')
-                        // Publishing is an Action, not a dropdown (ADR 33).
-                        // `published` is offered only to a record that already is, or saving
-                        // an edit to it would be refused. The status, not isPublished():
-                        // a future date does not count as published there.
-                        ->options(static fn (?Post $record): array => [
-                            ...($record?->status === PublishStatus::Published
-                                ? [PublishStatus::Published->value => PublishStatus::Published->label()]
-                                : []),
-                            PublishStatus::Draft->value => PublishStatus::Draft->label(),
-                            PublishStatus::Archived->value => PublishStatus::Archived->label(),
-                        ])
+                        ->options(PublishStatus::options())
                         ->default(PublishStatus::Draft->value)
                         ->required()
                         ->native(false),
@@ -148,7 +146,7 @@ class PostResource extends Resource
                     DateTimePicker::make('published_at')
                         ->label('تاريخ النشر')
                         ->seconds(false)
-                        ->helperText('تاريخ في المستقبل يبقي المقال مخفيًا حتى يحين.'),
+                        ->helperText('لو فاضي، يُسجَّل وقت النشر. تاريخ في المستقبل يبقي المقال مخفيًا حتى يحين.'),
                 ]),
 
             SeoFields::section()->collapsed(),
@@ -171,6 +169,7 @@ class PostResource extends Resource
 
                 TextColumn::make('author.name')
                     ->label('الكاتب')
+                    ->state(static fn (Post $record): ?string => $record->authorName('ar'))
                     ->placeholder('—'),
 
                 TextColumn::make('reading_minutes')

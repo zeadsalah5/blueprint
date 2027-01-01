@@ -63,13 +63,14 @@ it('saves an edit to a published record, and can still archive it', function (st
     expect($record->refresh()->status)->toBe(PublishStatus::Archived);
 })->with('publishable')->with(['live' => -1, 'scheduled' => 3]);
 
-it('will not let the edit form publish a draft', function (string $page, string $model): void {
-    $record = $model::factory()->create(['status' => PublishStatus::Draft]);
+// Articles are the exception (ADR 172): see PublishPostTest.
+it('will not let the edit form publish a draft project', function (): void {
+    $record = ShowcaseProject::factory()->create(['status' => PublishStatus::Draft]);
 
-    Livewire::test($page, ['record' => $record->getRouteKey()])
+    Livewire::test(EditShowcaseProject::class, ['record' => $record->getRouteKey()])
         ->fillForm(['status' => PublishStatus::Published->value])
         ->call('save')
         ->assertHasFormErrors(['status']);
 
     expect($record->refresh()->status)->toBe(PublishStatus::Draft);
-})->with('publishable');
+});

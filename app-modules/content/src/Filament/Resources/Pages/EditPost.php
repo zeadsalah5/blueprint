@@ -9,15 +9,18 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
-use Finishing\Content\Actions\PublishPost;
+use Finishing\Content\Actions\SavePost;
 use Finishing\Content\Filament\Resources\PostResource;
 use Finishing\Content\Models\Post;
+use Finishing\Core\Enums\PublishStatus;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
 /**
- * Publishing is its own button, not a value in the status select (ADR 33):
- * it stamps the date, fires ContentPublished and so refreshes the sitemap
- * and the search index. A dropdown would do none of that.
+ * The button saves the form and publishes it in one click. It used to ask
+ * first, and an editor who missed the question saved a draft and was told it
+ * was saved (ADR 172).
  */
 class EditPost extends EditRecord
 {
@@ -44,19 +47,47 @@ class EditPost extends EditRecord
                 ->label('نشر المقال')
                 ->icon('heroicon-o-rocket-launch')
                 ->color('success')
-                ->visible(fn (): bool => ! $this->getRecord()->isPublished())
-                ->requiresConfirmation()
-                ->modalDescription('سيظهر المقال في الموقع وفي خريطة الموقع وفي البحث.')
-                ->action(function (): void {
-                    app(PublishPost::class)->handle($this->getRecord());
-
-                    Notification::make()->title('نُشر المقال')->success()->send();
-
-                    $this->refreshFormData(['status', 'published_at']);
-                }),
+                ->visible(fn (): bool => $this->getRecord()->status !== PublishStatus::Published)
+                ->action(fn () => $this->publish()),
 
             DeleteAction::make(),
             RestoreAction::make(),
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function handleRecordUpdate(Model $record, array $data): Model
+    {
+        return app(SavePost::class)->handle($this->getRecord(), $data);
+    }
+
+    private function publish(): void
+    {
+        $before = $this->data['status'] ?? null;
+        $this->data['status'] = PublishStatus::Published->value;
+
+        try {
+            $this->save(shouldRedirect: false, shouldSendSavedNotification: false);
+        } catch (ValidationException $e) {
+            $this->data['status'] = $before;
+
+            // The field at fault may be far below the button.
+            Notification::make()->danger()->title('المقال لم يُنشر')->body($e->getMessage())->send();
+
+            throw $e;
+        }
+
+        $post = $this->getRecord();
+        $this->refreshFormData(['status', 'published_at']);
+
+        if ($post->isPublished()) {
+            Notification::make()->success()->title('نُشر المقال')->send();
+        } elseif ($post->status === PublishStatus::Published) {
+            Notification::make()->warning()->title('المقال مجدول')
+                ->body('سيظهر في الموقع يوم '.$post->published_at?->timezone('Africa/Cairo')->format('Y-m-d H:i').'.')
+                ->send();
+        }
     }
 }
