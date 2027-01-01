@@ -131,7 +131,7 @@
                     @if ($page->showsAuditor && app(\Finishing\Pricing\Support\AuditorVisibility::class)->isPublic())
                         <div class="col" style="gap: 8px; align-items: flex-start">
                             <p class="t-body">{{ __('auditor.hD') }}</p>
-                            <a class="lnk" href="{{ lroute('auditor') }}">{{ __('nAuditor') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" /></a>
+                            <a class="lnk" href="{{ lroute('auditor') }}">{{ __('nAuditor') }} <x-ui.icon name="arrowR" size="sm" /></a>
                         </div>
                     @endif
 
@@ -312,7 +312,7 @@
                         :title="__('home.projTitle')"
                     />
                     <a class="btn btn-secondary" href="{{ lroute('projects.index') }}">
-                        {{ __('viewAll') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+                        {{ __('viewAll') }} <x-ui.icon name="arrowR" size="sm" />
                     </a>
                 </div>
 

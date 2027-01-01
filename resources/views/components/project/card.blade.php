@@ -13,7 +13,7 @@
         style="height: 420px"
     >
         <span class="pj-view" aria-hidden="true">
-            {{ __('projects.view') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+            {{ __('projects.view') }} <x-ui.icon name="arrowR" size="sm" />
         </span>
     </x-ui.figure>
 

@@ -6,6 +6,7 @@ use Finishing\Content\Models\Post;
 use Finishing\Content\Models\PostCategory;
 use Finishing\Content\Support\ArticleBody;
 use Finishing\Core\Models\Faq;
+use Finishing\Core\Support\Icons;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\get;
@@ -188,4 +189,18 @@ it('opens links inside the article in the language being read', function (): voi
     get('/blog/links')->assertOk()
         ->assertSee('class="isvc" href="'.url('/services/kitchens').'"', false)
         ->assertSee('class="ilink" href="'.url('/blog/other').'?a=1#part"', false);
+});
+
+it('points the arrow on a card forward', function (): void {
+    publishedArticle(['slug' => 'arrows', 'body' => [
+        ['type' => 'link', 'data' => ['url' => url('/blog'), 'text' => ['ar' => 'رابط', 'en' => 'Link']]],
+        ['type' => 'svc', 'data' => ['url' => url('/services'), 'text' => ['ar' => 'خدمة', 'en' => 'Service']]],
+    ]]);
+
+    // The left-to-right glyph: CSS mirrors it for Arabic.
+    foreach (['/blog/arrows', '/en/blog/arrows'] as $path) {
+        get($path)->assertOk()
+            ->assertSee((string) Icons::path('arrowR'), false)
+            ->assertDontSee((string) Icons::path('arrowL'), false);
+    }
 });

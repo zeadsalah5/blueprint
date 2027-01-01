@@ -182,7 +182,7 @@
                             <span class="t-caption t-bold t-muted">{{ $text($data, 'heading') ?? __('blog.readArt') }}</span>
                             <span class="t-h4">{{ $value }}</span>
                         </div>
-                        <x-ui.icon name="arrowL" size="sm" class="ic-flip arr" />
+                        <x-ui.icon name="arrowR" size="sm" class="arr" />
                     </a>
                 @endif
                 @break
@@ -197,7 +197,7 @@
                                 <span class="t-small t-muted">{{ $summary }}</span>
                             @endif
                         </div>
-                        <x-ui.icon name="arrowL" size="sm" class="ic-flip arr" />
+                        <x-ui.icon name="arrowR" size="sm" class="arr" />
                     </a>
                 @endif
                 @break

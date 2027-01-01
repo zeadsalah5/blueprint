@@ -116,7 +116,7 @@
                             <span class="eyebrow">{{ __('article.svcT') }}</span>
                             @foreach ($article->services as $service)
                                 <a class="lnk" href="{{ $service['url'] }}">
-                                    {{ $service['title'] }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+                                    {{ $service['title'] }} <x-ui.icon name="arrowR" size="sm" />
                                 </a>
                             @endforeach
                         </div>

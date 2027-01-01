@@ -23,7 +23,7 @@
             @if ($project->areaSqm)<span>{{ __('project.sqm', ['n' => $project->areaSqm]) }}</span>@endif
         </p>
         <span class="lnk" style="align-self: flex-start">
-            {{ __('projects.view') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+            {{ __('projects.view') }} <x-ui.icon name="arrowR" size="sm" />
         </span>
     </div>
 </a>

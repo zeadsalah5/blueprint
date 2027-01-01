@@ -65,7 +65,7 @@
                         :title="$line('projTitle')"
                     />
                     <a class="btn btn-secondary" href="{{ lroute('projects.index') }}">
-                        {{ __('viewAll') }} <x-ui.icon name="arrowL" size="sm" class="ic-flip" />
+                        {{ __('viewAll') }} <x-ui.icon name="arrowR" size="sm" />
                     </a>
                 </div>
 
