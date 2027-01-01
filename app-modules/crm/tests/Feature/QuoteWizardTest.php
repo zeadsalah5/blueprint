@@ -111,6 +111,37 @@ it('asks what kind of unit it is when the visitor picks "other"', function (): v
         ->assertHasNoErrors();
 });
 
+it('names the kinds of unit in the language of the page', function (): void {
+    expect(wizard()->propertyTypeOptions())->toMatchArray(['apartment' => 'شقة', 'retail' => 'محل تجاري']);
+
+    app()->setLocale('en');
+
+    expect(wizard()->propertyTypeOptions())->toBe([
+        'apartment' => 'Apartment',
+        'villa' => 'Villa',
+        'duplex' => 'Duplex',
+        'office' => 'Office',
+        'retail' => 'Retail unit',
+        'clinic' => 'Clinic',
+        'other' => 'Other',
+    ]);
+
+    Livewire::test(QuoteWizard::class)->assertSee('Retail unit')->assertDontSee('محل تجاري');
+});
+
+it('separates the chosen services the way the language of the page does', function (string $locale, string $separator): void {
+    $second = Service::factory()->published()->create([
+        'service_category_id' => seededService()->service_category_id,
+    ]);
+
+    app()->setLocale($locale);
+
+    $wizard = wizard();
+    $wizard->serviceSlugs = ['apartment-finishing', $second->slug];
+
+    expect($wizard->reviewRows()[(string) __('quote.step.Services')])->toContain($separator);
+})->with([['ar', '، '], ['en', ', ']]);
+
 it('keeps the answers through a page reload', function (): void {
     Livewire::test(QuoteWizard::class)
         ->set('propertyType', 'apartment')

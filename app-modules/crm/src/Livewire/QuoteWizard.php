@@ -348,7 +348,7 @@ class QuoteWizard extends Component
         if ($this->serviceSlugs !== []) {
             $all = $chrome->serviceOptions();
             $named = array_values(array_intersect_key($all, array_flip($this->serviceSlugs)));
-            $rows[(string) __('quote.step.Services')] = implode('، ', $named);
+            $rows[(string) __('quote.step.Services')] = implode(app()->getLocale() === 'ar' ? '، ' : ', ', $named);
         }
 
         if (trim($this->serviceOther) !== '') {
@@ -430,7 +430,7 @@ class QuoteWizard extends Component
         $out = [];
 
         foreach (PropertyType::cases() as $case) {
-            $out[$case->value] = $case->label();
+            $out[$case->value] = $case->publicLabel();
         }
 
         $out['other'] = (string) __('quote.other');
