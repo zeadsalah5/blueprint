@@ -166,3 +166,26 @@ it('reports no reading time for an article with no prose', function (): void {
 
     expect($post->reading_minutes)->toBe(0);
 });
+
+it('opens links inside the article in the language being read', function (): void {
+    $link = static fn (string $type, string $url): array => [
+        'type' => $type, 'data' => ['url' => $url, 'text' => ['ar' => 'رابط', 'en' => 'Link']],
+    ];
+
+    publishedArticle(['slug' => 'links', 'body' => [
+        $link('svc', url('/services/kitchens')),
+        $link('link', url('/en/blog/other').'?a=1#part'),
+        $link('link', 'https://example.com/services/kitchens'),
+        $link('link', url('/no-such/page/here')),
+    ]]);
+
+    get('/en/blog/links')->assertOk()
+        ->assertSee('class="isvc" href="'.url('/en/services/kitchens').'"', false)
+        ->assertSee('class="ilink" href="'.url('/en/blog/other').'?a=1#part"', false)
+        ->assertSee('href="https://example.com/services/kitchens"', false)
+        ->assertSee('href="'.url('/no-such/page/here').'"', false);
+
+    get('/blog/links')->assertOk()
+        ->assertSee('class="isvc" href="'.url('/services/kitchens').'"', false)
+        ->assertSee('class="ilink" href="'.url('/blog/other').'?a=1#part"', false);
+});

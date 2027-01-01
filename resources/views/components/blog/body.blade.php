@@ -15,6 +15,7 @@
     use Finishing\Content\Enums\BlockType;
     use Finishing\Content\Enums\CalloutKind;
     use Finishing\Core\Support\LocalisedList;
+    use Finishing\Core\Support\LocalisedUrl;
 
     $locale = app()->getLocale();
 
@@ -176,7 +177,7 @@
 
             @case (BlockType::InternalLink)
                 @if (($url = $data['url'] ?? null) && is_string($url) && ($value = $text($data, 'text')))
-                    <a class="ilink" href="{{ $url }}">
+                    <a class="ilink" href="{{ LocalisedUrl::for($url, $locale) }}">
                         <div class="col" style="gap: 4px; flex: 1">
                             <span class="t-caption t-bold t-muted">{{ $text($data, 'heading') ?? __('blog.readArt') }}</span>
                             <span class="t-h4">{{ $value }}</span>
@@ -188,7 +189,7 @@
 
             @case (BlockType::ServiceCard)
                 @if (($url = $data['url'] ?? null) && is_string($url) && ($value = $text($data, 'text')))
-                    <a class="isvc" href="{{ $url }}">
+                    <a class="isvc" href="{{ LocalisedUrl::for($url, $locale) }}">
                         <x-ui.figure :variant="$article->placeholder" :ratio="1.3" />
                         <div class="col" style="gap: 6px">
                             <span class="t-h4">{{ $value }}</span>
