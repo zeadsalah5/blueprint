@@ -246,6 +246,7 @@ leaves `.env` and `public/build` alone — both are ignored by the repository.
 | 2027-01-01 | `b5687ec` (articles publish from the status or in one click, and take a typed byline; one migration, no new assets) | `~/site-backups/blueprint-before-post-publishing-20270101/` |
 | 2027-01-01 | `1d15fff` (links inside an article open in the language being read; no migration, no new assets), after the first article, its English text and the English category names were published | `~/site-backups/blueprint-before-article-links-20270101/` |
 | 2027-01-01 | `88cf9d0` (arrows on forward links point forward in both languages; no migration, no new assets), after the finishing stages article was published in Arabic and English | `~/site-backups/blueprint-before-arrows-20270101/` |
+| 2027-01-02 | `6ea585b` (the quote form names the kinds of unit in the language of the page; no migration, no new assets), after three more articles were published in Arabic and English and the company phone number was changed | `~/site-backups/blueprint-before-quote-labels-20270102/` |
 
 ## The app that was here before
 
